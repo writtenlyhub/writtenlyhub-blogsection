@@ -26,7 +26,7 @@ export async function submitContactForm(formData: FormData): Promise<ActionResul
 
   const captchaResult = await verifyRecaptchaToken(recaptchaToken, {
     remoteIp,
-    expectedAction: 'CONTACT_FORM',
+    expectedAction: 'contact',
     siteKey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY,
   });
 

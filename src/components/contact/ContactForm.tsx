@@ -1,8 +1,16 @@
 'use client';
 
-import { useState, useTransition, useId, useCallback } from 'react';
+import { useState, useTransition, useId, useEffect } from 'react';
 import { submitContactForm } from '@/app/(frontend)/contact/actions';
-import { RecaptchaCheckbox } from './RecaptchaCheckbox';
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      ready: (cb: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
 
 interface FormState {
   status: 'idle' | 'submitting' | 'success' | 'error';
@@ -13,73 +21,111 @@ interface ContactFormProps {
   siteKey?: string;
 }
 
-export function ContactForm({ siteKey }: ContactFormProps = {}) {
+/**
+ * Execute Google reCAPTCHA v3 to obtain a fresh token for this submission.
+ */
+function getRecaptchaToken(siteKey: string, action = 'contact'): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (!siteKey) {
+      return reject(new Error('reCAPTCHA site key is missing.'));
+    }
+
+    const win = typeof window !== 'undefined' ? (window as Window) : undefined;
+    if (!win) {
+      return reject(new Error('reCAPTCHA cannot execute on the server.'));
+    }
+
+    if (win.grecaptcha?.ready) {
+      win.grecaptcha.ready(() => {
+        win.grecaptcha!.execute(siteKey, { action }).then(resolve).catch(reject);
+      });
+      return;
+    }
+
+    // If script is not ready yet, poll briefly
+    let attempts = 0;
+    const interval = setInterval(() => {
+      attempts++;
+      if (win.grecaptcha?.ready) {
+        clearInterval(interval);
+        win.grecaptcha.ready(() => {
+          win.grecaptcha!.execute(siteKey, { action }).then(resolve).catch(reject);
+        });
+      } else if (attempts > 30) {
+        clearInterval(interval);
+        reject(new Error('reCAPTCHA service failed to initialize in time.'));
+      }
+    }, 100);
+  });
+}
+
+export function ContactForm({ siteKey: propSiteKey }: ContactFormProps = {}) {
   const [state, setState] = useState<FormState>({ status: 'idle' });
-  const [captchaToken, setCaptchaToken] = useState<string>('');
-  const [resetCount, setResetCount] = useState<number>(0);
   const [isPending, startTransition] = useTransition();
   const formId = useId();
 
-  const handleVerify = useCallback((token: string) => {
-    setCaptchaToken(token);
-    setState((prev) => {
-      if (prev.status === 'error' && prev.message?.toLowerCase().includes('robot')) {
-        return { status: 'idle' };
-      }
-      return prev;
-    });
-  }, []);
+  const siteKey = propSiteKey || process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '';
 
-  const handleExpired = useCallback(() => {
-    setCaptchaToken('');
-    setState({
-      status: 'error',
-      message: 'Verification expired. Please complete the "I\'m not a robot" box again.',
-    });
-  }, []);
-
-  const handleError = useCallback(() => {
-    setCaptchaToken('');
-    setState({
-      status: 'error',
-      message: 'reCAPTCHA service error. Please refresh the page and try again.',
-    });
-  }, []);
+  // Pre-load Google reCAPTCHA v3 script asynchronously
+  useEffect(() => {
+    if (!siteKey) return;
+    const scriptId = 'google-recaptcha-v3-script';
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+  }, [siteKey]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    if (!captchaToken) {
-      setState({
-        status: 'error',
-        message: 'Please complete the "I\'m not a robot" verification.',
-      });
-      return;
-    }
-
-    formData.set('g-recaptcha-response', captchaToken);
-
     startTransition(async () => {
       setState({ status: 'submitting' });
+
       try {
+        if (!siteKey) {
+          setState({
+            status: 'error',
+            message: 'reCAPTCHA configuration error. Please email us directly at services@writtenlyhub.com.',
+          });
+          return;
+        }
+
+        // Generate a fresh reCAPTCHA v3 token for this submission
+        let token = '';
+        try {
+          token = await getRecaptchaToken(siteKey, 'contact');
+        } catch (captchaErr) {
+          console.error('[reCAPTCHA v3 error]', captchaErr);
+          setState({
+            status: 'error',
+            message: 'Security verification could not be initialized. Please refresh and try again.',
+          });
+          return;
+        }
+
+        if (!token) {
+          setState({
+            status: 'error',
+            message: 'Security verification could not generate a valid token. Please try again.',
+          });
+          return;
+        }
+
+        formData.set('g-recaptcha-response', token);
+
         const result = await submitContactForm(formData);
         if (result.success) {
           setState({ status: 'success', message: result.message });
           form.reset();
-          setCaptchaToken('');
-          setResetCount((prev) => prev + 1);
         } else {
           setState({ status: 'error', message: result.message });
-          if (
-            result.message?.toLowerCase().includes('recaptcha') ||
-            result.message?.toLowerCase().includes('robot') ||
-            result.message?.toLowerCase().includes('token')
-          ) {
-            setCaptchaToken('');
-            setResetCount((prev) => prev + 1);
-          }
         }
       } catch {
         setState({ status: 'error', message: 'Something went wrong. Please try again.' });
@@ -214,21 +260,33 @@ export function ContactForm({ siteKey }: ContactFormProps = {}) {
           </p>
         </div>
 
-        {/* reCAPTCHA + Submit */}
+        {/* reCAPTCHA v3 Notice + Submit */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="w-full sm:w-auto flex justify-center sm:justify-start">
-            <RecaptchaCheckbox
-              siteKey={siteKey}
-              onVerify={handleVerify}
-              onExpired={handleExpired}
-              onError={handleError}
-              resetSignal={resetCount}
-            />
+          <div className="w-full sm:max-w-xs text-center sm:text-left">
+            <p className="text-[12px] text-slate-400 leading-relaxed">
+              This site is protected by reCAPTCHA and the Google{' '}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-500 underline hover:text-writtenly-orange transition-colors"
+              >
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-500 underline hover:text-writtenly-orange transition-colors"
+              >
+                Terms of Service
+              </a>{' '}
+              apply.
+            </p>
           </div>
 
-          <input type="hidden" name="g-recaptcha-response" value={captchaToken} />
-
-          <div className="flex flex-col items-center sm:items-end w-full sm:w-auto">
+          <div className="flex flex-col items-center sm:items-end w-full sm:w-auto shrink-0">
             <button
               type="submit"
               disabled={isSubmitting}

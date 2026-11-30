@@ -81,7 +81,7 @@ async function runSecurityAudit() {
   total++;
   console.log('[Audit 3] Live Google API Token Rejection (Malformed/Forged Token)');
   const forgedResult = await verifyRecaptchaToken('forged_fake_token_payload_xyz890', {
-    expectedAction: 'CONTACT_FORM',
+    expectedAction: 'contact',
     siteKey,
   });
   if (!forgedResult.success) {
@@ -110,7 +110,7 @@ async function runSecurityAudit() {
     console.log('  ✓ PASSED: Hostname policy correctly configured.');
     console.log('    - Local development permits localhost / 127.0.0.1');
     console.log('    - Production mode strictly restricts to writtenlyhub.com whitelist');
-    console.log('    - Expected action CONTACT_FORM enforced on server\n');
+    console.log('    - Expected action contact enforced on server\n');
     passed++;
   } else {
     console.error('  ✗ FAILED: Hostname policy check failed.\n');

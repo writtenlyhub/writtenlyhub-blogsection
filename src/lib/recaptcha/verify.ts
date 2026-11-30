@@ -39,10 +39,10 @@ export interface RecaptchaVerifyResult {
 const ERROR_CODE_MESSAGES: Record<string, string> = {
   'missing-input-secret': 'The Secret Key is missing from the server request.',
   'invalid-input-secret': 'The Secret Key provided to Google is invalid.',
-  'missing-input-response': 'Please complete the "I\'m not a robot" verification before submitting.',
-  'invalid-input-response': 'The verification token is invalid or corrupted.',
+  'missing-input-response': 'Security verification failed: token is missing.',
+  'invalid-input-response': 'Security verification failed: invalid or expired token.',
   'bad-request': 'The verification request was malformed.',
-  'timeout-or-duplicate': 'The verification token has expired or was already used. Please verify again.',
+  'timeout-or-duplicate': 'The verification token has expired or was already used. Please try again.',
 };
 
 const INVALID_REASON_MESSAGES: Record<string, string> = {
@@ -58,11 +58,10 @@ export async function verifyRecaptchaToken(
   token: string | null | undefined,
   options?: RecaptchaVerifyOptions
 ): Promise<RecaptchaVerifyResult> {
-  const expectedAction = options?.expectedAction || 'CONTACT_FORM';
+  const expectedAction = options?.expectedAction || 'contact';
   const siteKey =
     options?.siteKey ||
-    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
-    '6Lek5jEuAAAAAIFYBCfRLNRBt9lBFQgQb_HBADWz';
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
   // 1. Pre-validation: Token presence
   const trimmedToken = token?.trim();
@@ -71,14 +70,23 @@ export async function verifyRecaptchaToken(
       success: false,
       verificationMethod: 'pre_validation',
       errorCodes: ['missing-input-response'],
-      message: 'Please complete the "I\'m not a robot" verification before submitting.',
+      message: 'Security verification failed: token is missing. Please refresh and try again.',
     };
   }
 
   // Determine verification credentials
   const enterpriseProjectId = process.env.RECAPTCHA_ENTERPRISE_PROJECT_ID || process.env.GOOGLE_CLOUD_PROJECT_ID;
   const enterpriseApiKey = process.env.RECAPTCHA_ENTERPRISE_API_KEY || process.env.GOOGLE_CLOUD_API_KEY;
-  const secretKey = process.env.RECAPTCHA_SECRET_KEY || '6Lek5jEuAAAAAN9nb1xNtD73PTPsorrDRlCZZRRE';
+  const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+
+  if (!secretKey && !enterpriseProjectId) {
+    return {
+      success: false,
+      verificationMethod: 'pre_validation',
+      errorCodes: ['missing-server-secret'],
+      message: 'reCAPTCHA configuration error: Secret key is missing on the server.',
+    };
+  }
 
   // Try obtaining an OAuth access token from Service Account / ADC
   const gcpAccessToken = await getGoogleCloudAccessToken();
@@ -249,6 +257,8 @@ export async function verifyRecaptchaToken(
 
       const data: {
         success: boolean;
+        score?: number;
+        action?: string;
         challenge_ts?: string;
         hostname?: string;
         'error-codes'?: string[];
@@ -272,6 +282,32 @@ export async function verifyRecaptchaToken(
         };
       }
 
+      // Action validation (reCAPTCHA v3)
+      if (data.action && expectedAction && data.action !== expectedAction) {
+        console.warn(`[reCAPTCHA v3] Action mismatch: expected "${expectedAction}", got "${data.action}"`);
+        return {
+          success: false,
+          verificationMethod: 'siteverify',
+          action: data.action,
+          invalidReason: 'ACTION_MISMATCH',
+          errorCodes: ['action-mismatch'],
+          message: 'reCAPTCHA security check failed: action mismatch.',
+        };
+      }
+
+      // Score validation (reCAPTCHA v3 score threshold: 0.5)
+      const MIN_SCORE_THRESHOLD = 0.5;
+      if (typeof data.score === 'number' && data.score < MIN_SCORE_THRESHOLD) {
+        console.warn(`[reCAPTCHA v3] Low risk score: ${data.score} (threshold: ${MIN_SCORE_THRESHOLD})`);
+        return {
+          success: false,
+          verificationMethod: 'siteverify',
+          score: data.score,
+          errorCodes: ['low-risk-score'],
+          message: 'Security check flagged submission as suspicious. Please try again or contact us directly.',
+        };
+      }
+
       // Hostname validation
       if (data.hostname && !allowedHostnames.includes(data.hostname)) {
         if (!isDev) {
@@ -290,6 +326,8 @@ export async function verifyRecaptchaToken(
       return {
         success: true,
         verificationMethod: 'siteverify',
+        score: data.score,
+        action: data.action,
         hostname: data.hostname,
         challengeTs: data.challenge_ts,
         message: 'reCAPTCHA verified successfully.',
