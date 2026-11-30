@@ -59,7 +59,10 @@ export async function verifyRecaptchaToken(
   options?: RecaptchaVerifyOptions
 ): Promise<RecaptchaVerifyResult> {
   const expectedAction = options?.expectedAction || 'CONTACT_FORM';
-  const siteKey = options?.siteKey || process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  const siteKey =
+    options?.siteKey ||
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
+    '6Lek5jEuAAAAAIFYBCfRLNRBt9lBFQgQb_HBADWz';
 
   // 1. Pre-validation: Token presence
   const trimmedToken = token?.trim();
@@ -75,15 +78,19 @@ export async function verifyRecaptchaToken(
   // Determine verification credentials
   const enterpriseProjectId = process.env.RECAPTCHA_ENTERPRISE_PROJECT_ID || process.env.GOOGLE_CLOUD_PROJECT_ID;
   const enterpriseApiKey = process.env.RECAPTCHA_ENTERPRISE_API_KEY || process.env.GOOGLE_CLOUD_API_KEY;
-  const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+  const secretKey = process.env.RECAPTCHA_SECRET_KEY || '6Lek5jEuAAAAAN9nb1xNtD73PTPsorrDRlCZZRRE';
 
   // Try obtaining an OAuth access token from Service Account / ADC
   const gcpAccessToken = await getGoogleCloudAccessToken();
 
   const isDev = process.env.NODE_ENV !== 'production';
-  const allowedHostnames = isDev
-    ? ['localhost', '127.0.0.1']
-    : ['writtenlyhub.com', 'www.writtenlyhub.com'];
+  const allowedHostnames = [
+    'writtenlyhub.com',
+    'www.writtenlyhub.com',
+    'localhost',
+    '127.0.0.1',
+    '148.66.154.75',
+  ];
 
   // =========================================================================
   // METHOD 1: Google Cloud reCAPTCHA Enterprise Assessment API

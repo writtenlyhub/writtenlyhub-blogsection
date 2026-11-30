@@ -61,7 +61,10 @@ export function RecaptchaCheckbox({
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<number | null>(null);
   const [isScriptLoaded, setIsScriptLoaded] = useState(false);
-  const siteKey = propSiteKey || process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  const siteKey =
+    propSiteKey ||
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
+    '6Lek5jEuAAAAAIFYBCfRLNRBt9lBFQgQb_HBADWz';
 
   // 1. Script injection and callback setup for reCAPTCHA Enterprise
   useEffect(() => {

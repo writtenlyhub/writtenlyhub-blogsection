@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 
+export const dynamic = 'force-dynamic';
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
 
 export const metadata: Metadata = {
