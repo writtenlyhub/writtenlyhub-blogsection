@@ -147,10 +147,10 @@ export default function ContactPage() {
             <p className="text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
               Share your project requirements here or send us an email at{' '}
               <a
-                href="mailto:info@writtenlyhub.com"
+                href="mailto:services@writtenlyhub.com"
                 className="font-bold text-writtenly-navy hover:text-writtenly-orange transition-colors"
               >
-                info@writtenlyhub.com
+                services@writtenlyhub.com
               </a>{' '}
               we will follow up in <span className="font-bold text-writtenly-navy">24 hrs</span>.
             </p>
