@@ -16,6 +16,9 @@ COPY . .
 # Disable Next.js telemetry
 ENV NEXT_TELEMETRY_DISABLED 1
 
+ARG NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+ENV NEXT_PUBLIC_RECAPTCHA_SITE_KEY=$NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+
 # Provide a dummy DATABASE_URI during build. 
 # We verified Next.js safely logs a DB error but still finishes compilation.
 ENV DATABASE_URI="postgresql://dummy:dummy@localhost:5432/dummy"

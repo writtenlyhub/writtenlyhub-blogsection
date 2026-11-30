@@ -9,7 +9,11 @@ interface FormState {
   message?: string;
 }
 
-export function ContactForm() {
+interface ContactFormProps {
+  siteKey?: string;
+}
+
+export function ContactForm({ siteKey }: ContactFormProps = {}) {
   const [state, setState] = useState<FormState>({ status: 'idle' });
   const [captchaToken, setCaptchaToken] = useState<string>('');
   const [resetCount, setResetCount] = useState<number>(0);
@@ -214,6 +218,7 @@ export function ContactForm() {
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="w-full sm:w-auto flex justify-center sm:justify-start">
             <RecaptchaCheckbox
+              siteKey={siteKey}
               onVerify={handleVerify}
               onExpired={handleExpired}
               onError={handleError}

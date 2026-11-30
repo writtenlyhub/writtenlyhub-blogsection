@@ -44,6 +44,7 @@ declare global {
 }
 
 interface RecaptchaCheckboxProps {
+  siteKey?: string;
   onVerify: (token: string) => void;
   onExpired: () => void;
   onError?: () => void;
@@ -51,6 +52,7 @@ interface RecaptchaCheckboxProps {
 }
 
 export function RecaptchaCheckbox({
+  siteKey: propSiteKey,
   onVerify,
   onExpired,
   onError,
@@ -59,7 +61,7 @@ export function RecaptchaCheckbox({
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<number | null>(null);
   const [isScriptLoaded, setIsScriptLoaded] = useState(false);
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  const siteKey = propSiteKey || process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
   // 1. Script injection and callback setup for reCAPTCHA Enterprise
   useEffect(() => {
@@ -71,7 +73,7 @@ export function RecaptchaCheckbox({
       return;
     }
 
-    const scriptId = 'google-recaptcha-enterprise-script';
+    const scriptId = 'google-recaptcha-script';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
 
     window.onRecaptchaLoadCallback = () => {
@@ -82,7 +84,7 @@ export function RecaptchaCheckbox({
     if (!script) {
       script = document.createElement('script');
       script.id = scriptId;
-      script.src = 'https://www.google.com/recaptcha/enterprise.js?onload=onRecaptchaLoadCallback&render=explicit';
+      script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
       script.async = true;
       script.defer = true;
       document.head.appendChild(script);

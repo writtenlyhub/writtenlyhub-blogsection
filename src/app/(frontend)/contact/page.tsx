@@ -164,7 +164,7 @@ export default function ContactPage() {
         >
           {/* Animated wrapper (server-rendered, CSS fires on first paint) */}
           <div className="animate-fade-in-up" style={{ animationDelay: '700ms' }}>
-            <ContactForm />
+            <ContactForm siteKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY} />
           </div>
 
           {/* Divider & Schedule Call Prompt */}

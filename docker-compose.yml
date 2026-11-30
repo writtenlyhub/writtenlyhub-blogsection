@@ -42,6 +42,8 @@ services:
     build:
       context: .
       target: runner
+      args:
+        - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
     container_name: writtenlyhub_web
     restart: unless-stopped
     depends_on:
@@ -54,6 +56,8 @@ services:
       - PAYLOAD_SECRET=${PAYLOAD_SECRET}
       - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
       - PREVIEW_SECRET=${PREVIEW_SECRET}
+      - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+      - RECAPTCHA_SECRET_KEY=${RECAPTCHA_SECRET_KEY}
     volumes:
       # Persistent host-bound media volume
       - /opt/writtenlyhub/media:/app/public/media
