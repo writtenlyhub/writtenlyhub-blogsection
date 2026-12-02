@@ -25,7 +25,7 @@ export class BrevoProvider implements NewsletterProvider {
         body: JSON.stringify({
           sender: { 
             name: "WrittenlyHub", 
-            email: process.env.EMAIL_FROM || "newsletter@writtenlyhub.com" 
+            email: process.env.EMAIL_FROM || "vrsdevblog@gmail.com" 
           },
           to: [{ 
             email: input.email, 

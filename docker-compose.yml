@@ -58,6 +58,10 @@ services:
       - PREVIEW_SECRET=${PREVIEW_SECRET}
       - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
       - RECAPTCHA_SECRET_KEY=${RECAPTCHA_SECRET_KEY}
+      - BREVO_API_KEY=${BREVO_API_KEY}
+      - EMAIL_PROVIDER=${EMAIL_PROVIDER:-brevo}
+      - EMAIL_FROM=${EMAIL_FROM:-vrsdevblog@gmail.com}
+      - CONTACT_TO_EMAIL=${CONTACT_TO_EMAIL:-services@writtenlyhub.com}
     volumes:
       # Persistent host-bound media volume
       - /opt/writtenlyhub/media:/app/public/media
