@@ -1,6 +1,8 @@
 import { buildCanonicalUrl } from './buildCanonical';
+import { resolveArticleImage, toAbsoluteUrl } from './resolveArticleImage';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_URL = (rawUrl && rawUrl !== 'undefined' ? rawUrl : 'https://www.writtenlyhub.com').replace(/\/$/, '');
 
 export function buildJsonLd({
   post,
@@ -19,32 +21,44 @@ export function buildJsonLd({
 }): Record<string, any>[] {
   const seo = post?.seo || {};
   const globalSeo = siteSettings || {};
-  
+
   const seoTitle = seo.metaTitle || post?.title || globalSeo?.siteTitle || 'WrittenlyHub';
   const seoDescription = seo.metaDescription || post?.excerpt || globalSeo?.siteDescription || '';
-  
+
   const articleUrl = buildCanonicalUrl(seo.canonicalUrl, slug, pathPrefix);
-  
-  const featuredImageMedia = post?.featuredImage && typeof post.featuredImage === 'object' ? post.featuredImage : null;
-  const seoImageMedia = seo.ogImage && typeof seo.ogImage === 'object' ? seo.ogImage : null;
-  const globalImageMedia = globalSeo?.defaultOgImage && typeof globalSeo.defaultOgImage === 'object' ? globalSeo.defaultOgImage : null;
-  
-  const imageUrl = seoImageMedia?.url || featuredImageMedia?.url || globalImageMedia?.url || `${SITE_URL}/images/og/default-og.jpg`;
-  
-  const authorName = post?.author?.name || 'WrittenlyHub';
-  
+
+  // Resolve article image using shared resolver (strictly consistent with OG and Twitter)
+  const resolvedImage = resolveArticleImage({
+    post,
+    siteUrl: SITE_URL,
+  });
+
+  const authorObj = typeof post?.author === 'object' && post.author !== null ? post.author : null;
+  const authorName = authorObj?.name || 'WrittenlyHub';
+  const authorSlug = authorObj?.slug;
+  const authorSameAs = [authorObj?.linkedin, authorObj?.twitter, authorObj?.website].filter(
+    (u): u is string => typeof u === 'string' && u.trim().length > 0 && /^https?:\/\//i.test(u.trim()),
+  );
+  const publisherLogoUrl = globalSeo?.organizationSchema?.logo?.url
+    ? toAbsoluteUrl(globalSeo.organizationSchema.logo.url, SITE_URL)
+    : `${SITE_URL}/images/logos/logo.svg`;
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tags = (post?.tags || []).map((t: any) => t.tag).filter(Boolean);
   const categoryName = post?.category && typeof post.category === 'object' ? post.category.title : undefined;
 
+  const isNews = post?.contentType === 'news' || pathPrefix === '/news/' || pathPrefix.startsWith('/news');
+  const schemaType = isNews ? 'NewsArticle' : 'BlogPosting';
+  const schemaId = `${articleUrl}/#${isNews ? 'newsarticle' : 'blogposting'}`;
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const schemas: Record<string, any>[] = [];
 
-  // 1. Generated Article JSON-LD
+  // 1. Generated Article JSON-LD (NewsArticle for news, BlogPosting for blog)
   schemas.push({
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${articleUrl}/#blogposting`,
+    '@type': schemaType,
+    '@id': schemaId,
     headline: seoTitle,
     description: seoDescription,
     url: articleUrl,
@@ -54,24 +68,27 @@ export function buildJsonLd({
     },
     image: {
       '@type': 'ImageObject',
-      url: imageUrl,
-      width: 1200,
-      height: 630,
+      url: resolvedImage.url,
+      ...(resolvedImage.width ? { width: resolvedImage.width } : {}),
+      ...(resolvedImage.height ? { height: resolvedImage.height } : {}),
     },
     datePublished: post?.publishedAt || post?.createdAt || undefined,
     dateModified: post?.lastUpdated || post?.updatedAt || undefined,
     author: {
       '@type': 'Person',
       name: authorName,
+      ...(authorSlug ? { url: `${SITE_URL}/author/${authorSlug}` } : {}),
+      ...(authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
     },
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: globalSeo?.organizationSchema?.name || globalSeo?.siteTitle || 'WrittenlyHub',
-      logo: globalSeo?.organizationSchema?.logo?.url ? {
+      logo: {
         '@type': 'ImageObject',
-        url: globalSeo.organizationSchema.logo.url,
-      } : undefined,
+        url: publisherLogoUrl,
+        ...(globalSeo?.organizationSchema?.logo?.url ? {} : { width: 200, height: 34 }),
+      },
     },
     isPartOf: { '@id': `${SITE_URL}/#website` },
     ...(tags.length > 0 ? { keywords: tags.join(', ') } : {}),
@@ -93,8 +110,8 @@ export function buildJsonLd({
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Blog',
-        item: `${SITE_URL}/blog`,
+        name: isNews ? 'News' : 'Blog',
+        item: `${SITE_URL}${isNews ? '/news' : '/blog'}`,
       },
       {
         '@type': 'ListItem',
@@ -138,7 +155,7 @@ export function buildJsonLd({
         name: step.name,
         text: step.text,
         url: step.url,
-        ...(step.image?.url ? { image: step.image.url } : {})
+        ...(step.image?.url ? { image: toAbsoluteUrl(step.image.url, SITE_URL) } : {})
       }))
     });
   }

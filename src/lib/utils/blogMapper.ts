@@ -59,12 +59,6 @@ export function getMediaUrl(url: string | undefined | null): string {
     // ignore malformed URLs
   }
 
-  try {
-    finalUrl = encodeURI(decodeURI(finalUrl));
-  } catch {
-    // ignore
-  }
-
   return finalUrl;
 }
 
@@ -278,6 +272,8 @@ export function mapBlogData(post: Blog | null | undefined): BlogDetailData | nul
       focalX: focalX,
       focalY: focalY,
     },
+    isSponsored: Boolean(post.isSponsored),
+    sponsorName: post.sponsorName || null,
     toc: toc,
     content: parsedContent,
     aboutAuthor: {

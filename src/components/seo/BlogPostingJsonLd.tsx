@@ -1,6 +1,7 @@
 import { JsonLd } from './JsonLd';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_URL = (rawUrl && rawUrl !== 'undefined' ? rawUrl : 'https://www.writtenlyhub.com').replace(/\/$/, '');
 const SITE_NAME = 'WrittenlyHub';
 const LOGO_URL = `${SITE_URL}/images/logos/logo.svg`;
 

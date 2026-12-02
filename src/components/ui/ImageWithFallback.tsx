@@ -53,10 +53,6 @@ export function ImageWithFallback({
         finalSrc = `/${finalSrc}`;
       }
     } catch {}
-
-    try {
-      finalSrc = encodeURI(decodeURI(finalSrc));
-    } catch {}
   }
 
   if (error || !finalSrc) {

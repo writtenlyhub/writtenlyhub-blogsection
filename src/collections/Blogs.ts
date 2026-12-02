@@ -464,6 +464,26 @@ export const Blogs: CollectionConfig = {
       },
     },
     {
+      name: 'isSponsored',
+      type: 'checkbox',
+      label: 'Sponsored Content',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Displays a sponsored content disclosure badge on the article.',
+      },
+    },
+    {
+      name: 'sponsorName',
+      type: 'text',
+      label: 'Sponsor Name',
+      admin: {
+        position: 'sidebar',
+        condition: (data) => Boolean(data?.isSponsored),
+        description: 'Optional sponsor or partner name shown in the disclosure.',
+      },
+    },
+    {
       name: 'relatedArticles',
       type: 'relationship',
       relationTo: 'blogs',

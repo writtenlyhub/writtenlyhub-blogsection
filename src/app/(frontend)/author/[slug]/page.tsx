@@ -1,24 +1,21 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getCachedAuthorProfileData, getCachedAllAuthorSlugs } from '@/lib/api/cache';
+import { getCachedAuthorProfileData } from '@/lib/api/cache';
 import { AuthorHero } from '@/components/author/AuthorHero';
 import { AuthorStats } from '@/components/author/AuthorStats';
 import { AuthorContentStream } from '@/components/author/AuthorContentStream';
 import { Newsletter } from '@/components/ui/Newsletter';
 import { JsonLd } from '@/components/seo/JsonLd';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
+export const dynamic = 'force-dynamic';
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.writtenlyhub.com';
 
 interface AuthorPageProps {
   params: Promise<{
     slug: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  const slugs = await getCachedAllAuthorSlugs();
-  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: AuthorPageProps): Promise<Metadata> {

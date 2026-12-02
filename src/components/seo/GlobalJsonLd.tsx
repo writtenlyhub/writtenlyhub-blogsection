@@ -1,7 +1,8 @@
 import React from 'react';
 import { JsonLd } from './JsonLd';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_URL = (rawUrl && rawUrl !== 'undefined' ? rawUrl : 'https://www.writtenlyhub.com').replace(/\/$/, '');
 const SITE_NAME = 'WrittenlyHub';
 const LOGO_URL = `${SITE_URL}/images/logos/logo.svg`;
 
@@ -9,7 +10,7 @@ export function GlobalJsonLd() {
   const schemas: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
-      '@type': 'Organization',
+      '@type': 'NewsMediaOrganization',
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
@@ -23,6 +24,14 @@ export function GlobalJsonLd() {
         'https://twitter.com/WrittenlyHub',
         'https://www.linkedin.com/company/writtenlyhub',
       ],
+      publishingPrinciples: `${SITE_URL}/editorial-policy`,
+      correctionsPolicy: `${SITE_URL}/corrections-policy`,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'editorial and corrections',
+        email: 'services@writtenlyhub.com',
+        url: 'https://www.writtenlyhub.com/contact/',
+      },
     },
     {
       '@context': 'https://schema.org',

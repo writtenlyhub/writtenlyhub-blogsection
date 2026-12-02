@@ -138,6 +138,8 @@ export interface ArticleCard {
 
 export interface BlogDetailData {
   hero: BlogHeroData;
+  isSponsored?: boolean;
+  sponsorName?: string | null;
   toc: TocItem[];
   content: MockContentNode[];
   quote: QuoteData | null;

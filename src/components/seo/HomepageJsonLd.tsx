@@ -1,50 +1,16 @@
 import { JsonLd } from './JsonLd';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_URL = (rawUrl && rawUrl !== 'undefined' ? rawUrl : 'https://www.writtenlyhub.com').replace(/\/$/, '');
 const SITE_NAME = 'WrittenlyHub';
-const LOGO_URL = `${SITE_URL}/images/logos/logo.svg`;
 
 /**
  * JSON-LD for the homepage.
- * Emits: Organization + WebSite + SearchAction + WebPage
+ * GlobalJsonLd already emits NewsMediaOrganization (#organization) and WebSite (#website),
+ * so HomepageJsonLd emits only the homepage WebPage node referencing them.
  */
 export function HomepageJsonLd() {
   const schemas = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: LOGO_URL,
-        width: 200,
-        height: 34,
-      },
-      sameAs: [
-        'https://twitter.com/WrittenlyHub',
-        'https://www.linkedin.com/company/writtenlyhub',
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      publisher: {
-        '@id': `${SITE_URL}/#organization`,
-      },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_URL}/blog?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
     {
       '@context': 'https://schema.org',
       '@type': 'WebPage',

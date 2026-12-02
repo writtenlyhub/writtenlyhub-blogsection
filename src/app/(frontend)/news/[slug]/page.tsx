@@ -3,6 +3,7 @@ import React from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { draftMode } from 'next/headers';
 import { BlogHero } from '@/components/blog/BlogHero';
+import { SponsoredDisclosure } from '@/components/blog/SponsoredDisclosure';
 import { Breadcrumbs } from '@/components/blog/Breadcrumbs';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import { TableOfContents } from '@/components/blog/TableOfContents';
@@ -205,6 +206,11 @@ export default async function BlogDetail({ params }: PageProps) {
             ...(blogData.hero.category ? [{ label: blogData.hero.category, href: `/news?category=${rawPayloadPost.category && typeof rawPayloadPost.category === 'object' ? rawPayloadPost.category.slug : ''}` }] : []),
             { label: blogData.hero.title, href: `/news/${rawPayloadPost.slug}` },
           ]} />
+
+          <SponsoredDisclosure
+            isSponsored={blogData.isSponsored}
+            sponsorName={blogData.sponsorName}
+          />
 
           <BlogHero {...blogData.hero} />
         </div>

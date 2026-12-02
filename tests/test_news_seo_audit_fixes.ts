@@ -36,9 +36,11 @@ async function runTests() {
   delete process.env.NEXT_PUBLIC_SITE_URL;
   const defaultRobots = robots();
   assert(
-    'Robots fallback sitemap uses https://www.writtenlyhub.com when env is unset',
-    defaultRobots.sitemap === 'https://www.writtenlyhub.com/sitemap.xml',
-    `Got: ${defaultRobots.sitemap}`
+    'Robots fallback sitemaps use https://www.writtenlyhub.com when env is unset',
+    Array.isArray(defaultRobots.sitemap) &&
+      defaultRobots.sitemap.includes('https://www.writtenlyhub.com/sitemap.xml') &&
+      defaultRobots.sitemap.includes('https://www.writtenlyhub.com/news-sitemap.xml'),
+    `Got: ${JSON.stringify(defaultRobots.sitemap)}`
   );
 
   // Test 1.2: Custom NEXT_PUBLIC_SITE_URL override (e.g., localhost or staging)
@@ -46,8 +48,10 @@ async function runTests() {
   const customRobots = robots();
   assert(
     'Robots respects NEXT_PUBLIC_SITE_URL and trims trailing slashes',
-    customRobots.sitemap === 'http://localhost:3000/sitemap.xml',
-    `Got: ${customRobots.sitemap}`
+    Array.isArray(customRobots.sitemap) &&
+      customRobots.sitemap.includes('http://localhost:3000/sitemap.xml') &&
+      customRobots.sitemap.includes('http://localhost:3000/news-sitemap.xml'),
+    `Got: ${JSON.stringify(customRobots.sitemap)}`
   );
 
   // Test 1.3: Allow/Disallow rule preservation

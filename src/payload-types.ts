@@ -217,6 +217,14 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    og?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
   };
 }
 /**
@@ -542,6 +550,14 @@ export interface Blog {
   featuredHero?: boolean | null;
   featuredArticle?: boolean | null;
   sticky?: boolean | null;
+  /**
+   * Displays a sponsored content disclosure badge on the article.
+   */
+  isSponsored?: boolean | null;
+  /**
+   * Optional sponsor or partner name shown in the disclosure.
+   */
+  sponsorName?: string | null;
   relatedArticles?: (number | Blog)[] | null;
   searchDocument?: string | null;
   updatedAt: string;
@@ -1080,6 +1096,16 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+        og?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
       };
 }
 /**
@@ -1257,6 +1283,8 @@ export interface BlogsSelect<T extends boolean = true> {
   featuredHero?: T;
   featuredArticle?: T;
   sticky?: T;
+  isSponsored?: T;
+  sponsorName?: T;
   relatedArticles?: T;
   searchDocument?: T;
   updatedAt?: T;

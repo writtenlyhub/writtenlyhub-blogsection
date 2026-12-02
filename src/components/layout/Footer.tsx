@@ -52,6 +52,8 @@ export function Footer() {
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-label-md text-label-md text-white/60">
+            <Link className="px-1 hover:text-white transition-colors" href="/editorial-policy">Editorial Policy</Link>
+            <Link className="px-1 hover:text-white transition-colors" href="/corrections-policy">Corrections Policy</Link>
             <Link className="px-1 hover:text-white transition-colors" href="https://www.writtenlyhub.com/terms-and-conditions/">Terms and Conditions</Link>
             <Link className="px-1 hover:text-white transition-colors" href="https://www.writtenlyhub.com/return-policy/">Return Policy</Link>
             <Link className="px-1 hover:text-white transition-colors" href="https://www.writtenlyhub.com/privacy-policy/">Privacy Policy</Link>
