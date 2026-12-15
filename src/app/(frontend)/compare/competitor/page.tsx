@@ -9,172 +9,211 @@ export const metadata: Metadata = {
   description: 'See how WrittenlyHub compares to other content platforms.',
 };
 
-const comparisonData = [
+interface ComparisonFeature {
+  name: string;
+  wh: string;
+  comp: string;
+}
+
+interface ComparisonCategory {
+  id: string;
+  title: string;
+  features: ComparisonFeature[];
+}
+
+const comparisonData: ComparisonCategory[] = [
   {
-    id: 1,
-    title: "PRICING & SEATS",
-    subtitle: "Predictable flat rate vs seat penalties",
+    id: "fit",
+    title: "Fit",
+    features: [
+      {
+        name: "Built for",
+        wh: "B2B SaaS, D2C, nonprofit tech",
+        comp: "Enterprise brands",
+      },
+      {
+        name: "Industries with proven results",
+        wh: "SaaS, health, edtech",
+        comp: "Mostly SaaS",
+      },
+      {
+        name: "Regions served",
+        wh: "India, US, Europe",
+        comp: "US only",
+      },
+    ],
+  },
+  {
+    id: "proof",
+    title: "Proof",
+    features: [
+      {
+        name: "Published case studies",
+        wh: "[X] with real numbers",
+        comp: "3, no numbers",
+      },
+      {
+        name: "Client rating",
+        wh: "[4.9 on Clutch]",
+        comp: "4.6 on G2",
+      },
+      {
+        name: "Proven AI search results",
+        wh: "✓",
+        comp: "✗",
+      },
+    ],
+  },
+  {
+    id: "channels",
+    title: "Channels under one roof",
+    features: [
+      {
+        name: "SEO",
+        wh: "✓",
+        comp: "✓",
+      },
+      {
+        name: "AI search (AEO/GEO)",
+        wh: "✓",
+        comp: "Add-on",
+      },
+      {
+        name: "Social media",
+        wh: "✓",
+        comp: "✗",
+      },
+      {
+        name: "Reddit and communities",
+        wh: "✓",
+        comp: "✗",
+      },
+      {
+        name: "Website copy and design",
+        wh: "✓",
+        comp: "✗",
+      },
+    ],
+  },
+  {
+    id: "team",
+    title: "Who does the work",
+    features: [
+      {
+        name: "Day-to-day team",
+        wh: "Dedicated senior team",
+        comp: "Account manager + freelancers",
+      },
+      {
+        name: "Who writes",
+        wh: "In-house specialists",
+        comp: "Freelance network",
+      },
+    ],
+  },
+  {
+    id: "reporting",
+    title: "Reporting",
+    features: [
+      {
+        name: "What's reported",
+        wh: "Sign-ups and pipeline",
+        comp: "Traffic and rankings",
+      },
+      {
+        name: "AI visibility tracked",
+        wh: "✓ Monthly",
+        comp: "✗",
+      },
+    ],
+  },
+  {
+    id: "pricing",
+    title: "Pricing and contract",
     features: [
       {
         name: "Starting price",
-        desc: "Entry-level baseline cost",
-        wh: { value: "$49 / month", desc: "Full core feature access for growing teams", color: "text-writtenly-navy font-extrabold text-xl" },
-        comp: { value: "$99+ / month", desc: "Limited feature tier requiring quick upgrade", color: "text-slate-700 text-xl" }
+        wh: "From $[X]/month",
+        comp: "Custom quote",
       },
       {
-        name: "Free plan / trial",
-        desc: "Test drive without commitment",
-        wh: { value: "✓ 14-day full feature trial", desc: "No credit card required to explore", color: "text-emerald-700 font-bold" },
-        comp: { value: "– 7-day trial or limited sandbox", desc: "Credit card mandatory on signup", color: "text-slate-500 font-semibold" }
+        name: "Minimum commitment",
+        wh: "[3] months",
+        comp: "12 months",
       },
       {
-        name: "Per-user pricing & seats",
-        desc: "Seat expansion friction",
-        wh: { value: "Generous seat bundles + Free guest review", desc: "Clients and reviewers can comment and approve at $0", color: "text-writtenly-navy font-black" },
-        comp: { value: "$25–$40 /user/mo", desc: "Bills for every viewer or editor seat", color: "text-slate-600 font-semibold" }
-      }
-    ]
+        name: "Notice to leave",
+        wh: "[30] days",
+        comp: "90 days",
+      },
+      {
+        name: "You own all content",
+        wh: "✓",
+        comp: "✓",
+      },
+    ],
   },
-  {
-    id: 2,
-    title: "COMMERCIAL TRANSPARENCY",
-    subtitle: "No hidden fees or surprise invoices",
-    features: [
-      {
-        name: "Hidden or additional fees",
-        desc: "Surprise charges on invoices",
-        wh: { value: "✓ $0 hidden charges", desc: "No API overage penalties, no export fees", color: "text-emerald-700 font-bold" },
-        comp: { value: "✕ Frequent token & storage add-ons", desc: "Extra costs for advanced export formats", color: "text-rose-600 font-semibold" }
-      },
-      {
-        name: "Pricing transparency",
-        desc: "Clarity before purchasing",
-        wh: { value: "10 / 10", desc: "Public pricing matrix with predictable billing", color: "text-writtenly-navy font-extrabold text-lg" },
-        comp: { value: "6 / 10", desc: "Requires sales call for custom tier limits", color: "text-slate-700 font-semibold text-lg" }
-      }
-    ]
-  },
-  {
-    id: 3,
-    title: "CORE PLATFORM & AI WORKFLOW",
-    subtitle: "End-to-end editorial capability",
-    features: [
-      {
-        name: "AI content generation",
-        desc: "Brand-trained generative models",
-        wh: { value: "✓ Multi-model AI (GPT-4o, Claude 3.5, Gemini Pro)", desc: "Contextualized with custom voice & brand memory", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Single model wrapper or basic prompts", desc: "Generic outputs with frequent token throttles", color: "text-slate-500 font-semibold" }
-      },
-      {
-        name: "Native SEO & SERP optimization",
-        desc: "Real-time keyword intent scoring",
-        wh: { value: "✓ Real-time content grading & intent clustering", desc: "Integrated keyword volume, LSI terms & readability scoring", color: "text-emerald-700 font-bold" },
-        comp: { value: "✕ Requires separate Surfer/Semrush plugin", desc: "No native competitive SERP analysis included", color: "text-rose-600 font-semibold" }
-      },
-      {
-        name: "Automated content briefs",
-        desc: "Writer guidance blueprints",
-        wh: { value: "✓ 1-click competitor brief generator", desc: "Generates H2/H3 scaffolds, research questions & citations", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Manual template builder", desc: "Basic outline generator without SERP insights", color: "text-slate-500 font-semibold" }
-      }
-    ]
-  },
-  {
-    id: 4,
-    title: "DISTRIBUTION & ANALYTICS",
-    subtitle: "Post-publish workflow & tracking",
-    features: [
-      {
-        name: "Omni-channel repurposing",
-        desc: "Transform long-form into assets",
-        wh: { value: "✓ Convert 1 article into 15+ formats", desc: "Auto-creates LinkedIn carousels, X threads & email digests", color: "text-emerald-700 font-bold" },
-        comp: { value: "✕ Limited or manual copy-paste workflow", desc: "Requires third-party repurposing tools", color: "text-rose-600 font-semibold" }
-      },
-      {
-        name: "Performance analytics & ROI",
-        desc: "Post-publish impact tracking",
-        wh: { value: "✓ Integrated Google Search Console sync", desc: "Tracks ranking shifts, traffic velocity & conversion rates", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Basic pageview counts only", desc: "No attribution reporting or organic growth modeling", color: "text-slate-500 font-semibold" }
-      }
-    ]
-  },
-  {
-    id: 5,
-    title: "EDITORIAL WORKFLOW & AUTOMATION",
-    subtitle: "Ideation to production cycle time",
-    features: [
-      {
-        name: "Approval stage gates",
-        desc: "Multi-tier sign-off controls",
-        wh: { value: "✓ Customizable multi-stage approvals", desc: "Draft → Legal / Compliance → SEO Check → Client Sign-off", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Linear single-approver status", desc: "Rigid workflow without conditional steps", color: "text-slate-500 font-semibold" }
-      },
-      {
-        name: "Automated 1-click publishing",
-        desc: "Push directly into production CMS",
-        wh: { value: "✓ Direct formatted webhook & CMS push", desc: "Preserves headings, image alt-tags & meta schemas perfectly", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Manual copy/paste or basic HTML export", desc: "Frequent formatting breaks when transferring to CMS", color: "text-slate-500 font-semibold" }
-      }
-    ]
-  },
-  {
-    id: 6,
-    title: "ECOSYSTEM & CMS INTEGRATIONS",
-    subtitle: "Seamless stack connectivity",
-    features: [
-      {
-        name: "CMS connectivity",
-        desc: "WordPress, Webflow, Ghost, Shopify",
-        wh: { value: "✓ 30+ native 2-way CMS connectors", desc: "Includes Webflow collections, WordPress REST, Shopify blogs", color: "text-emerald-700 font-bold" },
-        comp: { value: "– WordPress & Webflow only", desc: "Requires Zapier middleware for custom headless stacks", color: "text-slate-500 font-semibold" }
-      },
-      {
-        name: "Developer API & webhooks",
-        desc: "Headless programmatic generation",
-        wh: { value: "✓ Full REST & GraphQL APIs included", desc: "No separate enterprise paywall for programmatic creation", color: "text-emerald-700 font-bold" },
-        comp: { value: "✕ Locked behind Enterprise tier", desc: "High threshold minimum contract for API keys", color: "text-rose-600 font-semibold" }
-      }
-    ]
-  },
-  {
-    id: 7,
-    title: "TEAM COLLABORATION & AGENCY SCALING",
-    subtitle: "Multi-tenant client workspaces",
-    features: [
-      {
-        name: "Client & guest portals",
-        desc: "Isolated client review spaces",
-        wh: { value: "✓ Dedicated white-label portals", desc: "Clients can review and sign off with your agency domain", color: "text-emerald-700 font-bold" },
-        comp: { value: "✕ Shared login or extra client seat fees", desc: "No white-label client portal capability", color: "text-rose-600 font-semibold" }
-      },
-      {
-        name: "Real-time multiplayer editing",
-        desc: "Simultaneous multi-writer cursor",
-        wh: { value: "✓ Live multi-cursor & threaded comments", desc: "Zero file locking conflicts or overwritten drafts", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Asynchronous draft checking", desc: "Frequent document locks when one team member edits", color: "text-slate-500 font-semibold" }
-      }
-    ]
-  },
-  {
-    id: 8,
-    title: "CUSTOMER SUCCESS & SERVICE LEVEL",
-    subtitle: "Real human response times",
-    features: [
-      {
-        name: "Support access & speed",
-        desc: "Average live chat turnaround",
-        wh: { value: "< 15 min live chat response", desc: "Direct access to editorial and technical specialists", color: "text-writtenly-navy font-black text-lg" },
-        comp: { value: "24–48 hour ticket backlog", desc: "Automated chatbot barrier on non-enterprise tiers", color: "text-slate-700 font-semibold text-lg" }
-      },
-      {
-        name: "Onboarding & migration",
-        desc: "Switching friction support",
-        wh: { value: "✓ 1-on-1 guided migration assistance", desc: "We import your existing content templates and brand voice", color: "text-emerald-700 font-bold" },
-        comp: { value: "– Self-serve docs only", desc: "Paid onboarding packages start at $1,500+", color: "text-slate-500 font-semibold" }
-      }
-    ]
-  }
 ];
+
+function StatusBadge({ type }: { type: 'check' | 'cross' }) {
+  const isCheck = type === 'check';
+  return (
+    <span
+      className={`inline-flex shrink-0 w-5 h-5 rounded-full items-center justify-center text-white ${
+        isCheck ? 'bg-[#45B982]' : 'bg-[#E86C6C]'
+      }`}
+      aria-label={isCheck ? 'Included' : 'Not included'}
+    >
+      {isCheck ? (
+        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fillRule="evenodd"
+            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+            clipRule="evenodd"
+          />
+        </svg>
+      ) : (
+        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fillRule="evenodd"
+            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+            clipRule="evenodd"
+          />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+function ComparisonValue({ value, isPrimary = false }: { value: string; isPrimary?: boolean }) {
+  const trimmed = value.trim();
+  const isCheck = trimmed === '✓' || trimmed.startsWith('✓ ');
+  const isCross = trimmed === '✗' || trimmed === '✕' || trimmed.startsWith('✗ ') || trimmed.startsWith('✕ ');
+
+  if (trimmed === '✓') {
+    return <StatusBadge type="check" />;
+  }
+
+  if (trimmed === '✗' || trimmed === '✕') {
+    return <StatusBadge type="cross" />;
+  }
+
+  const label = isCheck || isCross ? trimmed.slice(1).trim() : trimmed;
+
+  return (
+    <div className="inline-flex items-center justify-center gap-2 text-center">
+      {isCheck && <StatusBadge type="check" />}
+      {isCross && <StatusBadge type="cross" />}
+      <span
+        className={`text-sm md:text-[15px] leading-snug ${
+          isPrimary ? 'font-bold text-writtenly-navy' : 'font-medium text-slate-600'
+        }`}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
 
 const testimonials = [
   {
@@ -253,16 +292,9 @@ export default function ComparePage() {
                     <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </a>
                   
-                  <div className="hidden sm:flex items-center ml-2 shrink-0">
-                    <svg className="w-12 h-10 text-[#3b2e5a] mt-1 -ml-1 transform -rotate-6" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M85 45 C 60 65, 30 55, 10 40" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-                      <path d="M84 44 C 62 66, 28 54, 11 41" stroke="currentColor" strokeWidth="1" fill="none" strokeLinecap="round" className="opacity-60" />
-                      <path d="M10 40 C 20 40, 25 30, 28 25 M10 40 C 15 48, 18 55, 20 60" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="font-['Caveat',_cursive] text-[#3b2e5a] text-[20px] md:text-[24px] tracking-wide whitespace-nowrap mt-1 transform -rotate-2 -ml-2">
-                      We get booked fast🔥
-                    </span>
-                  </div>
+                  <span className="hidden sm:inline-block font-['Caveat',_cursive] font-semibold text-xl sm:text-2xl text-[#0B1B36] whitespace-nowrap ml-2 shrink-0">
+                    ← We get booked fast
+                  </span>
                 </div>
 
                 <div className="pt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 border-t border-slate-100 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
@@ -396,143 +428,42 @@ export default function ComparePage() {
             <div className="border border-[#E1E6EF] rounded-b-2xl md:rounded-b-3xl md:rounded-tl-2xl overflow-hidden shadow-sm bg-white">
               {comparisonData.map((category, index) => (
                 <div key={category.id} className="flex flex-col">
-                  {/* Category Bar - Exact Navbar Color (bg-writtenly-navy) */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 bg-writtenly-navy text-white">
-                    {/* Col 1: Category Name */}
-                    <div className={`p-4 md:p-5 flex items-center border-b md:border-b-0 md:border-r border-white/10 ${index === 0 ? 'md:rounded-tl-2xl' : ''}`}>
-                      <h3 className="text-sm md:text-[16px] font-bold flex items-center gap-2.5 text-white">
-                        <svg className="w-5 h-5 opacity-90 shrink-0 text-[#F4772B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          {index === 0 ? (
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
-                          ) : (
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                          )}
-                        </svg>
-                        {category.title}
-                      </h3>
-                    </div>
-
-                    {/* Col 2: WrittenlyHub Category Summary */}
-                    <div className="p-4 md:p-5 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-white/10">
-                      {index === 0 ? (
-                        <>
-                          <div className="text-2xl md:text-[25px] font-black text-white mb-1 tracking-tight">
-                            <span className="text-[#F4772B]">$49</span> <span className="text-xs font-normal text-white/80">/ month</span>
-                          </div>
-                          <div className="text-xs md:text-[12px] font-medium text-white/95 flex items-center gap-1.5 justify-center">
-                            <div className="w-3.5 h-3.5 rounded-full bg-[#45B982] flex items-center justify-center text-white shrink-0">
-                              <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
-                            </div>
-                            <span>{category.subtitle}</span>
-                          </div>
-                        </>
-                      ) : (
-                        <div className="text-xs md:text-[12px] font-medium text-white/95 flex items-center gap-1.5 justify-center">
-                          <div className="w-3.5 h-3.5 rounded-full bg-[#45B982] flex items-center justify-center text-white shrink-0">
-                            <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
-                          </div>
-                          <span>{category.subtitle}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Col 3: Competitor Category Summary */}
-                    <div className="p-4 md:p-5 flex flex-col items-center justify-center text-center">
-                      {index === 0 ? (
-                        <>
-                          <div className="text-2xl md:text-[25px] font-bold text-white mb-1 tracking-tight">
-                            $99+ <span className="text-xs font-normal text-white/80">/ month</span>
-                          </div>
-                          <div className="text-xs md:text-[12px] font-medium text-white/95 flex items-center gap-1.5 justify-center">
-                            <div className="w-3.5 h-3.5 rounded-full bg-[#E86C6C] flex items-center justify-center text-white shrink-0">
-                              <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                            </div>
-                            <span>Legacy alternative with seat penalties</span>
-                          </div>
-                        </>
-                      ) : (
-                        <div className="text-xs md:text-[12px] font-medium text-white/95 flex items-center gap-1.5 justify-center">
-                          <div className="w-3.5 h-3.5 rounded-full bg-[#E86C6C] flex items-center justify-center text-white shrink-0">
-                            <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                          </div>
-                          <span>Legacy alternative limitations</span>
-                        </div>
-                      )}
-                    </div>
+                  {/* Category Header Bar */}
+                  <div className={`px-4 py-3.5 md:px-5 md:py-4 bg-writtenly-navy text-white flex items-center ${index === 0 ? 'md:rounded-tl-2xl' : ''}`}>
+                    <h3 className="text-sm md:text-[16px] font-bold flex items-center gap-2.5 text-white">
+                      <svg className="w-5 h-5 opacity-90 shrink-0 text-[#F4772B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                      </svg>
+                      {category.title}
+                    </h3>
                   </div>
 
-                  {/* Table Body (Features) */}
+                  {/* Table Body (Parameters) */}
                   <div className="flex flex-col">
                     {category.features.map((feature, fIdx) => (
                       <div key={fIdx} className="grid grid-cols-1 md:grid-cols-3 border-t border-[#E1E6EF]">
-                        
-                        {/* Feature Name */}
+                        {/* Parameter Name */}
                         <div className="p-4 md:p-5 bg-white flex flex-col justify-center border-b md:border-b-0 md:border-r border-[#E1E6EF]">
                           <div className="text-[13px] md:text-[14px] text-writtenly-navy font-semibold">
                             {feature.name}
                           </div>
-                          {feature.desc && (
-                            <div className="text-[10px] md:text-[11px] text-slate-500 mt-0.5">
-                              {feature.desc}
-                            </div>
-                          )}
                         </div>
 
-                        {/* WrittenlyHub Value (Continuous Soft Light Orange #FFF0E5 background) */}
-                        <div className="p-4 md:p-5 bg-[#FFF0E5] border-b md:border-b-0 md:border-r border-[#E1E6EF] flex flex-col justify-center">
-                          <div className="flex flex-col gap-2">
-                            {feature.wh.value && !feature.wh.value.startsWith('✓') && !feature.wh.value.startsWith('✕') && !feature.wh.value.startsWith('–') && (
-                              <div className="text-lg md:text-[21px] font-extrabold text-writtenly-navy text-center mb-0.5">
-                                {feature.wh.value.includes('$') ? (
-                                  <>
-                                    <span className="text-[#F4772B]">{feature.wh.value.split(' ')[0]}</span>{' '}
-                                    <span className="text-xs md:text-sm font-medium text-writtenly-navy/80">{feature.wh.value.substring(feature.wh.value.indexOf(' ') + 1)}</span>
-                                  </>
-                                ) : (
-                                  feature.wh.value
-                                )}
-                              </div>
-                            )}
-                            <div className="flex items-start gap-2.5">
-                              <div className="mt-0.5 shrink-0 w-[15px] h-[15px] rounded-full bg-[#45B982] flex items-center justify-center text-white">
-                                <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
-                              </div>
-                              <div className="text-writtenly-navy leading-relaxed text-[11px] md:text-[12px]">
-                                {(feature.wh.value.startsWith('✓') || feature.wh.value.startsWith('✕') || feature.wh.value.startsWith('–')) && (
-                                  <span className="font-bold text-writtenly-navy mr-1.5">{feature.wh.value.replace(/^[✓✕–]\s*/, '')}</span>
-                                )}
-                                {feature.wh.desc}
-                              </div>
-                            </div>
-                          </div>
+                        {/* WrittenlyHub Value */}
+                        <div className="p-4 md:p-5 bg-[#FFF0E5] border-b md:border-b-0 md:border-r border-[#E1E6EF] flex flex-col md:flex-row items-center justify-center gap-1.5">
+                          <span className="md:hidden text-[11px] font-bold uppercase tracking-wider text-[#F4772B]">
+                            WrittenlyHub
+                          </span>
+                          <ComparisonValue value={feature.wh} isPrimary />
                         </div>
 
-                        {/* Competitor Value (#FFFFFF Background) */}
-                        <div className="p-4 md:p-5 bg-white flex flex-col justify-center">
-                          <div className="flex flex-col gap-2">
-                            {feature.comp.value && !feature.comp.value.startsWith('✓') && !feature.comp.value.startsWith('✕') && !feature.comp.value.startsWith('–') && (
-                              <div className="text-lg md:text-[21px] font-bold text-writtenly-navy text-center mb-0.5">
-                                {feature.comp.value}
-                              </div>
-                            )}
-                            <div className="flex items-start gap-2.5">
-                              <div className={`mt-0.5 shrink-0 w-[15px] h-[15px] rounded-full flex items-center justify-center text-white ${feature.comp.value.startsWith('✓') ? 'bg-[#45B982]' : 'bg-[#E86C6C]'}`}>
-                                {feature.comp.value.startsWith('✓') ? (
-                                  <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
-                                ) : (
-                                  <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                                )}
-                              </div>
-                              <div className="text-slate-600 leading-relaxed text-[11px] md:text-[12px]">
-                                {(feature.comp.value.startsWith('✓') || feature.comp.value.startsWith('✕') || feature.comp.value.startsWith('–')) && (
-                                  <span className="font-semibold text-slate-800 mr-1.5">{feature.comp.value.replace(/^[✓✕–]\s*/, '')}</span>
-                                )}
-                                {feature.comp.desc}
-                              </div>
-                            </div>
-                          </div>
+                        {/* Competitor Value */}
+                        <div className="p-4 md:p-5 bg-white flex flex-col md:flex-row items-center justify-center gap-1.5">
+                          <span className="md:hidden text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            [Competitor]
+                          </span>
+                          <ComparisonValue value={feature.comp} />
                         </div>
-
                       </div>
                     ))}
                   </div>

@@ -7,28 +7,21 @@ import Image from 'next/image';
 import { Search, ArrowRight, ArrowLeft, ChevronDown, Plus, Minus, Star } from 'lucide-react';
 
 const topComparisons = [
-  { id: 'upwork', name: 'Upwork', letter: 'U', color: 'bg-[#14a800] text-white' },
-  { id: 'fiverr', name: 'Fiverr', letter: 'F', color: 'bg-[#1dbf73] text-white' },
-  { id: 'clearvoice', name: 'ClearVoice', letter: 'C', color: 'bg-[#ff5a00] text-white' },
+  { id: 'peppercontent', name: 'Peppercontent', letter: 'P', color: 'bg-[#5a5ce6] text-white' },
+  { id: 'content-whale', name: 'Content Whale', letter: 'C', color: 'bg-[#0ea5e9] text-white' },
+  { id: 'das-content-writing', name: 'Das Content Writing', letter: 'D', color: 'bg-[#ff5a00] text-white' },
 ];
 
 const competitors = [
-  { id: 'upwork', name: 'Upwork', category: 'Freelance Marketplaces', letter: 'U', color: 'bg-slate-100 text-slate-600' },
-  { id: 'fiverr', name: 'Fiverr', category: 'Freelance Marketplaces', letter: 'F', color: 'bg-slate-100 text-slate-600' },
-  { id: 'clearvoice', name: 'ClearVoice', category: 'Content Platforms', letter: 'C', color: 'bg-slate-100 text-slate-600' },
-  { id: 'verblio', name: 'Verblio', category: 'Content Platforms', letter: 'V', color: 'bg-slate-100 text-slate-600' },
-  { id: 'pepper-content', name: 'Pepper Content', category: 'Managed Services', letter: 'P', color: 'bg-slate-100 text-slate-600' },
-  { id: 'contentwriters', name: 'ContentWriters', category: 'Managed Services', letter: 'C', color: 'bg-slate-100 text-slate-600' },
-  { id: 'scripted', name: 'Scripted', category: 'Content Platforms', letter: 'S', color: 'bg-slate-100 text-slate-600' },
-  { id: 'writeraccess', name: 'WriterAccess', category: 'Freelance Marketplaces', letter: 'W', color: 'bg-slate-100 text-slate-600' },
-  { id: 'brafton', name: 'Brafton', category: 'Managed Services', letter: 'B', color: 'bg-slate-100 text-slate-600' },
-  { id: 'jasper-ai', name: 'Jasper AI', category: 'AI Tools', letter: 'J', color: 'bg-slate-100 text-slate-600' },
-  { id: 'copy-ai', name: 'Copy.ai', category: 'AI Tools', letter: 'C', color: 'bg-slate-100 text-slate-600' },
-  { id: 'surfer-seo', name: 'Surfer SEO', category: 'SEO Content', letter: 'S', color: 'bg-slate-100 text-slate-600' },
+  { id: 'peppercontent', name: 'Peppercontent', category: 'Content Platforms', letter: 'P', color: 'bg-slate-100 text-slate-700' },
+  { id: 'content-whale', name: 'Content Whale', category: 'Managed Services', letter: 'C', color: 'bg-slate-100 text-slate-700' },
+  { id: 'das-content-writing', name: 'Das Content Writing', category: 'Content Agencies', letter: 'D', color: 'bg-slate-100 text-slate-700' },
+  { id: 'social-panga', name: 'Social Panga', category: 'Creative & Digital Agencies', letter: 'S', color: 'bg-slate-100 text-slate-700' },
+  { id: 'fruitbowl', name: 'Fruitbowl', category: 'Creative & Digital Agencies', letter: 'F', color: 'bg-slate-100 text-slate-700' },
 ];
 
 const categories = [
-  'Freelance Marketplaces', 'Content Platforms', 'Managed Services', 'AI Tools', 'SEO Content'
+  'Content Platforms', 'Managed Services', 'Content Agencies', 'Creative & Digital Agencies'
 ];
 
 const faqs = [
@@ -42,7 +35,7 @@ const faqs = [
   },
   {
     q: "Which platforms can I compare?",
-    a: "You can compare WrittenlyHub against freelance marketplaces (like Upwork or Fiverr), managed content platforms (like ClearVoice or Verblio), and AI writing assistants."
+    a: "You can compare WrittenlyHub against content platforms and agencies including Peppercontent, Content Whale, Das Content Writing, Social Panga, and Fruitbowl."
   },
   {
     q: "Are the comparisons updated?",

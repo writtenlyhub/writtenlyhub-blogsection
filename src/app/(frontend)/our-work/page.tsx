@@ -1,12 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { SearchBar } from '@/components/ui/SearchBar';
-import { SuccessStoryCard } from '@/components/SuccessStories/SuccessStoryCard';
-import { SuccessStoryCategoryFilter } from '@/components/SuccessStories/SuccessStoryCategoryFilter';
-import { Pagination } from '@/components/ui/Pagination';
-import { getCachedSuccessStories, getCachedSuccessStoryCategories } from '@/lib/api/cache';
-import { getSuccessStories } from '@/lib/api/queries';
+import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { SearchX, ArrowRight } from 'lucide-react';
 import { FadeIn } from '@/components/ui/FadeIn';
 
@@ -71,30 +66,87 @@ export async function generateMetadata({ searchParams }: SuccessStoriesArchivePa
   };
 }
 
+interface PortfolioCaseStudyCard {
+  id: string;
+  slug: string;
+  clientName: string;
+  title: string;
+  shortDescription: string;
+  categoryName: string;
+  categorySlug: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+const FEATURED_CASE_STUDIES: PortfolioCaseStudyCard[] = [
+  {
+    id: 'everhope-oncology',
+    slug: 'everhope-oncology',
+    clientName: 'Everhope Oncology',
+    title: 'How we took a new cancer care brand from 0 to 423K+ Google clicks',
+    shortDescription:
+      'Doctor-approved content in English and Hindi, SEO, and AI search that grew a brand-new healthcare name from 0 to 423K+ organic clicks and 4K+ AI citations.',
+    categoryName: 'Healthcare',
+    categorySlug: 'healthcare',
+    imageUrl: '/images/case-studies/everhope-oncology/thumbnail.jpg',
+    imageAlt: 'Everhope Oncology Google Search results case study',
+  },
+  {
+    id: 'zeffy',
+    slug: 'zeffy',
+    clientName: 'Zeffy',
+    title: "How we grew Zeffy's organic traffic 25x and got it recommended by AI",
+    shortDescription:
+      'A research-led content system, 50+ comparison pages, and LLM optimization that grew organic traffic 25x, earned 3,600+ daily AI mentions, and lifted sign-ups 35%.',
+    categoryName: 'SaaS & Nonprofit Tech',
+    categorySlug: 'saas-nonprofit',
+    imageUrl: '/images/case-studies/zeffy/thumbnail.jpg',
+    imageAlt: 'Zeffy organic growth and AI search case study',
+  },
+  {
+    id: 'fi-money',
+    slug: 'fi-money',
+    clientName: 'Fi Money',
+    title: "How we taught money to speak Gen Z and grew Fi's organic traffic 41% in 120 days",
+    shortDescription:
+      'A compliance-approved finance content engine publishing 20 guides a month that grew organic traffic 41%, organic keywords 70%, and search traffic share 4.6x.',
+    categoryName: 'Fintech',
+    categorySlug: 'fintech',
+    imageUrl: '/images/case-studies/fi-money/thumbnail.jpg',
+    imageAlt: 'Fi Money organic traffic growth case study',
+  },
+  {
+    id: 'upgrad-study-abroad',
+    slug: 'upgrad-study-abroad',
+    clientName: 'upGrad Study Abroad',
+    title: 'How we grew upGrad Study Abroad to 1.2M+ organic visits a month',
+    shortDescription:
+      'A student search map and 774 research-led articles in two years that grew organic traffic from 843K to 1.2M+ monthly visits and won 10,261 SERP features.',
+    categoryName: 'EdTech',
+    categorySlug: 'edtech',
+    imageUrl: '/images/case-studies/upgrad-study-abroad/thumbnail.jpg',
+    imageAlt: 'upGrad Study Abroad organic growth case study',
+  },
+];
+
 export default async function SuccessStoriesArchivePage({ searchParams }: SuccessStoriesArchivePageProps) {
-  const { page, category, q } = await searchParams;
-  
-  const currentPage = parseInt(page || '1', 10);
+  const { category, q } = await searchParams;
   const categorySlug = category || 'all';
   const searchQuery = q || '';
 
-  const [rawStories, rawCategories] = await Promise.all([
-    getSuccessStories(12, currentPage, categorySlug),
-    getCachedSuccessStoryCategories(),
-  ]);
-
-  // Client side filtering for search query if not implemented in API cleanly.
-  // The API doesn't filter by searchQuery for Success Stories currently, let's filter it here for now.
-  let filteredStories = rawStories.docs;
+  let filteredStories = FEATURED_CASE_STUDIES;
+  if (categorySlug && categorySlug !== 'all') {
+    filteredStories = filteredStories.filter((story) => story.categorySlug === categorySlug);
+  }
   if (searchQuery) {
-    filteredStories = filteredStories.filter(story => 
-      story.title?.toLowerCase().includes(searchQuery.toLowerCase()) || 
-      story.clientName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      story.shortDescription?.toLowerCase().includes(searchQuery.toLowerCase())
+    const queryLower = searchQuery.toLowerCase();
+    filteredStories = filteredStories.filter(
+      (story) =>
+        story.title.toLowerCase().includes(queryLower) ||
+        story.clientName.toLowerCase().includes(queryLower) ||
+        story.shortDescription.toLowerCase().includes(queryLower),
     );
   }
-
-  const CATEGORIES = rawCategories.docs;
 
   return (
     <main className="w-full px-gutter max-w-container-max mx-auto pb-section-gap">
@@ -138,7 +190,7 @@ export default async function SuccessStoriesArchivePage({ searchParams }: Succes
                 href="/contact" 
                 className="relative flex items-center justify-between pl-6 pr-1.5 py-1.5 bg-gradient-to-br from-[#f8651c] to-[#e65005] shadow-[0_8px_20px_-6px_rgba(230,80,5,0.4)] hover:shadow-[0_12px_24px_-8px_rgba(230,80,5,0.6)] border border-white/20 rounded-full group transition-all duration-300 w-full max-w-[210px] transform hover:-translate-y-0.5"
               >
-                <span className="font-label-md text-[11px] sm:text-xs uppercase tracking-[0.15em] font-bold text-white ml-2">LET'S TALK</span>
+                <span className="font-label-md text-[11px] sm:text-xs uppercase tracking-[0.15em] font-bold text-white ml-2">LET&apos;S TALK</span>
                 
                 <div className="flex -space-x-2.5 ml-3 bg-white/15 rounded-full p-1 backdrop-blur-sm shadow-inner">
                   <img src="/images/authors/alex.webp" alt="Client" className="w-7 h-7 rounded-full border border-white/60 object-cover shadow-sm" />
@@ -147,16 +199,9 @@ export default async function SuccessStoriesArchivePage({ searchParams }: Succes
                 </div>
               </Link>
 
-              <div className="hidden sm:flex items-center gap-3 ml-2">
-                <svg className="w-12 h-10 text-[#3b2e5a]/60 -mt-2 transform -rotate-12" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M85 45 C 60 65, 30 55, 10 40" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                  <path d="M84 44 C 62 66, 28 54, 11 41" stroke="currentColor" strokeWidth="0.5" fill="none" strokeLinecap="round" className="opacity-60" />
-                  <path d="M10 40 C 20 40, 25 30, 28 25 M10 40 C 15 48, 18 55, 20 60" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="font-['Caveat',_cursive] text-[#3b2e5a] text-[20px] md:text-[24px] tracking-wide whitespace-nowrap mt-1 transform -rotate-2">
-                  We get booked fast🔥
-                </span>
-              </div>
+              <span className="hidden sm:inline-block font-['Caveat',_cursive] font-semibold text-xl sm:text-2xl text-[#0B1B36] whitespace-nowrap ml-2">
+                ← We get booked fast
+              </span>
             </div>
         </div>
         </div>
@@ -164,12 +209,33 @@ export default async function SuccessStoriesArchivePage({ searchParams }: Succes
 
       {/* Filter Pills */}
       <section className="py-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-start gap-6">
-          <SuccessStoryCategoryFilter categories={CATEGORIES as any} mobileVisibleCount={6} />
+        <div className="flex flex-wrap items-center gap-3">
+          {[
+            { name: 'All', slug: 'all' },
+            { name: 'Healthcare', slug: 'healthcare' },
+            { name: 'SaaS & Nonprofit Tech', slug: 'saas-nonprofit' },
+            { name: 'Fintech', slug: 'fintech' },
+            { name: 'EdTech', slug: 'edtech' },
+          ].map((cat) => {
+            const active = categorySlug === cat.slug;
+            return (
+              <Link
+                key={cat.slug}
+                href={cat.slug === 'all' ? '/our-work' : `/our-work?category=${cat.slug}`}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-writtenly-navy text-white'
+                    : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
+                }`}
+              >
+                {cat.name}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3-Column Success Story Portfolio Grid */}
+      {/* Success Story Portfolio Grid */}
       <section className="pb-16 py-12 min-h-[40vh]">
         {filteredStories.length > 0 ? (
           <FadeIn direction="up">
@@ -177,15 +243,32 @@ export default async function SuccessStoriesArchivePage({ searchParams }: Succes
               {filteredStories.map((story, index) => (
                 <React.Fragment key={story.id}>
                   <FadeIn delay={index * 0.1} direction="up" className="h-full">
-                    <SuccessStoryCard story={story as any} />
+                    <Link
+                      href={`/our-work/${story.slug}`}
+                      className="group flex flex-col cursor-pointer h-full"
+                    >
+                      <div className="relative aspect-[16/9] w-full rounded-[24px] overflow-hidden bg-surface-container-low border border-[#E8EAF0] shadow-[0_2px_8px_rgba(0,0,0,0.04)] mb-4 transition-all duration-300 group-hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] group-hover:border-[#D9DCE5]">
+                        <ImageWithFallback
+                          src={story.imageUrl}
+                          alt={story.imageAlt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="flex flex-col flex-1 px-1 mt-1">
+                        <div className="font-body-sm text-[12px] text-on-surface-variant/70 mb-2">
+                          {story.categoryName}
+                        </div>
+                        <h3 className="font-headline-md text-[17px] md:text-[19px] leading-[1.35] font-bold text-writtenly-navy tracking-tight group-hover:text-writtenly-orange transition-colors">
+                          {story.clientName} — {story.title}
+                        </h3>
+                      </div>
+                    </Link>
                   </FadeIn>
                 </React.Fragment>
               ))}
             </div>
-            {/* We could add pagination if needed, relying on rawStories.totalPages */}
-            {!searchQuery && rawStories.totalPages > 1 && (
-              <Pagination totalPages={rawStories.totalPages} currentPage={rawStories.page || 1} basePath="/our-work" />
-            )}
 
             {/* CTA Banner Section below the grid */}
             <div className="pt-16 pb-8">
@@ -206,7 +289,7 @@ export default async function SuccessStoriesArchivePage({ searchParams }: Succes
                     href="/contact" 
                     className="relative flex items-center justify-between pl-6 pr-1.5 py-1.5 bg-gradient-to-br from-[#f8651c] to-[#e65005] shadow-[0_8px_20px_-6px_rgba(230,80,5,0.4)] hover:shadow-[0_15px_30px_-10px_rgba(230,80,5,0.7)] border border-white/20 rounded-full group transition-all duration-300 transform hover:-translate-y-1 w-max"
                   >
-                    <span className="font-label-md text-[12px] uppercase tracking-[0.15em] font-bold text-white ml-2 mr-5 whitespace-nowrap">LET'S TALK</span>
+                    <span className="font-label-md text-[12px] uppercase tracking-[0.15em] font-bold text-white ml-2 mr-5 whitespace-nowrap">LET&apos;S TALK</span>
                     
                     <div className="flex -space-x-2.5 bg-white/15 rounded-full p-1 backdrop-blur-sm shadow-inner transition-transform group-hover:scale-105">
                       <img src="/images/authors/alex.webp" alt="Client" className="w-7 h-7 rounded-full border border-white/60 object-cover shadow-sm relative z-30" />
