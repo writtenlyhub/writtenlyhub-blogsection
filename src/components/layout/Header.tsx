@@ -90,7 +90,7 @@ const RESOURCES_ITEMS = [
   {
     title: 'Industries',
     description: 'Healthcare, FinTech, EdTech, SaaS, and more.',
-    href: '/services#industries',
+    href: '/industries',
     icon: Building2,
   },
 ];
