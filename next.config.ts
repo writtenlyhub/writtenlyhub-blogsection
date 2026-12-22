@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     '/api/[...slug]': ['./node_modules/**/*.node', './node_modules/@img/**/*']
   } : undefined,
   images: {
+    qualities: [75, 90, 95],
     remotePatterns: [
       {
         protocol: 'https',

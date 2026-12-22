@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 
 const everhopeCaseStudyData: CaseStudyData = {
   slug: 'everhope-oncology',
-  breadcrumbClient: 'Everhope Oncology',
+  breadcrumbClient: 'Everhope – Growth Story',
   eyebrow: 'CASE STUDY',
   h1Segments: [
     { text: 'How we took a new cancer care brand ' },
@@ -80,8 +80,8 @@ const everhopeCaseStudyData: CaseStudyData = {
   headlineStats: [
     { prefix: '0 → ', value: '423K+', label: 'ORGANIC CLICKS' },
     { prefix: '6 → ', value: '36', label: 'AUTHORITY SCORE' },
-    { value: '4K+', label: 'AI CITATIONS' },
     { value: '62%', label: 'OF ALL WEBSITE USERS CAME FROM ORGANIC', highlightOrange: true },
+    { value: '4K+', label: 'AI CITATIONS' },
   ],
   tldr: {
     label: 'TL;DR',
@@ -161,6 +161,18 @@ const everhopeCaseStudyData: CaseStudyData = {
             height: 682,
           },
         ],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: 'Monthly Search Console clicks.',
+        caption: '0 → 423K+ organic clicks over the growth period.',
+        pendingSlots: ['Additional verified graph pending: Google Search Console clicks trend'],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: 'Hindi & English ranking footprint.',
+        caption: '1,170+ page-one keywords across both languages.',
+        pendingSlots: ['Additional verified graph pending: Page-one keyword distribution'],
       },
     ],
   },

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 
 const fiMoneyCaseStudyData: CaseStudyData = {
   slug: 'fi-money',
-  breadcrumbClient: 'Fi Money',
+  breadcrumbClient: 'Fi Money – Growth Story',
   eyebrow: 'CASE STUDY',
   h1Segments: [
     { text: "How we taught money to speak Gen Z and grew Fi's organic traffic " },
@@ -68,8 +68,8 @@ const fiMoneyCaseStudyData: CaseStudyData = {
   headlineStats: [
     { value: '+41%', label: 'ORGANIC TRAFFIC' },
     { value: '+70%', label: 'ORGANIC KEYWORDS' },
-    { value: '4.6x', label: 'SEARCH TRAFFIC SHARE' },
     { value: '120', label: "DAYS. THAT'S ALL IT TOOK.", highlightOrange: true },
+    { value: '4.6x', label: 'SEARCH TRAFFIC SHARE' },
   ],
   tldr: {
     label: 'TL;DR',
@@ -95,8 +95,10 @@ const fiMoneyCaseStudyData: CaseStudyData = {
       { text: 'up and to the right.', orange: true },
     ],
     subline: "Gen Z doesn't read? Our graphs disagree.",
+    layout: 'bento',
     tiles: [
       {
+        bentoSpan: 'md:col-span-7',
         boldPrefix: 'Organic traffic 363K → 513K.',
         caption: '41% more people found Fi on Google.',
         chart: {
@@ -111,6 +113,7 @@ const fiMoneyCaseStudyData: CaseStudyData = {
         },
       },
       {
+        bentoSpan: 'md:col-span-5',
         boldPrefix: 'Search traffic share 5% → 23%.',
         caption: 'Among its competitors in India, Fi went from a sliver to nearly a quarter.',
         chart: {
@@ -125,6 +128,7 @@ const fiMoneyCaseStudyData: CaseStudyData = {
         },
       },
       {
+        bentoSpan: 'md:col-span-5',
         boldPrefix: 'Organic keywords 62K → 105K.',
         caption: '70% more searches where Fi shows up.',
         chart: {
@@ -139,9 +143,22 @@ const fiMoneyCaseStudyData: CaseStudyData = {
         },
       },
       {
+        bentoSpan: 'md:col-span-7',
         boldPrefix: 'Tax season, explained.',
         caption: 'Guides like "Old vs new tax regime" answered what young earners Google every tax season.',
         pendingSlots: ['Visual: Fi\'s "Old vs new tax regime" guide'],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: '120-day publishing sprint.',
+        caption: '20 compliance-approved guides shipped every month.',
+        pendingSlots: ['Additional verified graph pending: 120-day publishing & traffic curve'],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: 'Topical authority in personal finance.',
+        caption: 'Growing non-branded visibility across banking and tax queries.',
+        pendingSlots: ['Additional verified graph pending: Fi Money category ranking breakdown'],
       },
     ],
   },

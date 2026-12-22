@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 
 const zeffyCaseStudyData: CaseStudyData = {
   slug: 'zeffy',
-  breadcrumbClient: 'Zeffy',
+  breadcrumbClient: 'Zeffy – Growth Story',
   eyebrow: 'CASE STUDY',
   h1Segments: [
     { text: 'How ', orange: true },
@@ -69,8 +69,8 @@ const zeffyCaseStudyData: CaseStudyData = {
   headlineStats: [
     { prefix: '9K → ', value: '64K', label: 'KEYWORDS RANKED' },
     { value: '25x', label: 'ORGANIC TRAFFIC' },
-    { value: '3,600+', label: 'AI MENTIONS DAILY' },
     { value: '+35%', label: 'SIGN-UPS. THE ONE THAT MATTERS.', highlightOrange: true },
+    { value: '3,600+', label: 'AI MENTIONS DAILY' },
   ],
   tldr: {
     label: 'TL;DR, FOR THE BUSY ONES',
@@ -96,26 +96,43 @@ const zeffyCaseStudyData: CaseStudyData = {
       { text: 'that go up and to the right.' },
     ],
     subline: 'Sorry, we had to.',
+    layout: 'bento',
     tiles: [
       {
+        bentoSpan: 'md:col-span-7',
         boldPrefix: '9K → 64K keywords.',
         caption: 'You can probably guess where we started.',
         pendingSlots: ['Semrush keyword trend for zeffy.com (9K → 64K) (Asset 2)'],
       },
       {
+        bentoSpan: 'md:col-span-5',
         boldPrefix: 'Ask ChatGPT.',
         caption: 'It names Zeffy first.',
         pendingSlots: ['ChatGPT answer to "What\'s the best free fundraising platform for nonprofits?" (Asset 3)'],
       },
       {
+        bentoSpan: 'md:col-span-5',
         boldPrefix: '50+ comparison pages.',
         caption: "Zeffy's $0 next to everyone's fees.",
         pendingSlots: ['Screenshot of one live Zeffy comparison page (Asset 4)'],
       },
       {
+        bentoSpan: 'md:col-span-7',
         boldPrefix: 'The topic map.',
         caption: 'Every nonprofit question, one page to answer it.',
         pendingSlots: ['Zeffy topic map (Asset 5)'],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: '25x organic traffic growth.',
+        caption: 'Compounding non-branded search traffic across US and Canada.',
+        pendingSlots: ['Additional verified graph pending: Zeffy organic traffic curve'],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: '3,600+ daily AI mentions.',
+        caption: 'Consistent visibility across AI answer engines.',
+        pendingSlots: ['Additional verified graph pending: Zeffy AI visibility trend'],
       },
     ],
   },

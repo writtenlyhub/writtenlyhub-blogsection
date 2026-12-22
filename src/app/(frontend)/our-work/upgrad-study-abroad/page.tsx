@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 
 const upgradCaseStudyData: CaseStudyData = {
   slug: 'upgrad-study-abroad',
-  breadcrumbClient: 'upGrad Study Abroad',
+  breadcrumbClient: 'upGrad – Growth Story',
   eyebrow: 'CASE STUDY',
   h1Segments: [
     { text: 'How we grew upGrad Study Abroad to ' },
@@ -79,8 +79,8 @@ const upgradCaseStudyData: CaseStudyData = {
   headlineStats: [
     { prefix: '843K → ', value: '1.2M', label: 'MONTHLY ORGANIC VISITS' },
     { prefix: '72K → ', value: '137K', label: 'RANKING KEYWORDS' },
-    { prefix: '0 → ', value: '10K+', label: 'SERP FEATURES WON' },
     { value: '$812K', label: "MONTHLY TRAFFIC VALUE. THE CFO'S FAVORITE.", highlightOrange: true },
+    { prefix: '0 → ', value: '10K+', label: 'SERP FEATURES WON' },
   ],
   tldr: {
     label: 'TL;DR',
@@ -107,8 +107,10 @@ const upgradCaseStudyData: CaseStudyData = {
     ],
     subline: 'Students do their homework. So did we.',
     footnote: 'All figures from Semrush.',
+    layout: 'bento',
     tiles: [
       {
+        bentoSpan: 'md:col-span-7',
         boldPrefix: '72K → 137K ranking keywords.',
         caption: 'Nearly twice the searches where students found upGrad.',
         chart: {
@@ -125,6 +127,7 @@ const upgradCaseStudyData: CaseStudyData = {
         },
       },
       {
+        bentoSpan: 'md:col-span-5',
         boldPrefix: '$281K → $812K a month.',
         caption: 'What upGrad would pay Google Ads for the same visits.',
         chart: {
@@ -139,6 +142,7 @@ const upgradCaseStudyData: CaseStudyData = {
         },
       },
       {
+        bentoSpan: 'md:col-span-5',
         boldPrefix: '0 → 10,261 SERP features.',
         caption: "upGrad started showing up in Google's answer boxes, not just the blue links.",
         chart: {
@@ -152,11 +156,24 @@ const upgradCaseStudyData: CaseStudyData = {
         },
       },
       {
+        bentoSpan: 'md:col-span-7',
         boldPrefix: '774 articles, 1.1M words.',
         caption: 'One answer for every question a student asks before applying.',
         pendingSlots: [
           'Visual: four published upGrad articles, one each on IELTS, scholarships, education loans and university shortlists',
         ],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: '843K → 1.2M+ monthly visits.',
+        caption: 'Sustained organic growth across two academic intake cycles.',
+        pendingSlots: ['Additional verified graph pending: Monthly organic traffic curve'],
+      },
+      {
+        bentoSpan: 'md:col-span-6',
+        boldPrefix: 'Topical coverage across study destinations.',
+        caption: 'Structured guides covering exams, visas, and university shortlists.',
+        pendingSlots: ['Additional verified graph pending: Topic cluster visibility breakdown'],
       },
     ],
   },

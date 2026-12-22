@@ -277,6 +277,26 @@ html.lenis, html.lenis body {
   object-fit: unset;
 }
 
+/* Subtle hand-drawn doodle arrow nudge toward slider handle */
+@keyframes doodle-nudge {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(4px, 3px) rotate(3deg);
+  }
+}
+
+.animate-doodle-nudge {
+  animation: doodle-nudge 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-doodle-nudge {
+    animation: none !important;
+  }
+}
+
 
 
 

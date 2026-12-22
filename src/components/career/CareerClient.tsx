@@ -8,6 +8,8 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { TeamCharacterIllustration, type TeamKey } from './CareerIllustrations';
+import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 const WHO_WE_HIRE = [
   {
@@ -227,27 +229,40 @@ export function CareerClient() {
   return (
     <div className="bg-white text-writtenly-navy antialiased">
       {/* ── 01 HERO ── */}
-      <section className="pt-20 sm:pt-28 pb-24 sm:pb-28 bg-white">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-16">
-          <div className="flex flex-wrap items-center gap-12 lg:gap-16">
+      <section className="pt-12 pb-16 md:pt-18 md:pb-22 bg-white">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12">
+          <div className="flex flex-wrap items-center gap-10 lg:gap-14">
             {/* Left Copy */}
             <div className="flex-[1_1_520px] min-w-0 flex flex-col gap-7">
-              <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F] uppercase">
+              <div
+                className="animate-fade-in-up flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F] uppercase"
+                style={{ animationDelay: '100ms' }}
+              >
                 <span className="w-2 h-2 bg-writtenly-orange inline-block" />
                 <span>CAREERS</span>
               </div>
 
-              <h1 className="font-display font-semibold text-5xl sm:text-6xl lg:text-[78px] leading-[1.02] tracking-[-0.04em] text-writtenly-navy">
-                <span className="block">Be creative.</span>
-                <span className="block">Be useful.</span>
-                <span className="block text-writtenly-orange">Ideally, both.</span>
-              </h1>
+              <AnimatedHeroTitle
+                parts={[
+                  { text: 'Be creative.', className: 'text-writtenly-navy block', noSpaceAfter: true },
+                  { text: 'Be useful.', className: 'text-writtenly-navy block', noSpaceAfter: true },
+                  { text: 'Ideally, both.', className: 'text-writtenly-orange block' },
+                ]}
+                className="font-display font-semibold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.06] tracking-[-0.03em]"
+                baseDelay={0.15}
+                letterDelay={0.025}
+              />
 
-              <p className="text-lg sm:text-[20px] leading-[1.55] text-[#44443F] max-w-[540px]">
-                We&apos;re a marketing team that makes brands hard to miss and easy to choose. Bring big ideas, care about how they land, and you&apos;ll fit right in.
-              </p>
+              <div className="animate-fade-in-up" style={{ animationDelay: '550ms' }}>
+                <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#44443F] max-w-[540px]">
+                  We&apos;re a marketing team that makes brands hard to miss and easy to choose. Bring big ideas, care about how they land, and you&apos;ll fit right in.
+                </p>
+              </div>
 
-              <div className="flex flex-wrap items-center gap-6 mt-2">
+              <div
+                className="animate-fade-in-up flex flex-wrap items-center gap-6 mt-2"
+                style={{ animationDelay: '650ms' }}
+              >
                 <a
                   href="#apply"
                   className="bg-writtenly-orange hover:bg-[#e24e06] text-white text-base font-semibold px-7 py-4 rounded-full shadow-[0_10px_24px_-6px_rgba(234,88,12,0.45)] transition-all hover:-translate-y-0.5"
@@ -265,7 +280,10 @@ export function CareerClient() {
             </div>
 
             {/* Right Card: TEAM PHOTO, 2026 (with rotated backing card & skeleton bars) */}
-            <div className="flex-[1_1_380px] min-w-0 flex justify-center relative">
+            <div
+              className="animate-fade-in-up flex-[1_1_380px] min-w-0 flex justify-center relative"
+              style={{ animationDelay: '700ms' }}
+            >
               <div className="relative w-full max-w-[420px]">
                 {/* Rotated warm backing card */}
                 <div className="absolute top-4 inset-x-0 h-[94%] bg-[#F3F3F0] rounded-[20px] -rotate-4" />
@@ -318,14 +336,14 @@ export function CareerClient() {
 
       {/* ── 02 WHO WE HIRE ── */}
       <section className="border-t border-[#ECECE8] bg-white">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-16 py-24 flex flex-col gap-12">
-          <div className="flex flex-wrap justify-between items-end gap-5">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-24 flex flex-col gap-12">
+          <ScrollReveal className="flex flex-wrap justify-between items-end gap-5">
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
                 <span className="w-2 h-2 bg-writtenly-orange inline-block" />
                 <span>WHO WE HIRE</span>
               </div>
-              <h2 className="font-display font-semibold text-4xl sm:text-[48px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+              <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
                 You&apos;ll fit right in if{' '}
                 <span className="text-writtenly-orange">you…</span>
               </h2>
@@ -333,13 +351,13 @@ export function CareerClient() {
             <p className="text-base leading-[1.6] text-[#44443F] max-w-[340px]">
               No culture-fit buzzwords. Just the four things every good hire here has in common.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {WHO_WE_HIRE.map((item) => (
+            {WHO_WE_HIRE.map((item, idx) => (
+              <ScrollReveal key={item.code} delay={idx * 0.06}>
               <div
-                key={item.code}
-                className="bg-[#F6F6F3] rounded-[20px] p-8 flex flex-col gap-3.5"
+                className="bg-[#F6F6F3] rounded-[20px] p-8 flex flex-col gap-3.5 h-full"
               >
                 <span className="font-display text-sm font-semibold text-writtenly-orange">
                   {item.code}
@@ -349,6 +367,7 @@ export function CareerClient() {
                 </p>
                 <p className="text-[15px] leading-[1.6] text-[#44443F]">{item.body}</p>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -356,14 +375,14 @@ export function CareerClient() {
 
       {/* ── 03 THE TEAMS ── */}
       <section id="teams" className="bg-[#F3F3F0]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-16 py-24 flex flex-col gap-12">
-          <div className="flex flex-wrap justify-between items-end gap-5">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-24 flex flex-col gap-12">
+          <ScrollReveal className="flex flex-wrap justify-between items-end gap-5">
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
                 <span className="w-2 h-2 bg-writtenly-orange inline-block" />
                 <span>THE TEAMS</span>
               </div>
-              <h2 className="font-display font-semibold text-4xl sm:text-[48px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+              <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
                 Which one <span className="text-writtenly-orange">are you?</span>
               </h2>
               <p className="text-[17px] leading-[1.6] text-[#44443F] max-w-[560px]">
@@ -377,13 +396,13 @@ export function CareerClient() {
             >
               See how we work
             </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TEAMS.map((team) => (
+            {TEAMS.map((team, idx) => (
+              <ScrollReveal key={team.key} delay={Math.min(idx * 0.06, 0.3)}>
               <div
-                key={team.key}
-                className={`${team.cardBg} rounded-[24px] p-[18px] pb-[26px] flex flex-col gap-3.5 transition-transform duration-200 hover:-translate-y-1`}
+                className={`${team.cardBg} rounded-[24px] p-[18px] pb-[26px] flex flex-col gap-3.5 transition-transform duration-200 hover:-translate-y-1 h-full`}
               >
                 <div className="h-[190px] bg-white rounded-[18px] px-6 pt-2.5 flex items-end justify-center overflow-hidden">
                   <TeamCharacterIllustration team={team.key} />
@@ -409,6 +428,7 @@ export function CareerClient() {
                   </button>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -416,14 +436,14 @@ export function CareerClient() {
 
       {/* ── 04 LIFE AT WH (Vibe Check Polaroid Wall) ── */}
       <section className="bg-white overflow-hidden">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-16 py-24 flex flex-wrap items-center gap-12 lg:gap-16">
+        <ScrollReveal className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-24 flex flex-wrap items-center gap-10 lg:gap-14">
           {/* Left Copy */}
           <div className="flex-[1_1_380px] flex flex-col gap-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               <span>LIFE AT WH</span>
             </div>
-            <h2 className="font-display font-semibold text-4xl sm:text-[48px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+            <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
               Before you apply,{' '}
               <span className="text-writtenly-orange">do a vibe check.</span>
             </h2>
@@ -507,19 +527,19 @@ export function CareerClient() {
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* ── 05 APPLY ── */}
       <section id="apply" className="bg-[#F3F3F0]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-16 py-24 sm:py-28 flex flex-wrap gap-12 lg:gap-16 items-start">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-24 sm:py-28 flex flex-wrap gap-12 lg:gap-16 items-start">
           {/* Left: Heading + What Happens Next */}
           <div className="flex-[1_1_320px] flex flex-col gap-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               <span>APPLY</span>
             </div>
-            <h2 className="font-display font-semibold text-4xl sm:text-[48px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+            <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
               Pitch yourself{' '}
               <span className="text-writtenly-orange">in five minutes.</span>
             </h2>

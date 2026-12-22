@@ -21,6 +21,12 @@ export const Media: CollectionConfig = {
         width: 1024,
         withoutEnlargement: true,
       },
+      {
+        name: 'og',
+        width: 1200,
+        height: 675,
+        withoutEnlargement: true,
+      },
     ],
     adminThumbnail: 'thumbnail',
     mimeTypes: ['image/*'],

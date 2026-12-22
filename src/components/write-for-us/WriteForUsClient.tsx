@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 interface AccordionItem {
   id: string;
@@ -250,7 +251,7 @@ export function WriteForUsClient() {
       </div>
 
       {/* Guidelines Accordions */}
-      <div className="animate-fade-in-up space-y-3.5" style={{ animationDelay: '950ms' }}>
+      <ScrollReveal className="space-y-3.5">
         {ACCORDION_ITEMS.map((item) => {
           const Icon = item.icon;
           const isOpen = openId === item.id;
@@ -291,7 +292,7 @@ export function WriteForUsClient() {
             </div>
           );
         })}
-      </div>
+      </ScrollReveal>
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, PointerEvent, KeyboardEvent } from 'react';
 import Image from 'next/image';
-import { GripVertical } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { CaseStudyAssetImage, CaseStudyTableRow } from './types';
 
 interface CaseStudyBeforeAfterProps {
@@ -32,6 +32,7 @@ export function CaseStudyBeforeAfter({
 }: CaseStudyBeforeAfterProps) {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleMove = (clientX: number) => {
@@ -44,6 +45,7 @@ export function CaseStudyBeforeAfter({
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    setHasInteracted(true);
     setIsDragging(true);
     handleMove(e.clientX);
   };
@@ -63,9 +65,11 @@ export function CaseStudyBeforeAfter({
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
+      setHasInteracted(true);
       setSliderPosition((prev) => Math.max(2, prev - 5));
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
+      setHasInteracted(true);
       setSliderPosition((prev) => Math.min(98, prev + 5));
     }
   };
@@ -183,14 +187,56 @@ export function CaseStudyBeforeAfter({
           )}
         </div>
 
-        {/* Minimal Divider & Drag Handle */}
+        {/* Minimal Divider & Drag Handle with Directional Arrows */}
         <div
           className="absolute inset-y-0 w-0.5 bg-[#EA580C] z-20 pointer-events-none"
           style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border-2 border-[#EA580C] text-[#EA580C] shadow-md flex items-center justify-center">
-            <GripVertical className="w-4 h-4" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-9 rounded-full bg-white border-2 border-[#EA580C] text-[#EA580C] shadow-[0_4px_14px_rgba(234,88,12,0.28)] flex items-center justify-center">
+            <ChevronLeft className="w-4 h-4 -mr-0.5" aria-hidden="true" />
+            <ChevronRight className="w-4 h-4 -ml-0.5" aria-hidden="true" />
           </div>
+
+          {/* Animated Handwritten Doodle Instruction ("DRAG ME!") */}
+          {!hasInteracted && (
+            <div
+              data-doodle-instruction="true"
+              aria-hidden="true"
+              className="absolute top-1/2 left-1/2 -translate-x-[126%] -translate-y-[118%] sm:-translate-x-[132%] sm:-translate-y-[122%] flex flex-col items-end pointer-events-none select-none"
+            >
+              <span className="font-[family-name:var(--font-freestyle)] text-[24px] sm:text-[28px] leading-none text-[#fe6b00] -rotate-6 tracking-wide whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+                DRAG ME!
+              </span>
+              <svg
+                className="w-11 h-9 sm:w-13 sm:h-11 text-[#fe6b00] -mt-0.5 -mr-2 animate-doodle-nudge"
+                viewBox="0 0 64 52"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M7 8C19 7 34 14 43 26C48 33 52 39 55 44"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M8.5 9.5C21 9 34 15.5 42.5 27"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.55"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M44 41.5C48.5 43 52.5 44.2 55.8 45.2C55.4 41.5 55.2 37.5 56.5 33"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          )}
         </div>
       </div>
 

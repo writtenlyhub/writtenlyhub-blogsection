@@ -7,6 +7,7 @@ import { AuthorStats } from '@/components/author/AuthorStats';
 import { AuthorContentStream } from '@/components/author/AuthorContentStream';
 import { Newsletter } from '@/components/ui/Newsletter';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { toAbsoluteUrl } from '@/lib/seo/resolveArticleImage';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,7 +78,9 @@ export default async function AuthorProfilePage({ params }: AuthorPageProps) {
   const { author, allArticles, blogs, news } = profileData;
 
   const authorCanonicalUrl = `${SITE_URL}/author/${author.slug}`;
-  const authorAvatarUrl = author.avatarUrl || `${SITE_URL}/images/og/default-og.webp`;
+  const authorAvatarUrl = author.avatarUrl
+    ? toAbsoluteUrl(author.avatarUrl, SITE_URL)
+    : `${SITE_URL}/images/og/default-og.webp`;
 
   const sameAsLinks = [author.linkedin, author.twitter, author.website].filter(
     (link): link is string => Boolean(link)
@@ -91,15 +94,16 @@ export default async function AuthorProfilePage({ params }: AuthorPageProps) {
       mainEntity: {
         '@type': 'Person',
         name: author.name,
-        description: author.bio,
-        jobTitle: author.designation,
+        description: author.bio || undefined,
+        jobTitle: author.designation || undefined,
         image: authorAvatarUrl,
         url: authorCanonicalUrl,
+        ...(author.expertise && author.expertise.length > 0 ? { knowsAbout: author.expertise } : {}),
         sameAs: sameAsLinks.length > 0 ? sameAsLinks : undefined,
         worksFor: {
           '@type': 'Organization',
           name: 'WrittenlyHub',
-          url: 'https://writtenlyhub.com',
+          url: SITE_URL,
         },
       },
     },

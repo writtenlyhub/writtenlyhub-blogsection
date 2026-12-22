@@ -1,8 +1,6 @@
 'use client';
-import { m, LazyMotion, useReducedMotion } from 'framer-motion';
-import { ReactNode, useState, useEffect } from 'react';
 
-const loadFeatures = () => import('framer-motion').then((res) => res.domAnimation);
+import React, { ReactNode, useEffect, useRef, useState } from 'react';
 
 interface FadeInProps {
   children: ReactNode;
@@ -11,73 +9,98 @@ interface FadeInProps {
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
   duration?: number;
   distance?: number;
-  ease?: [number, number, number, number] | readonly [number, number, number, number];
+  blur?: number;
 }
 
 /**
- * A highly optimized, subtle entrance animation wrapper.
- * Automatically strips motion if the user prefers reduced motion.
- * Uses a conservative translation to feel premium, not distracting.
+ * Subtle glassy blur-to-clear scroll reveal wrapper (drop-in upgrade for FadeIn).
+ * Reveals once on viewport entry and respects `prefers-reduced-motion`.
  */
-export function FadeIn({ 
-  children, 
-  delay = 0, 
-  className = '', 
-  direction = 'up', 
-  duration = 1.2,
-  distance,
-  ease = [0.22, 1, 0.36, 1] as const
+export function FadeIn({
+  children,
+  delay = 0,
+  className = '',
+  direction = 'up',
+  duration = 0.85,
+  distance = 26,
+  blur = 9,
 }: FadeInProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const [isMounted, setIsMounted] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<'ssr' | 'hidden' | 'visible'>('ssr');
 
-  // Ensure we only mount the animation logic on the client.
-  // If JS fails, hydration fails, or we are on the server, the content remains fully visible.
   useEffect(() => {
-    setIsMounted(true);
+    const el = ref.current;
+    if (!el) {
+      setPhase('visible');
+      return;
+    }
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setPhase('visible');
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      setPhase('visible');
+      return;
+    }
+
+    setPhase('hidden');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            setPhase('visible');
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
-  const d = distance !== undefined ? distance : 30;
-
-  const getDirectionOffset = () => {
+  const getHiddenTransform = () => {
     switch (direction) {
-      case 'up': return { y: d };
-      case 'down': return { y: -d };
-      case 'left': return { x: d };
-      case 'right': return { x: -d };
-      default: return { x: 0, y: 0 };
+      case 'up':
+        return `translate3d(0, ${distance}px, 0)`;
+      case 'down':
+        return `translate3d(0, -${distance}px, 0)`;
+      case 'left':
+        return `translate3d(${distance}px, 0, 0)`;
+      case 'right':
+        return `translate3d(-${distance}px, 0, 0)`;
+      default:
+        return 'translate3d(0, 0, 0)';
     }
   };
 
-  // 1. Server-side rendering (isMounted = false)
-  // 2. Fallback if JS fails
-  // 3. User prefers reduced motion
-  if (!isMounted || prefersReducedMotion) {
-    return (
-      <div className={className}>
-        {children}
-      </div>
-    );
-  }
-
-  const hiddenState = { opacity: 0, ...getDirectionOffset() };
-  const visibleState = { opacity: 1, x: 0, y: 0 };
+  const isHidden = phase === 'hidden';
+  const transitionValue = `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, filter ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`;
 
   return (
-    <LazyMotion features={loadFeatures} strict>
-      <m.div
-        className={className}
-        initial={hiddenState}
-        whileInView={visibleState}
-        viewport={{ once: true, amount: 0.1, margin: "100px" }}
-        transition={{ 
-          duration, 
-          delay, 
-          ease
-        }}
-      >
-        {children}
-      </m.div>
-    </LazyMotion>
+    <div
+      ref={ref}
+      className={className}
+      style={
+        phase === 'ssr'
+          ? undefined
+          : {
+              opacity: isHidden ? 0 : 1,
+              transform: isHidden ? getHiddenTransform() : 'translate3d(0, 0, 0)',
+              filter: isHidden ? `blur(${blur}px)` : 'blur(0px)',
+              transition: transitionValue,
+              willChange: isHidden ? 'opacity, transform, filter' : 'auto',
+            }
+      }
+    >
+      {children}
+    </div>
   );
 }

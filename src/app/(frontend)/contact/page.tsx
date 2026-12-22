@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -100,7 +101,12 @@ function ContactCard({ initials, name, role, email, phone }: ContactCardProps) {
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ industry?: string }>;
+}) {
+  const { industry } = await searchParams;
   return (
     <>
       <div className="relative overflow-hidden">
@@ -166,7 +172,10 @@ export default function ContactPage() {
         >
           {/* Animated wrapper (server-rendered, CSS fires on first paint) */}
           <div className="animate-fade-in-up" style={{ animationDelay: '700ms' }}>
-            <ContactForm siteKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY} />
+            <ContactForm
+              siteKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+              initialIndustry={industry}
+            />
           </div>
 
           {/* Divider & Schedule Call Prompt */}
@@ -205,7 +214,7 @@ export default function ContactPage() {
           </div>
 
           {/* Leadership cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <ScrollReveal className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div
               className="animate-fade-in-up h-full"
               style={{ animationDelay: '1050ms' }}
@@ -230,7 +239,7 @@ export default function ContactPage() {
                 phone="+91 97654 19710"
               />
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Recruitment card (centered, narrower) */}
           <div

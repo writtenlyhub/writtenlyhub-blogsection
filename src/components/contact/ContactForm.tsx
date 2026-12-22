@@ -19,6 +19,7 @@ interface FormState {
 
 interface ContactFormProps {
   siteKey?: string;
+  initialIndustry?: string;
 }
 
 /**
@@ -59,7 +60,7 @@ function getRecaptchaToken(siteKey: string, action = 'contact'): Promise<string>
   });
 }
 
-export function ContactForm({ siteKey: propSiteKey }: ContactFormProps = {}) {
+export function ContactForm({ siteKey: propSiteKey, initialIndustry }: ContactFormProps = {}) {
   const [state, setState] = useState<FormState>({ status: 'idle' });
   const [isPending, startTransition] = useTransition();
   const formId = useId();
@@ -170,6 +171,12 @@ export function ContactForm({ siteKey: propSiteKey }: ContactFormProps = {}) {
       )}
 
       <div className="space-y-5 sm:space-y-6">
+        {initialIndustry && (
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF4EC] border border-[#FED7AA] px-3.5 py-1 text-xs font-semibold text-[#C2410C]">
+            <span>Industry focus:</span>
+            <span className="font-bold text-[#0B1B36]">{initialIndustry}</span>
+          </div>
+        )}
         {/* Field 1: Name & Company */}
         <div>
           <label
@@ -240,6 +247,7 @@ export function ContactForm({ siteKey: propSiteKey }: ContactFormProps = {}) {
             rows={5}
             required
             disabled={isSubmitting}
+            defaultValue={initialIndustry ? `Industry: ${initialIndustry}\n\n` : undefined}
             placeholder="Tell us about your project, goals, and any specific requirements..."
             className="w-full p-5 rounded-2xl text-writtenly-navy placeholder:text-slate-400 placeholder:font-normal text-[15px] resize-y min-h-[140px] bg-[#F3F4F8] border border-transparent hover:border-slate-300 focus:bg-white focus:border-writtenly-orange focus:outline-none focus:ring-4 focus:ring-writtenly-orange/15 transition-all duration-200 disabled:opacity-60"
           />

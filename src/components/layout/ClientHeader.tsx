@@ -38,6 +38,12 @@ const ABOUT_ITEMS = [
     href: '/services#process',
     icon: Workflow,
   },
+  {
+    title: 'Industries',
+    description: 'Healthcare, FinTech, EdTech, SaaS, and more.',
+    href: '/industries',
+    icon: Building2,
+  },
 ];
 
 const RESOURCES_ITEMS = [
@@ -88,12 +94,6 @@ const RESOURCES_ITEMS = [
     description: 'Pitch an original article to our editorial team.',
     href: '/write-for-us',
     icon: PenLine,
-  },
-  {
-    title: 'Industries',
-    description: 'Healthcare, FinTech, EdTech, SaaS, and more.',
-    href: '/industries',
-    icon: Building2,
   },
 ];
 

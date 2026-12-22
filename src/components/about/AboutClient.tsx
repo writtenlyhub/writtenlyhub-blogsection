@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowDown } from 'lucide-react';
+import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 const WHY_ITEMS = [
   {
@@ -313,39 +315,51 @@ export function AboutClient() {
   return (
     <div className="w-full bg-white text-writtenly-navy selection:bg-writtenly-orange/20">
       {/* 01 HERO */}
-      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 pt-16 pb-20 md:pt-28 md:pb-32 flex flex-wrap items-center gap-12 lg:gap-16">
-        <div className="flex-1 basis-[560px] min-w-0 flex flex-col gap-7">
-          <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
+      <section className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 pt-12 pb-16 md:pt-18 md:pb-22 flex flex-wrap items-center gap-10 lg:gap-14">
+        <div className="flex-1 basis-[480px] min-w-0 flex flex-col gap-5">
+          <div
+            className="animate-fade-in-up flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#55554F]"
+            style={{ animationDelay: '100ms' }}
+          >
             <span className="w-2 h-2 bg-writtenly-orange inline-block" />
             OUR STORY
           </div>
 
-          <h1 className="font-jakarta font-bold text-[42px] sm:text-[54px] lg:text-[66px] leading-[1.06] tracking-[-0.035em] text-writtenly-navy">
-            <span className="text-[#85857E]">
-              In 2020, we asked a simple question.
-            </span>{' '}
-            Why do good brands get{' '}
-            <span className="text-writtenly-orange">lost</span> in the noise?
-          </h1>
+          <AnimatedHeroTitle
+            parts={[
+              { text: 'In 2020, we asked a simple question.', className: 'text-[#85857E]' },
+              { text: 'Why do good brands get', className: 'text-writtenly-navy' },
+              { text: 'lost', className: 'text-writtenly-orange' },
+              { text: 'in the noise?', className: 'text-writtenly-navy' },
+            ]}
+            className="font-jakarta font-bold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.08] tracking-[-0.03em]"
+            baseDelay={0.15}
+            letterDelay={0.02}
+          />
 
-          <p className="text-[18px] sm:text-[20px] leading-[1.55] text-[#44443F] max-w-[540px]">
-            This is the story of how a small team set out to answer it: what we
-            tried, what we got wrong, and what we learned along the way.
-          </p>
+          <div className="animate-fade-in-up" style={{ animationDelay: '550ms' }}>
+            <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#44443F] max-w-[500px]">
+              This is the story of how a small team set out to answer it: what we
+              tried, what we got wrong, and what we learned along the way.
+            </p>
+          </div>
 
-          <a
-            href="#why"
-            className="inline-flex items-center gap-2.5 text-[15px] font-medium text-writtenly-navy hover:text-writtenly-orange transition-colors mt-2 w-fit"
-          >
-            <span>Read our story</span>
-            <ArrowDown className="w-[18px] h-[18px]" />
-          </a>
+          <div className="animate-fade-in-up" style={{ animationDelay: '650ms' }}>
+            <a
+              href="#why"
+              className="inline-flex items-center gap-2.5 text-[15px] font-medium text-writtenly-navy hover:text-writtenly-orange transition-colors mt-2 w-fit"
+            >
+              <span>Read our story</span>
+              <ArrowDown className="w-[18px] h-[18px]" />
+            </a>
+          </div>
         </div>
 
         {/* EST. 2020 Document Card */}
         <div
           aria-hidden="true"
-          className="flex-1 basis-[340px] min-w-0 flex justify-center"
+          className="animate-fade-in-up flex-1 basis-[340px] min-w-0 flex justify-center"
+          style={{ animationDelay: '700ms' }}
         >
           <div className="w-full max-w-[420px] bg-[#F6F6F3] rounded-[20px] px-9 pt-8 pb-10 flex flex-col gap-4 border border-[#ECECE8]">
             <div className="text-[12px] font-semibold tracking-[0.14em] text-[#55554F] mb-2">
@@ -369,7 +383,7 @@ export function AboutClient() {
 
       {/* 02 WHY WE EXIST */}
       <section id="why" className="border-t border-[#ECECE8]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-28 flex flex-wrap gap-12 lg:gap-16 items-start">
+        <div className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-22 flex flex-wrap gap-10 lg:gap-14 items-start">
           <div className="flex-1 basis-[340px] min-w-0 lg:sticky lg:top-28 flex flex-col gap-6">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
@@ -399,8 +413,8 @@ export function AboutClient() {
             {WHY_ITEMS.map((item, i) => {
               const isActive = activeWhy === i;
               return (
+                <ScrollReveal key={item.num} delay={i * 0.08}>
                 <div
-                  key={item.num}
                   onMouseEnter={() => setActiveWhy(i)}
                   onClick={() => setActiveWhy(i)}
                   className={`flex flex-col sm:flex-row gap-4 sm:gap-8 cursor-pointer transition-colors ${
@@ -431,6 +445,7 @@ export function AboutClient() {
                     </p>
                   </div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -439,18 +454,18 @@ export function AboutClient() {
 
       {/* 03 OUR PHILOSOPHY */}
       <section className="border-t border-[#ECECE8]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-28 flex flex-col gap-14 md:gap-16">
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
+        <div className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-22 flex flex-col gap-12 md:gap-14">
+          <ScrollReveal className="flex flex-col gap-4">
+            <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               OUR PHILOSOPHY
             </div>
-            <h2 className="font-jakarta font-bold text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.05] tracking-[-0.03em] max-w-[760px] text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] tracking-[-0.025em] max-w-[680px] text-writtenly-navy">
               What we believe, and what we&apos;d never trade it for.
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="flex flex-wrap gap-6">
+          <ScrollReveal delay={0.08} className="flex flex-wrap gap-6">
             <div className="flex-1 basis-[380px] bg-[#F6F6F3] rounded-[20px] p-9 sm:p-10 flex flex-col gap-4">
               <div className="text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
                 TODAY, WE
@@ -467,9 +482,9 @@ export function AboutClient() {
                 make sure the best brand gets chosen, not the loudest one.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="flex flex-col">
+          <ScrollReveal delay={0.12} className="flex flex-col">
             {PHILOSOPHY_ITEMS.map((item, i) => {
               const isActive = activePhil === i;
               return (
@@ -508,7 +523,7 @@ export function AboutClient() {
                 </div>
               );
             })}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -516,7 +531,7 @@ export function AboutClient() {
       <section className="bg-[#F3F3F0]">
         <div ref={trackRef} id="tl-track" className="relative lg:h-[2200px]">
           <div className="lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:min-h-[660px] flex items-center py-16 lg:py-0 overflow-hidden">
-            <div className="w-full mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 flex flex-col gap-9">
+            <div className="w-full mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 flex flex-col gap-8">
               <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-5">
                 <div className="flex flex-col gap-5 flex-1 basis-[440px]">
                   <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
@@ -638,19 +653,19 @@ export function AboutClient() {
 
       {/* 05 THE PEOPLE */}
       <section>
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-28 flex flex-col gap-14">
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
+        <div className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-22 flex flex-col gap-12">
+          <ScrollReveal className="flex flex-col gap-4">
+            <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               THE PEOPLE
             </div>
-            <h2 className="font-jakarta font-bold text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.05] tracking-[-0.03em] text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] tracking-[-0.025em] text-writtenly-navy">
               The minds at work.
             </h2>
-          </div>
+          </ScrollReveal>
 
           {/* Founders */}
-          <div className="flex flex-wrap gap-8">
+          <ScrollReveal delay={0.08} className="flex flex-wrap gap-8">
             {FOUNDERS.map((person) => (
               <div
                 key={person.name}
@@ -690,10 +705,10 @@ export function AboutClient() {
                 </div>
               </div>
             ))}
-          </div>
+          </ScrollReveal>
 
           {/* Leadership Team */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ScrollReveal delay={0.12} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {LEADERS.map((person) => (
               <div key={person.name} className="flex flex-col gap-3.5">
                 <div className="w-full aspect-square bg-[#ECECE7] rounded-[14px] p-6 flex flex-col justify-between border border-[#E2E2DC]">
@@ -716,10 +731,10 @@ export function AboutClient() {
                 </p>
               </div>
             ))}
-          </div>
+          </ScrollReveal>
 
           {/* Candids + Hiring Row */}
-          <div className="flex flex-col gap-6 pt-10 border-t border-[#ECECE8]">
+          <ScrollReveal delay={0.14} className="flex flex-col gap-6 pt-10 border-t border-[#ECECE8]">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               {CANDIDS.map((c) => (
                 <div
@@ -750,23 +765,23 @@ export function AboutClient() {
                 Want to be on this page? We&apos;re hiring →
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* 06 WHAT'S NEXT CTA */}
       <section className="bg-writtenly-navy text-white">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-28 md:py-36 flex flex-col gap-8">
-          <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#B5B5AE]">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-20 md:py-26 flex flex-col gap-7">
+          <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#B5B5AE]">
             <span className="w-2 h-2 bg-writtenly-orange inline-block" />
             WHAT&apos;S NEXT
           </div>
 
-          <h2 className="font-jakarta font-bold text-[44px] sm:text-[64px] lg:text-[84px] leading-[1.02] tracking-[-0.04em] max-w-[900px]">
+          <h2 className="font-jakarta font-bold text-[34px] sm:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.03em] max-w-[720px]">
             Your next chapter starts here.
           </h2>
 
-          <p className="text-[18px] sm:text-[20px] leading-[1.55] text-[#C9C9C3] max-w-[560px]">
+          <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#C9C9C3] max-w-[520px]">
             Tell us where you want to be found. We&apos;ll show you how to get
             there.
           </p>
@@ -789,7 +804,7 @@ export function AboutClient() {
           <p className="text-[14px] text-[#A8A8A2]">
             30 minutes. Real ideas. No pitch deck.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Search, ArrowRight, ArrowLeft, ChevronDown, Plus, Minus, Star } from 'lucide-react';
+import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 
 const topComparisons = [
   { id: 'peppercontent', name: 'Peppercontent', letter: 'P', color: 'bg-[#5a5ce6] text-white' },
@@ -61,20 +62,31 @@ export default function CompareDirectoryPage() {
     <div className="bg-[#f8f9fc] min-h-screen text-slate-900 font-sans pb-20">
       
       {/* Hero Section */}
-      <section className="relative bg-writtenly-navy overflow-hidden -mt-16 pt-28 pb-24 lg:pt-36 lg:pb-32 px-6 min-h-[90vh] flex items-center">
+      <section className="relative bg-writtenly-navy overflow-hidden -mt-16 pt-24 pb-20 lg:pt-28 lg:pb-24 px-6 sm:px-10 lg:px-12 min-h-[72vh] flex items-center">
         {/* Background Image */}
         <div className="absolute inset-0 bg-[url('/images/compare-bg.png')] bg-cover bg-center bg-no-repeat pointer-events-none"></div>
 
-        <div className="max-w-[1000px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center lg:px-8">
+        <div className="max-w-[1040px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center lg:px-4">
           {/* Left: Copy */}
           <div className="w-full lg:w-[550px] shrink-0 text-center lg:text-left mx-auto lg:mx-0 relative z-20">
-            <h1 className="font-display text-3xl sm:text-4xl md:text-[42px] lg:text-[45px] font-bold tracking-tight text-white leading-[1.15] mb-6">
-              <span className="text-writtenly-orange">Compare</span> content<br className="hidden sm:block" /> platforms — without the<br className="hidden sm:block" /> guesswork.
-            </h1>
-            <p className="font-body-md text-base md:text-lg lg:text-[17px] text-blue-100/90 leading-relaxed mb-8 max-w-[600px]">
-              Compare WrittenlyHub to top freelance marketplaces and content agencies — and see why leading marketing teams choose predictable quality over unpredictable freelancers.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+            <AnimatedHeroTitle
+              parts={[
+                { text: 'Compare', className: 'text-writtenly-orange' },
+                { text: 'content platforms — without the guesswork.', className: 'text-white' },
+              ]}
+              className="font-display text-3xl sm:text-4xl md:text-[42px] lg:text-[45px] font-bold tracking-tight leading-[1.15] mb-6"
+              baseDelay={0.15}
+              letterDelay={0.02}
+            />
+            <div className="animate-fade-in-up" style={{ animationDelay: '550ms' }}>
+              <p className="font-body-md text-base md:text-lg lg:text-[17px] text-blue-100/90 leading-relaxed mb-8 max-w-[600px]">
+                Compare WrittenlyHub to top freelance marketplaces and content agencies — and see why leading marketing teams choose predictable quality over unpredictable freelancers.
+              </p>
+            </div>
+            <div
+              className="animate-fade-in-up flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
+              style={{ animationDelay: '650ms' }}
+            >
               <Link href="#search" className="bg-writtenly-orange hover:bg-orange-600 text-white font-bold text-[14px] px-6 py-3 rounded-xl transition shadow-lg shadow-orange-500/20 w-full sm:w-auto text-center">
                 Get Started
               </Link>
@@ -82,7 +94,10 @@ export default function CompareDirectoryPage() {
           </div>
 
           {/* Right: Illustration */}
-          <div className="relative w-full aspect-[4/3] max-w-[260px] lg:max-w-[300px] mx-auto lg:ml-auto lg:mr-4 mt-8 lg:mt-0">
+          <div
+            className="animate-fade-in-up relative w-full aspect-[4/3] max-w-[260px] lg:max-w-[300px] mx-auto lg:ml-auto lg:mr-4 mt-8 lg:mt-0"
+            style={{ animationDelay: '700ms' }}
+          >
             {/* Base Blob */}
             <div className="absolute inset-2 bg-[#eafdf6] rounded-[60%_40%_30%_70%/60%_30%_70%_40%] shadow-2xl"></div>
             
@@ -109,7 +124,7 @@ export default function CompareDirectoryPage() {
         </div>
       </section>
       {/* Popular Comparisons Strip */}
-      <section className="max-w-[1000px] mx-auto px-6 pt-16 pb-8">
+      <section className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 pt-14 pb-8">
         <h3 className="font-bold text-writtenly-navy text-[17px] mb-6 text-left">Top comparisons nonprofits search for:</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[900px] mx-auto">
           {topComparisons.map((comp) => (
@@ -133,8 +148,8 @@ export default function CompareDirectoryPage() {
       </section>
 
       {/* Main Directory & Search */}
-      <section className="max-w-[1200px] mx-auto px-6 py-12 text-center">
-        <h2 className="font-display-lg text-4xl md:text-5xl lg:text-[54px] font-black text-writtenly-navy leading-[1.1] tracking-tight max-w-4xl mx-auto mb-10">
+      <section className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-12 text-center">
+        <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[40px] font-black text-writtenly-navy leading-[1.1] tracking-tight max-w-4xl mx-auto mb-10">
           See how <span className="text-writtenly-orange">WrittenlyHub</span> stacks up against top content platforms
         </h2>
 
@@ -170,7 +185,7 @@ export default function CompareDirectoryPage() {
       </section>
 
       {/* Competitors Grid */}
-      <section className="max-w-[1000px] mx-auto px-6 pb-20">
+      <section className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {visibleCompetitors.map((comp) => (
             <div key={comp.id} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center gap-4 transition hover:shadow-md group">
@@ -206,12 +221,12 @@ export default function CompareDirectoryPage() {
       </section>
 
       {/* Categories Carousel */}
-      <section id="categories" className="max-w-[1000px] mx-auto px-6 py-20 text-center">
+      <section id="categories" className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-16 text-center">
         <div className="flex flex-col items-center text-center mb-12">
           <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
             PLATFORM CAPABILITIES
           </span>
-          <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+          <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
             <span className="text-[#fd5a0a] font-extrabold">Compare</span>
             <span className="text-[#001b3d] font-extrabold">Categories</span>
           </h2>
@@ -264,7 +279,7 @@ export default function CompareDirectoryPage() {
           <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
             SUPPORT & INFO
           </span>
-          <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+          <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
             <span className="text-[#fd5a0a] font-extrabold">Common</span>
             <span className="text-[#001b3d] font-extrabold">Questions</span>
           </h2>
@@ -294,12 +309,12 @@ export default function CompareDirectoryPage() {
 
       {/* Trust Section */}
       <section className="bg-[#eafdf6] py-24 px-6 text-center">
-        <div className="max-w-[1000px] mx-auto">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12">
           <div className="flex flex-col items-center text-center mb-12">
             <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
               TRUSTED WORLDWIDE
             </span>
-            <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+            <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
               <span className="text-[#fd5a0a] font-extrabold">100+ Teams</span>
               <span className="text-[#001b3d] font-extrabold">Trust Us</span>
             </h2>
@@ -346,7 +361,7 @@ export default function CompareDirectoryPage() {
             <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
               CASE STUDIES
             </span>
-            <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+            <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
               <span className="text-[#fd5a0a] font-extrabold">The</span>
               <span className="text-[#001b3d] font-extrabold">Real Results</span>
             </h2>

@@ -1,17 +1,43 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Play, Search } from 'lucide-react';
+import { ArrowRight, Play, Search } from 'lucide-react';
 import AnimatedMetric from '@/components/ui/AnimatedMetric';
 import { CaseStudyBeforeAfter } from './CaseStudyBeforeAfter';
 import { CaseStudyImpactChart } from './CaseStudyImpactChart';
 import {
   GroupedIntentChart,
   HeroLaptopChart,
-  ProofBarChart,
 } from './CaseStudyProofCharts';
-import { ClientLogoRibbon } from '@/components/ui/ClientLogoRibbon';
+import { CaseStudyClientGrid } from './CaseStudyClientGrid';
+import { CaseStudyTldrCard } from './CaseStudyTldrCard';
+import { CaseStudyProofTileCard } from './CaseStudyProofTileCard';
+import { CaseStudyExecutionSection } from './CaseStudyExecutionSection';
+import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import type { CaseStudyData, CaseStudyHighlightedSegment } from './types';
+
+function StatPrefix({ prefix }: { prefix?: string }) {
+  if (!prefix) return null;
+  if (!prefix.includes('→')) return <span>{prefix}</span>;
+  const parts = prefix.split('→').map((p) => p.trim());
+  return (
+    <>
+      {parts.map((part, idx) => (
+        <React.Fragment key={idx}>
+          {part && <span>{part}</span>}
+          {idx < parts.length - 1 && (
+            <ArrowRight
+              className="w-[0.55em] h-[0.55em] text-[#4B5563] shrink-0"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
+          )}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
 
 function HighlightedText({ segments }: { segments: CaseStudyHighlightedSegment[] }) {
   return (
@@ -46,10 +72,14 @@ export function CaseStudyTemplate({
   return (
     <div className="bg-white text-[#0B1B36] font-sans">
       {/* ── Section 1: Header & Hero + Section 2: Hero Visual + Section 3: Headline Stats + Section 4: TL;DR ── */}
-      <section className="pt-10 sm:pt-14 pb-12 sm:pb-16">
+      <section className="pt-9 sm:pt-12 pb-10 sm:pb-14">
         <div className="max-w-[960px] mx-auto px-5 sm:px-8">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] mb-10 sm:mb-12">
+          <nav
+            aria-label="Breadcrumb"
+            className="animate-fade-in-up flex flex-wrap items-center gap-2 text-xs sm:text-[13px] mb-8 sm:mb-10"
+            style={{ animationDelay: '80ms' }}
+          >
             <Link href="/" className="text-[#6B7280] hover:text-[#EA580C] transition-colors">
               Home
             </Link>
@@ -61,32 +91,47 @@ export function CaseStudyTemplate({
             <span className="text-[#0B1B36] font-medium">{data.breadcrumbClient}</span>
           </nav>
 
-          {/* Eyebrow + H1 + Intro */}
+          {/* Clean Single-Column Hero: Eyebrow + H1 + Intro */}
           <div className="max-w-[780px]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B7280] mb-3">
+            <p
+              className="animate-fade-in-up text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B7280] mb-3"
+              style={{ animationDelay: '120ms' }}
+            >
               {data.eyebrow}
             </p>
-            <h1 className="font-display font-extrabold text-[32px] sm:text-[42px] md:text-[48px] leading-[1.12] tracking-tight text-[#0B1B36] mb-5">
-              <HighlightedText segments={data.h1Segments} />
-            </h1>
-            <p className="text-[15px] sm:text-[17px] leading-[1.65] text-[#4B5563] max-w-[620px]">
-              {data.intro}
-            </p>
+            <AnimatedHeroTitle
+              parts={data.h1Segments.map((seg) => ({
+                text: seg.text,
+                className: seg.orange ? 'text-[#EA580C]' : 'text-[#0B1B36]',
+                noSpaceAfter: true,
+              }))}
+              className="font-display font-extrabold text-[32px] sm:text-[42px] md:text-[48px] leading-[1.12] tracking-tight mb-5"
+              baseDelay={0.15}
+              letterDelay={0.02}
+            />
+            <div className="animate-fade-in-up" style={{ animationDelay: '550ms' }}>
+              <p className="text-[15px] sm:text-[17px] leading-[1.65] text-[#4B5563] max-w-[660px]">
+                {data.intro}
+              </p>
+            </div>
           </div>
 
-          {/* ── Headline Statistics (just below hero intro) ── */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 py-8 sm:py-10 mt-6 border-y border-slate-200/70 text-center items-start">
+          {/* Headline Statistics (below hero intro) */}
+          <div
+            className="animate-fade-in-up grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 py-7 sm:py-9 mt-7 border-y border-slate-200/70 text-center items-start"
+            style={{ animationDelay: '650ms' }}
+          >
             {data.headlineStats.map((stat, idx) => (
               <div key={idx} className="flex flex-col items-center">
                 <div
-                  className={`font-display font-extrabold text-[24px] sm:text-[30px] md:text-[34px] leading-none tracking-tight whitespace-nowrap ${
+                  className={`font-display font-extrabold text-[24px] sm:text-[28px] md:text-[32px] leading-none tracking-tight whitespace-nowrap inline-flex items-center justify-center gap-1.5 ${
                     stat.highlightOrange ? 'text-[#EA580C]' : 'text-[#0B1B36]'
                   }`}
                 >
-                  {stat.prefix && <span>{stat.prefix}</span>}
+                  <StatPrefix prefix={stat.prefix} />
                   <AnimatedMetric value={stat.value} />
                 </div>
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#4B5563] mt-3 max-w-[185px] leading-snug">
+                <p className="text-xs sm:text-[13px] font-semibold text-[#374151] mt-2.5 max-w-[195px] leading-snug">
                   {stat.label}
                 </p>
               </div>
@@ -94,7 +139,7 @@ export function CaseStudyTemplate({
           </div>
 
           {/* ── Section 2: Hero Visual (above the 6 fact boxes) ── */}
-          <div className="mt-8 rounded-[20px] sm:rounded-[24px] bg-[#0B1B36] p-5 sm:p-7 md:p-8 flex flex-col items-center justify-center">
+          <div className="mt-8 sm:mt-10 rounded-[20px] sm:rounded-[24px] bg-[#0B1B36] p-5 sm:p-7 md:p-8 flex flex-col items-center justify-center">
             {data.heroVisual.searchQuery && (
               <div className="w-full max-w-[440px] bg-white rounded-full px-4 py-2.5 flex items-center gap-3 shadow-md">
                 <Search className="w-4 h-4 text-[#6B7280] shrink-0" aria-hidden="true" />
@@ -182,11 +227,11 @@ export function CaseStudyTemplate({
           </div>
 
           {/* 6 Fact Boxes (3 x 2 on desktop) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-8 mb-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-7 mb-2">
             {data.factBoxes.map((box, index) => (
               <div
                 key={index}
-                className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(11,27,54,0.03)]"
+                className="rounded-xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-[0_10px_24px_-6px_rgba(11,27,54,0.12),0_4px_10px_-4px_rgba(11,27,54,0.08)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(11,27,54,0.16)] transition-all duration-200"
               >
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B7280] mb-1">
                   {box.label}
@@ -203,22 +248,9 @@ export function CaseStudyTemplate({
           </div>
 
           {/* ── Section 4: TL;DR ── */}
-          <div className="mt-10 sm:mt-12 rounded-2xl sm:rounded-[22px] bg-white border border-slate-200/80 shadow-[0_10px_35px_rgba(11,27,54,0.06)] p-6 sm:p-10">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-4">
-              {data.tldr.label}
-            </p>
-            <ul className="space-y-3.5">
-              {data.tldr.points.map((point, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-[15px] sm:text-base leading-[1.65] text-[#4B5563]">
-                  <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#0B1B36] shrink-0" aria-hidden="true" />
-                  <span>
-                    <strong className="font-bold text-[#0B1B36]">{point.lead}</strong>{' '}
-                    {point.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ScrollReveal>
+            <CaseStudyTldrCard label={data.tldr.label} points={data.tldr.points} />
+          </ScrollReveal>
 
           {data.proof.footnote && (
             <p className="text-center text-[11px] text-[#6B7280] mt-5">
@@ -229,120 +261,83 @@ export function CaseStudyTemplate({
       </section>
 
       {/* ── Section 5: The Proof ── */}
-      <section className="py-12 sm:py-16">
+      <section className="py-10 sm:py-14">
         <div className="max-w-[960px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-2">
-              {data.proof.eyebrow}
-            </p>
-            <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[42px] leading-[1.15] tracking-tight text-[#0B1B36]">
-              <HighlightedText segments={data.proof.headingSegments} />
-            </h2>
-            <p className="text-sm sm:text-base text-[#4B5563] mt-2">
-              {data.proof.subline}
-            </p>
+          <div className="text-center max-w-2xl mx-auto mb-9">
+            <ScrollReveal>
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#C2410C] mb-2.5">
+                {data.proof.eyebrow}
+              </p>
+              <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[42px] leading-[1.15] tracking-tight text-[#0B1B36]">
+                <HighlightedText segments={data.proof.headingSegments} />
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.08}>
+              <p className="text-[15px] sm:text-lg font-medium text-[#4B5563] mt-3">
+                {data.proof.subline}
+              </p>
+            </ScrollReveal>
           </div>
 
-          <div
-            className={
-              data.proof.layout === 'bento'
-                ? 'grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6'
-                : 'grid grid-cols-1 md:grid-cols-2 gap-6'
-            }
-          >
-            {data.proof.tiles.map((tile, idx) => {
-              const images = tile.images || [];
-              const pendingSlots = showDevPreviewLayout && tile.pendingSlots ? tile.pendingSlots : [];
-              const hasChart = Boolean(tile.chart);
-              const totalVisuals = images.length + pendingSlots.length + (hasChart ? 1 : 0);
-              const hasVisualArea = totalVisuals > 0;
-              const isSingleFlushImage = !hasChart && images.length === 1 && pendingSlots.length === 0;
-              const colSpanClass =
-                data.proof.layout === 'bento'
-                  ? tile.bentoSpan || 'md:col-span-6'
-                  : tile.fullWidth
-                    ? 'md:col-span-2'
-                    : '';
+          <ScrollReveal delay={0.12}>
 
-              return (
-                <div
+          {data.proof.layout === 'bento' && data.proof.tiles.length === 6 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+              {/* Column 1: Tall + Short */}
+              <div className="flex flex-col gap-4">
+                <CaseStudyProofTileCard
+                  tile={data.proof.tiles[0]}
+                  colSpanClass="md:flex-[1.3] md:min-h-[245px]"
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+                <CaseStudyProofTileCard
+                  tile={data.proof.tiles[3]}
+                  colSpanClass="md:flex-1 md:min-h-[185px]"
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+              </div>
+
+              {/* Column 2: Short + Tall */}
+              <div className="flex flex-col gap-4">
+                <CaseStudyProofTileCard
+                  tile={data.proof.tiles[1]}
+                  colSpanClass="md:flex-1 md:min-h-[185px]"
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+                <CaseStudyProofTileCard
+                  tile={data.proof.tiles[4]}
+                  colSpanClass="md:flex-[1.3] md:min-h-[245px]"
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+              </div>
+
+              {/* Column 3: Tall + Short */}
+              <div className="flex flex-col gap-4">
+                <CaseStudyProofTileCard
+                  tile={data.proof.tiles[2]}
+                  colSpanClass="md:flex-[1.3] md:min-h-[245px]"
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+                <CaseStudyProofTileCard
+                  tile={data.proof.tiles[5]}
+                  colSpanClass="md:flex-1 md:min-h-[185px]"
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {data.proof.tiles.map((tile, idx) => (
+                <CaseStudyProofTileCard
                   key={idx}
-                  className={`${colSpanClass} rounded-2xl border border-slate-200/70 bg-white overflow-hidden shadow-[0_4px_20px_rgba(11,27,54,0.04)] flex flex-col justify-between`}
-                >
-                  {hasChart && tile.chart ? (
-                    <ProofBarChart chart={tile.chart} />
-                  ) : hasVisualArea && isSingleFlushImage ? (
-                    <div
-                      className={`w-full flex-1 flex items-center justify-center ${
-                        tile.darkTheme ? 'bg-[#0B1B36]' : 'bg-white'
-                      }`}
-                    >
-                      <Image
-                        src={images[0].src}
-                        alt={images[0].alt}
-                        width={images[0].width || 1024}
-                        height={images[0].height || 682}
-                        quality={95}
-                        sizes={tile.fullWidth ? '(max-width: 768px) 100vw, 896px' : '(max-width: 768px) 100vw, 540px'}
-                        loading="lazy"
-                        className="w-full h-auto object-contain block"
-                      />
-                    </div>
-                  ) : (
-                    hasVisualArea && (
-                      <div
-                        className={`p-4 sm:p-5 bg-white grid gap-4 items-center ${
-                          totalVisuals > 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
-                        }`}
-                      >
-                        {images.map((img, imgIdx) => (
-                          <div
-                            key={`img-${imgIdx}`}
-                            className="relative rounded-xl overflow-hidden border border-slate-200/70 bg-white"
-                          >
-                            <Image
-                              src={img.src}
-                              alt={img.alt}
-                              width={img.width || 1024}
-                              height={img.height || 341}
-                              quality={95}
-                              sizes="(max-width: 768px) 100vw, 430px"
-                              loading="lazy"
-                              className="w-full h-auto object-contain block"
-                            />
-                          </div>
-                        ))}
-
-                        {pendingSlots.map((slotLabel, sIdx) => (
-                          <div
-                            key={`slot-${sIdx}`}
-                            className={`rounded-xl min-h-[160px] sm:min-h-[180px] flex items-center justify-center px-5 text-center ${
-                              tile.darkTheme
-                                ? 'bg-[#0B1B36] border border-dashed border-white/20 text-white/60'
-                                : 'bg-[#F7F5F0] border border-dashed border-slate-300/80 text-[#6B7280]'
-                            }`}
-                          >
-                            <span className="text-xs sm:text-sm">{slotLabel}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )
-                  )}
-
-                  <div
-                    className={`px-5 py-4 bg-white ${
-                      hasVisualArea ? 'border-t border-slate-100' : ''
-                    }`}
-                  >
-                    <p className="text-xs sm:text-sm leading-relaxed text-[#4B5563]">
-                      <strong className="font-bold text-[#0B1B36]">{tile.boldPrefix}</strong>{' '}
-                      {tile.caption}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  tile={tile}
+                  colSpanClass={tile.fullWidth ? 'md:col-span-2' : ''}
+                  showDevPreviewLayout={showDevPreviewLayout}
+                />
+              ))}
+            </div>
+          )}
+          </ScrollReveal>
 
           {data.proof.footnote && (
             <p className="text-center text-[11px] text-[#6B7280] mt-5">
@@ -353,22 +348,22 @@ export function CaseStudyTemplate({
       </section>
 
       {/* ── Section 6: The Problem + Section 7: Before & After Slider ── */}
-      <section className="py-12 sm:py-16">
+      <section className="py-8 sm:py-11">
         <div className="max-w-[960px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-2">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-6">
+            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#C2410C] mb-2.5">
               {data.problem.eyebrow}
             </p>
             <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[42px] leading-[1.15] tracking-tight text-[#0B1B36]">
               <HighlightedText segments={data.problem.headingSegments} />
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="max-w-[640px] mx-auto mb-12 sm:mb-14">
-            <p className="text-[15px] sm:text-base leading-[1.7] text-[#4B5563] mb-6">
+          <ScrollReveal delay={0.08} className="max-w-[640px] mx-auto mb-8 sm:mb-10">
+            <p className="text-[15px] sm:text-base leading-[1.7] text-[#4B5563] mb-5">
               {data.problem.paragraph}
             </p>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {data.problem.points.map((pt, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-[15px] sm:text-base leading-[1.65] text-[#4B5563]">
                   <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#0B1B36] shrink-0" aria-hidden="true" />
@@ -379,29 +374,31 @@ export function CaseStudyTemplate({
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
 
           {/* Section 7: Interactive Before & After Slider */}
-          <CaseStudyBeforeAfter
-            beforeLabel={data.beforeAfter.beforeLabel}
-            afterLabel={data.beforeAfter.afterLabel}
-            beforeCaption={data.beforeAfter.beforeCaption}
-            afterCaption={data.beforeAfter.afterCaption}
-            beforeImage={data.beforeAfter.beforeImage}
-            afterImage={data.beforeAfter.afterImage}
-            beforeTable={data.beforeAfter.beforeTable}
-            afterTable={data.beforeAfter.afterTable}
-            tableCaption={data.beforeAfter.tableCaption}
-            showDevPreviewLayout={showDevPreviewLayout}
-          />
+          <ScrollReveal delay={0.12}>
+            <CaseStudyBeforeAfter
+              beforeLabel={data.beforeAfter.beforeLabel}
+              afterLabel={data.beforeAfter.afterLabel}
+              beforeCaption={data.beforeAfter.beforeCaption}
+              afterCaption={data.beforeAfter.afterCaption}
+              beforeImage={data.beforeAfter.beforeImage}
+              afterImage={data.beforeAfter.afterImage}
+              beforeTable={data.beforeAfter.beforeTable}
+              afterTable={data.beforeAfter.afterTable}
+              tableCaption={data.beforeAfter.tableCaption}
+              showDevPreviewLayout={showDevPreviewLayout}
+            />
+          </ScrollReveal>
         </div>
       </section>
 
       {/* ── Section 8: The Impact & Interactive Graph ── */}
-      <section className="py-12 sm:py-16">
+      <section className="py-10 sm:py-14">
         <div className="max-w-[960px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-2">
+          <div className="text-center max-w-2xl mx-auto mb-9">
+            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#C2410C] mb-2.5">
               {data.impact.eyebrow}
             </p>
             <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[42px] leading-[1.15] tracking-tight text-[#0B1B36]">
@@ -410,14 +407,14 @@ export function CaseStudyTemplate({
           </div>
 
           {/* Impact Metrics */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-10 text-center items-start">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-9 text-center items-start">
             {data.impact.stats.map((stat, idx) => (
               <div key={idx} className="flex flex-col items-center">
-                <div className="font-display font-extrabold text-[26px] sm:text-[32px] md:text-[36px] leading-none tracking-tight text-[#0B1B36] whitespace-nowrap">
-                  {stat.prefix && <span>{stat.prefix}</span>}
+                <div className="font-display font-extrabold text-[26px] sm:text-[32px] md:text-[36px] leading-none tracking-tight text-[#0B1B36] whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+                  <StatPrefix prefix={stat.prefix} />
                   <AnimatedMetric value={stat.value} />
                 </div>
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#4B5563] mt-3 max-w-[185px] leading-snug">
+                <p className="text-xs sm:text-[13px] font-semibold text-[#374151] mt-2.5 max-w-[195px] leading-snug">
                   {stat.label}
                 </p>
               </div>
@@ -463,85 +460,73 @@ export function CaseStudyTemplate({
         </div>
       </section>
 
-      {/* ── Section 9: The Execution (4 Steps) ── */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-[960px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-2">
-              {data.execution.eyebrow}
+      {/* ── Section 9: Testimonial (immediately after Results / Impact) ── */}
+      {(data.testimonial || showDevPreviewLayout) && (
+        <section className="py-9 sm:py-12">
+          <ScrollReveal className="max-w-[760px] mx-auto px-5 sm:px-8">
+            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#C2410C] mb-3">
+              WORD ON THE STREET
             </p>
-            <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[42px] leading-[1.15] tracking-tight text-[#0B1B36]">
-              <HighlightedText segments={data.execution.headingSegments} />
-            </h2>
-          </div>
-
-          <div className="space-y-10 sm:space-y-14">
-            {data.execution.steps.map((step) => {
-              const hasImage = Boolean(step.image?.src);
-              const showRightColumn = hasImage || (showDevPreviewLayout && Boolean(step.pendingSlot));
-
-              return (
-                <div
-                  key={step.number}
-                  className={
-                    showRightColumn
-                      ? 'grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center'
-                      : 'rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 max-w-2xl mx-auto shadow-xs'
-                  }
-                >
-                  <div>
-                    <p className="text-xs font-bold text-[#C2410C] tracking-wider mb-1.5">
-                      {step.number}
-                    </p>
-                    <h3 className="font-display font-extrabold text-xl sm:text-[22px] leading-snug text-[#0B1B36] mb-3">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm sm:text-[15px] leading-[1.65] text-[#4B5563]">
-                      {step.body}
-                    </p>
-                  </div>
-
-                  {hasImage && step.image ? (
-                    <div className="rounded-2xl overflow-hidden border border-slate-200/70 bg-white shadow-[0_4px_20px_rgba(11,27,54,0.04)]">
-                      <Image
-                        src={step.image.src}
-                        alt={step.image.alt}
-                        width={step.image.width || 1000}
-                        height={step.image.height || 660}
-                        quality={95}
-                        sizes="(max-width: 768px) 100vw, 440px"
-                        loading="lazy"
-                        className="w-full h-auto object-contain block"
-                      />
-                    </div>
+            {data.testimonial ? (
+              <>
+                <blockquote className="font-display font-semibold text-xl sm:text-2xl leading-relaxed text-[#0B1B36] mb-6">
+                  {data.testimonial.quote}
+                </blockquote>
+                <div className="flex items-center gap-3.5">
+                  {data.testimonial.photo?.src ? (
+                    <Image
+                      src={data.testimonial.photo.src}
+                      alt={data.testimonial.photo.alt}
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      className="w-11 h-11 rounded-full object-cover border border-slate-200"
+                    />
                   ) : (
-                    showDevPreviewLayout &&
-                    step.pendingSlot && (
-                      <div className="rounded-2xl border border-dashed border-slate-300/80 bg-[#F7F5F0] aspect-[16/10] flex items-center justify-center px-6 text-center">
-                        <span className="text-xs sm:text-sm text-[#6B7280]">
-                          {step.pendingSlot}
-                        </span>
-                      </div>
-                    )
+                    <div className="w-11 h-11 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-bold text-[#0B1B36]">
+                      {data.testimonial.initials}
+                    </div>
                   )}
+                  <div>
+                    <p className="text-sm font-bold text-[#0B1B36]">{data.testimonial.name}</p>
+                    <p className="text-xs text-[#4B5563]">{data.testimonial.role}</p>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+              </>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-slate-300/80 bg-[#F7F5F0]/70 p-6">
+                <p className="font-display font-semibold text-lg sm:text-xl text-[#6B7280] mb-5">
+                  Asset #15 pending: Client testimonial quote from Saksham
+                </p>
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-[#0B1B36]">
+                    EO
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#0B1B36]">Client Name Pending</p>
+                    <p className="text-xs text-[#6B7280]">Role Pending, Everhope Oncology</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </ScrollReveal>
+        </section>
+      )}
 
-          {data.proof.footnote && (
-            <p className="text-center text-[11px] text-[#6B7280] mt-5">
-              {data.proof.footnote}
-            </p>
-          )}
-        </div>
-      </section>
+      {/* ── Section 10: The Execution (2-Column Stacked Layout) ── */}
+      <CaseStudyExecutionSection
+        eyebrow={data.execution.eyebrow}
+        headingSegments={data.execution.headingSegments}
+        steps={data.execution.steps}
+        footnote={data.proof.footnote}
+        showDevPreviewLayout={showDevPreviewLayout}
+      />
 
-      {/* ── Section 10: Meet the Client ── */}
-      <section className="py-12 sm:py-16">
+      {/* ── Section 11: Meet the Client ── */}
+      <section className="py-10 sm:py-14">
         <div className="max-w-[960px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-2">
+            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#C2410C] mb-2.5">
               {data.meetClient.eyebrow}
             </p>
             <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[42px] leading-[1.15] tracking-tight text-[#0B1B36]">
@@ -594,63 +579,10 @@ export function CaseStudyTemplate({
         </div>
       </section>
 
-      {/* ── Section 11: Testimonial ── */}
-      {(data.testimonial || showDevPreviewLayout) && (
-        <section className="py-10 sm:py-14">
-          <div className="max-w-[760px] mx-auto px-5 sm:px-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-3">
-              WORD ON THE STREET
-            </p>
-            {data.testimonial ? (
-              <>
-                <blockquote className="font-display font-semibold text-xl sm:text-2xl leading-relaxed text-[#0B1B36] mb-6">
-                  {data.testimonial.quote}
-                </blockquote>
-                <div className="flex items-center gap-3.5">
-                  {data.testimonial.photo?.src ? (
-                    <Image
-                      src={data.testimonial.photo.src}
-                      alt={data.testimonial.photo.alt}
-                      width={44}
-                      height={44}
-                      loading="lazy"
-                      className="w-11 h-11 rounded-full object-cover border border-slate-200"
-                    />
-                  ) : (
-                    <div className="w-11 h-11 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-bold text-[#0B1B36]">
-                      {data.testimonial.initials}
-                    </div>
-                  )}
-                  <div>
-                    <p className="text-sm font-bold text-[#0B1B36]">{data.testimonial.name}</p>
-                    <p className="text-xs text-[#4B5563]">{data.testimonial.role}</p>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-slate-300/80 bg-[#F7F5F0]/70 p-6">
-                <p className="font-display font-semibold text-lg sm:text-xl text-[#6B7280] mb-5">
-                  Asset #15 pending: Client testimonial quote from Saksham
-                </p>
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-[#0B1B36]">
-                    EO
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#0B1B36]">Client Name Pending</p>
-                    <p className="text-xs text-[#6B7280]">Role Pending, Everhope Oncology</p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
       {/* ── Section 12: Our Clients ── */}
-      <section className="py-10 sm:py-14">
-        <div className="max-w-[960px] mx-auto px-5 sm:px-8 text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2410C] mb-2">
+      <section className="py-9 sm:py-12">
+        <ScrollReveal className="max-w-[960px] mx-auto px-5 sm:px-8 text-center">
+          <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#C2410C] mb-2.5">
             {data.clients.eyebrow}
           </p>
           <h2 className="font-display font-extrabold text-[26px] sm:text-[34px] md:text-[38px] leading-[1.15] tracking-tight text-[#0B1B36]">
@@ -680,16 +612,14 @@ export function CaseStudyTemplate({
               ))}
             </div>
           ) : (
-            <div className="mt-8">
-              <ClientLogoRibbon />
-            </div>
+            <CaseStudyClientGrid />
           )}
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* ── Section 13: Final CTA ── */}
-      <section className="py-10 sm:py-16 pb-20">
-        <div className="max-w-[960px] mx-auto px-5 sm:px-8">
+      <section className="py-9 sm:py-14 pb-16">
+        <ScrollReveal className="max-w-[960px] mx-auto px-5 sm:px-8">
           <div className="rounded-[24px] sm:rounded-[32px] bg-[#FFF4EC] px-6 sm:px-12 py-12 sm:py-16 text-center">
             <h2 className="font-display font-extrabold text-[26px] sm:text-[34px] md:text-[40px] leading-[1.15] tracking-tight text-[#0B1B36] max-w-xl mx-auto">
               {data.finalCta.heading}
@@ -734,7 +664,7 @@ export function CaseStudyTemplate({
               {data.proof.footnote}
             </p>
           )}
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

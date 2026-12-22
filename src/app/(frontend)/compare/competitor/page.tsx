@@ -257,7 +257,7 @@ export default function ComparePage() {
 
 
       <section id="hero" className="relative py-16 lg:py-20 bg-white">
-        <div className="max-w-[1150px] mx-auto px-8 sm:px-12 lg:px-16 xl:px-20">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center lg:items-stretch">
 
 
@@ -479,14 +479,14 @@ export default function ComparePage() {
 
 
       <section id="ui-preview" className="bg-white py-16 md:py-24">
-        <div className="max-w-[1152px] mx-auto px-6 md:px-12 lg:px-16">
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12">
           <div className="flex flex-col gap-12">
 
             <div className="flex flex-col items-center text-center">
               <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
                 MODERN PRODUCT EXPERIENCE
               </span>
-              <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+              <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
                 <span className="text-[#fd5a0a] font-extrabold">The</span>
                 <span className="text-[#001b3d] font-extrabold">Product Experience</span>
               </h2>
@@ -537,7 +537,7 @@ export default function ComparePage() {
             <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
               CASE STUDIES
             </span>
-            <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+            <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
               <span className="text-[#fd5a0a] font-extrabold">The</span>
               <span className="text-[#001b3d] font-extrabold">Real Results</span>
             </h2>
@@ -653,7 +653,7 @@ export default function ComparePage() {
             <span className="w-1.5 h-1.5 rounded-full bg-writtenly-orange"></span>
             Customer Success
           </span>
-          <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+          <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
             <span className="text-[#fd5a0a] font-extrabold">Trusted by</span>
             <span className="text-[#001b3d] font-extrabold">top teams</span>
           </h2>
@@ -704,7 +704,7 @@ export default function ComparePage() {
             <span className="font-label-md text-label-md text-secondary-container uppercase tracking-widest font-bold mb-4 block">
               ALTERNATIVE COMPARISONS
             </span>
-            <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
+            <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 flex flex-row gap-3 justify-center w-full">
               <span className="text-[#fd5a0a] font-extrabold">The</span>
               <span className="text-[#001b3d] font-extrabold">Alternative Options</span>
             </h2>

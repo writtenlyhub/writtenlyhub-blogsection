@@ -12,6 +12,8 @@ import {
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
+import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 interface ChatScenario {
   prompt: string;
@@ -344,11 +346,14 @@ export function IndustryClient() {
   return (
     <div className="w-full bg-white text-writtenly-navy selection:bg-writtenly-orange/20">
       {/* 01 HERO */}
-      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 pt-12 pb-16 md:pt-20 md:pb-20 flex flex-col gap-16">
+      <section className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 pt-12 pb-16 md:pt-18 md:pb-22 flex flex-col gap-12">
         <div className="flex flex-wrap items-center gap-10 lg:gap-14">
           {/* Left Hero Copy */}
           <div className="flex-1 basis-[500px] min-w-0 flex flex-col gap-6">
-            <div className="text-[13px] text-[#55554F] flex items-center gap-2">
+            <div
+              className="animate-fade-in-up text-[13px] text-[#55554F] flex items-center gap-2"
+              style={{ animationDelay: '100ms' }}
+            >
               <Link
                 href="/services#industries"
                 className="hover:text-writtenly-navy transition-colors"
@@ -359,18 +364,28 @@ export function IndustryClient() {
               <span className="font-semibold text-writtenly-navy">B2B SaaS</span>
             </div>
 
-            <h1 className="font-jakarta font-bold text-[44px] sm:text-[56px] lg:text-[68px] leading-[1.03] tracking-[-0.04em] text-writtenly-navy text-balance">
-              Your buyers ask AI before they ask{' '}
-              <span className="text-writtenly-orange">sales.</span>
-            </h1>
+            <AnimatedHeroTitle
+              parts={[
+                { text: 'Your buyers ask AI before they ask', className: 'text-writtenly-navy' },
+                { text: 'sales.', className: 'text-writtenly-orange' },
+              ]}
+              className="font-jakarta font-bold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.06] tracking-[-0.03em] text-balance"
+              baseDelay={0.15}
+              letterDelay={0.025}
+            />
 
-            <p className="text-[18px] sm:text-[19px] leading-[1.6] text-[#44443F] max-w-[540px]">
-              We help B2B SaaS brands show up where software gets researched now:
-              Google, G2, Reddit and AI answers. Then we turn that visibility
-              into pipeline.
-            </p>
+            <div className="animate-fade-in-up" style={{ animationDelay: '550ms' }}>
+              <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#44443F] max-w-[540px]">
+                We help B2B SaaS brands show up where software gets researched now:
+                Google, G2, Reddit and AI answers. Then we turn that visibility
+                into pipeline.
+              </p>
+            </div>
 
-            <div className="flex flex-wrap items-center gap-6 mt-1">
+            <div
+              className="animate-fade-in-up flex flex-wrap items-center gap-6 mt-1"
+              style={{ animationDelay: '650ms' }}
+            >
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-full bg-writtenly-orange hover:bg-writtenly-orange-dark text-white text-[16px] font-semibold px-7 py-4 transition-colors shadow-sm"
@@ -385,7 +400,10 @@ export function IndustryClient() {
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-8 sm:gap-10 mt-3 pt-6 border-t border-[#ECECE8]">
+            <div
+              className="animate-fade-in-up flex flex-wrap gap-8 sm:gap-10 mt-3 pt-6 border-t border-[#ECECE8]"
+              style={{ animationDelay: '750ms' }}
+            >
               <div>
                 <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
                   60+
@@ -569,13 +587,13 @@ export function IndustryClient() {
 
       {/* 02 SOUND FAMILIAR */}
       <section className="border-t border-[#ECECE8]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-24 flex flex-col gap-12 md:gap-14">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-col gap-12 md:gap-14">
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               SOUND FAMILIAR?
             </div>
-            <h2 className="font-jakarta font-bold text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.06] tracking-[-0.03em] max-w-[760px] text-balance text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.06] tracking-[-0.03em] max-w-[760px] text-balance text-writtenly-navy">
               Three things every SaaS marketing lead tells us.
             </h2>
           </div>
@@ -606,19 +624,19 @@ export function IndustryClient() {
               </div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 03 RESULTS BENTO */}
       <section id="results" className="bg-[#F3F3F0]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-24 flex flex-col gap-12">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-col gap-12">
           <div className="flex flex-wrap justify-between items-end gap-5">
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
                 <span className="w-2 h-2 bg-writtenly-orange inline-block" />
                 RESULTS
               </div>
-              <h2 className="font-jakarta font-bold text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+              <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
                 Results, not reports.
               </h2>
             </div>
@@ -756,18 +774,18 @@ export function IndustryClient() {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 04 PLAYBOOK */}
       <section>
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-24 flex flex-col gap-12 md:gap-14">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-col gap-12 md:gap-14">
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               HOW WE WORK WITH SAAS TEAMS
             </div>
-            <h2 className="font-jakarta font-bold text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.06] tracking-[-0.03em] text-balance text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.06] tracking-[-0.03em] text-balance text-writtenly-navy">
               From invisible to inevitable, in four moves.
             </h2>
           </div>
@@ -815,17 +833,17 @@ export function IndustryClient() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 05 MID CTA — AI VISIBILITY SNAPSHOT */}
       <section className="bg-writtenly-orange text-white">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-16 md:py-20 flex flex-wrap items-center justify-between gap-8 lg:gap-16">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-14 md:py-18 flex flex-wrap items-center justify-between gap-8 lg:gap-16">
           <div className="flex-1 basis-[440px] flex flex-col gap-3.5">
             <div className="text-[12px] font-semibold tracking-[0.14em] text-white/90">
               FREE · 48-HOUR TURNAROUND
             </div>
-            <h2 className="font-jakarta font-bold text-[32px] sm:text-[38px] leading-[1.1] tracking-[-0.03em] text-balance">
+            <h2 className="font-jakarta font-bold text-[26px] sm:text-[32px] lg:text-[34px] leading-[1.1] tracking-[-0.03em] text-balance">
               Where does your SaaS brand show up in AI answers?
             </h2>
             <p className="text-[16px] leading-[1.6] text-white/95">
@@ -873,18 +891,18 @@ export function IndustryClient() {
               </div>
             )}
           </form>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 06 SUCCESS STORIES */}
       <section id="stories">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-24 flex flex-col gap-10">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-col gap-10">
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               SAAS SUCCESS STORIES
             </div>
-            <h2 className="font-jakarta font-bold text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
               Stories from teams like yours.
             </h2>
           </div>
@@ -1078,12 +1096,12 @@ export function IndustryClient() {
               View all SaaS stories
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 07 IN THEIR WORDS CAROUSEL */}
       <section className="bg-[#F3F3F0]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-24 flex flex-col gap-10">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-col gap-10">
           <div className="flex flex-wrap justify-between items-end gap-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
@@ -1166,18 +1184,18 @@ export function IndustryClient() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 08 FAQ */}
       <section>
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-20 md:py-24 flex flex-wrap gap-10 lg:gap-16 items-start">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-wrap gap-10 lg:gap-16 items-start">
           <div className="flex-1 basis-[280px] flex flex-col gap-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               FAQ
             </div>
-            <h2 className="font-jakarta font-bold text-[36px] sm:text-[44px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
               SaaS questions, answered.
             </h2>
             <Link
@@ -1221,18 +1239,18 @@ export function IndustryClient() {
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 09 READY WHEN YOU ARE + OTHER INDUSTRIES */}
       <section className="bg-writtenly-navy text-white">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 pt-24 md:pt-28 pb-16 flex flex-col gap-7">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 pt-16 md:pt-22 pb-16 flex flex-col gap-7">
           <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#B5B5AE]">
             <span className="w-2 h-2 bg-writtenly-orange inline-block" />
             READY WHEN YOU ARE
           </div>
 
-          <h2 className="font-jakarta font-bold text-[42px] sm:text-[58px] lg:text-[76px] leading-[1.02] tracking-[-0.04em] max-w-[900px] text-balance">
+          <h2 className="font-jakarta font-bold text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.06] tracking-[-0.03em] max-w-[780px] text-balance">
             Be the answer your buyers find first.
           </h2>
 
@@ -1275,7 +1293,7 @@ export function IndustryClient() {
               <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

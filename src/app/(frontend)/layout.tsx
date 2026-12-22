@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Reenie_Beanie } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
@@ -13,6 +13,12 @@ const jakarta = Plus_Jakarta_Sans({
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const reenieBeanie = Reenie_Beanie({
+  variable: "--font-freestyle",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -73,7 +79,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${inter.variable} antialiased`}
+      className={`${jakarta.variable} ${inter.variable} ${reenieBeanie.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
