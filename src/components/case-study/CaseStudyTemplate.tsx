@@ -15,6 +15,7 @@ import { CaseStudyProofTileCard } from './CaseStudyProofTileCard';
 import { CaseStudyExecutionSection } from './CaseStudyExecutionSection';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 import type { CaseStudyData, CaseStudyHighlightedSegment } from './types';
 
 function StatPrefix({ prefix }: { prefix?: string }) {
@@ -149,7 +150,9 @@ export function CaseStudyTemplate({
               </div>
             )}
 
-            {data.heroVisual.laptopChart ? (
+            {data.heroVisual.customVisual ? (
+              data.heroVisual.customVisual
+            ) : data.heroVisual.laptopChart ? (
               <HeroLaptopChart data={data.heroVisual.laptopChart} />
             ) : data.heroVisual.phoneMockupPendingSlot ? (
               showDevPreviewLayout ? (
@@ -422,7 +425,9 @@ export function CaseStudyTemplate({
           </div>
 
           {/* Interactive Toggle Graph or Grouped Intent Chart */}
-          {data.impact.groupedBarChart ? (
+          {data.impact.customChart ? (
+            data.impact.customChart
+          ) : data.impact.groupedBarChart ? (
             <GroupedIntentChart data={data.impact.groupedBarChart} />
           ) : !data.impact.hideChart ? (
             <CaseStudyImpactChart
@@ -540,6 +545,24 @@ export function CaseStudyTemplate({
             )}
           </div>
 
+          {data.meetClient.factTiles && data.meetClient.factTiles.length > 0 && (
+            <div className="mt-8 rounded-2xl bg-[#F8F7F4] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {data.meetClient.factTiles.map((tile, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl bg-white border border-slate-200/70 px-5 py-4 text-center shadow-2xs"
+                >
+                  <p className="font-display font-extrabold text-xl sm:text-2xl text-[#0B1B36]">
+                    {tile.value}
+                  </p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B7280] mt-1">
+                    {tile.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
           {(data.meetClient.photo?.src || showDevPreviewLayout) && (
             <div className="relative mt-10">
               {data.meetClient.photo?.src ? (
@@ -618,54 +641,16 @@ export function CaseStudyTemplate({
       </section>
 
       {/* ── Section 13: Final CTA ── */}
-      <section className="py-9 sm:py-14 pb-16">
-        <ScrollReveal className="max-w-[960px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[24px] sm:rounded-[32px] bg-[#FFF4EC] px-6 sm:px-12 py-12 sm:py-16 text-center">
-            <h2 className="font-display font-extrabold text-[26px] sm:text-[34px] md:text-[40px] leading-[1.15] tracking-tight text-[#0B1B36] max-w-xl mx-auto">
-              {data.finalCta.heading}
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#4B5563] max-w-lg mx-auto mt-4">
-              {data.finalCta.paragraph}
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href={data.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-4 rounded-full bg-white pl-6 pr-2.5 py-2 shadow-[0_12px_30px_rgba(234,88,12,0.16)] hover:shadow-[0_16px_34px_rgba(234,88,12,0.24)] transition-all hover:-translate-y-0.5"
-              >
-                <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0B1B36]">
-                  {data.finalCta.buttonLabel}
-                </span>
-                <div className="flex items-center -space-x-2">
-                  {data.finalCta.teamAvatars.map((avatar, idx) => (
-                    <Image
-                      key={idx}
-                      src={avatar.src}
-                      alt={avatar.alt}
-                      width={32}
-                      height={32}
-                      loading="lazy"
-                      className="w-8 h-8 rounded-full border-2 border-white object-cover"
-                    />
-                  ))}
-                </div>
-              </a>
-
-              <span className="font-['Caveat',_cursive] font-semibold text-xl sm:text-2xl text-[#0B1B36] whitespace-nowrap">
-                {data.finalCta.handwrittenNote}
-              </span>
-            </div>
-          </div>
-
-          {data.proof.footnote && (
-            <p className="text-center text-[11px] text-[#6B7280] mt-5">
-              {data.proof.footnote}
-            </p>
-          )}
-        </ScrollReveal>
-      </section>
+      <CommonCtaStrip
+        heading={data.finalCta.heading}
+        subtext={data.finalCta.paragraph}
+        href={data.bookingUrl || '/contact'}
+      />
+      {data.proof.footnote && (
+        <p className="text-center text-[11px] text-[#6B7280] pb-8">
+          {data.proof.footnote}
+        </p>
+      )}
     </div>
   );
 }

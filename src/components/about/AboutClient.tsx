@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowDown } from 'lucide-react';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 
 const WHY_ITEMS = [
   {
@@ -24,39 +25,6 @@ const WHY_ITEMS = [
     title: 'So we bet on trust.',
     description:
       'We built WrittenlyHub on one idea: content people trust wins. On Google, in a feed, and now in AI answers too.',
-  },
-];
-
-const PHILOSOPHY_ITEMS = [
-  {
-    num: '01',
-    prefix: "We'd rather",
-    highlight: 'be useful than loud.',
-    detail: "Every piece should help someone do something, or it doesn't ship.",
-  },
-  {
-    num: '02',
-    prefix: "We'd rather",
-    highlight: 'build systems than chase spikes.',
-    detail: 'Viral is luck. Compounding is a plan.',
-  },
-  {
-    num: '03',
-    prefix: "We'd rather",
-    highlight: 'say no than overpromise.',
-    detail: "We'd rather lose a pitch than miss a promise.",
-  },
-  {
-    num: '04',
-    prefix: "We'd rather",
-    highlight: 'show the work than the deck.',
-    detail: 'Drafts, data and decisions, all out in the open.',
-  },
-  {
-    num: '05',
-    prefix: "We'd rather",
-    highlight: 'be a team than a vendor.',
-    detail: 'We sit in your stand-ups, not just your inbox.',
   },
 ];
 
@@ -217,7 +185,6 @@ const CANDIDS = [
 
 export function AboutClient() {
   const [activeWhy, setActiveWhy] = useState(0);
-  const [activePhil, setActivePhil] = useState(0);
   const [tlProgress, setTlProgress] = useState(4.95 / 6);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -483,47 +450,6 @@ export function AboutClient() {
               </p>
             </div>
           </ScrollReveal>
-
-          <ScrollReveal delay={0.12} className="flex flex-col">
-            {PHILOSOPHY_ITEMS.map((item, i) => {
-              const isActive = activePhil === i;
-              return (
-                <div
-                  key={item.num}
-                  onMouseEnter={() => setActivePhil(i)}
-                  onClick={() => setActivePhil(i)}
-                  className={`flex flex-wrap items-baseline gap-x-8 gap-y-4 py-8 cursor-pointer transition-colors ${
-                    i === 0
-                      ? 'border-t border-writtenly-navy'
-                      : 'border-t border-[#DCDCD7]'
-                  } ${
-                    i === PHILOSOPHY_ITEMS.length - 1
-                      ? 'border-b border-[#DCDCD7]'
-                      : ''
-                  }`}
-                >
-                  <div
-                    className={`w-12 shrink-0 text-[14px] font-semibold transition-colors ${
-                      isActive ? 'text-writtenly-orange' : 'text-[#6B6B66]'
-                    }`}
-                  >
-                    {item.num}
-                  </div>
-                  <p className="flex-1 basis-[440px] font-jakarta text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-[-0.02em] font-medium text-writtenly-navy">
-                    <span className="text-[#85857E]">{item.prefix}</span>{' '}
-                    {item.highlight}
-                  </p>
-                  <p
-                    className={`basis-[320px] text-[16px] leading-[1.55] transition-colors ${
-                      isActive ? 'text-writtenly-navy' : 'text-[#6B6B66]'
-                    }`}
-                  >
-                    {item.detail}
-                  </p>
-                </div>
-              );
-            })}
-          </ScrollReveal>
         </div>
       </section>
 
@@ -664,8 +590,34 @@ export function AboutClient() {
             </h2>
           </ScrollReveal>
 
+          {/* Leadership Team */}
+          <ScrollReveal delay={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {LEADERS.map((person) => (
+              <div key={person.name} className="flex flex-col gap-3.5">
+                <div className="w-full aspect-square bg-[#ECECE7] rounded-[14px] p-6 flex flex-col justify-between border border-[#E2E2DC]">
+                  <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#6B6B66]">
+                    {person.role}
+                  </span>
+                  <div className="w-14 h-14 rounded-full bg-writtenly-navy text-white font-jakarta font-bold text-[18px] flex items-center justify-center">
+                    {person.initials}
+                  </div>
+                </div>
+                <h3 className="font-jakarta text-[20px] font-bold text-writtenly-navy">
+                  {person.name}
+                </h3>
+                <p className="text-[14px] text-[#55554F] -mt-2">
+                  {person.role}
+                </p>
+                <p className="text-[14px] leading-[1.5] text-[#33332F]">
+                  <span className="text-[#6B6B66]">{person.label}</span>{' '}
+                  {person.note}
+                </p>
+              </div>
+            ))}
+          </ScrollReveal>
+
           {/* Founders */}
-          <ScrollReveal delay={0.08} className="flex flex-wrap gap-8">
+          <ScrollReveal delay={0.12} className="flex flex-wrap gap-8">
             {FOUNDERS.map((person) => (
               <div
                 key={person.name}
@@ -707,32 +659,6 @@ export function AboutClient() {
             ))}
           </ScrollReveal>
 
-          {/* Leadership Team */}
-          <ScrollReveal delay={0.12} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {LEADERS.map((person) => (
-              <div key={person.name} className="flex flex-col gap-3.5">
-                <div className="w-full aspect-square bg-[#ECECE7] rounded-[14px] p-6 flex flex-col justify-between border border-[#E2E2DC]">
-                  <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#6B6B66]">
-                    {person.role}
-                  </span>
-                  <div className="w-14 h-14 rounded-full bg-writtenly-navy text-white font-jakarta font-bold text-[18px] flex items-center justify-center">
-                    {person.initials}
-                  </div>
-                </div>
-                <h3 className="font-jakarta text-[20px] font-bold text-writtenly-navy">
-                  {person.name}
-                </h3>
-                <p className="text-[14px] text-[#55554F] -mt-2">
-                  {person.role}
-                </p>
-                <p className="text-[14px] leading-[1.5] text-[#33332F]">
-                  <span className="text-[#6B6B66]">{person.label}</span>{' '}
-                  {person.note}
-                </p>
-              </div>
-            ))}
-          </ScrollReveal>
-
           {/* Candids + Hiring Row */}
           <ScrollReveal delay={0.14} className="flex flex-col gap-6 pt-10 border-t border-[#ECECE8]">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -770,42 +696,10 @@ export function AboutClient() {
       </section>
 
       {/* 06 WHAT'S NEXT CTA */}
-      <section className="bg-writtenly-navy text-white">
-        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-20 md:py-26 flex flex-col gap-7">
-          <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#B5B5AE]">
-            <span className="w-2 h-2 bg-writtenly-orange inline-block" />
-            WHAT&apos;S NEXT
-          </div>
-
-          <h2 className="font-jakarta font-bold text-[34px] sm:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.03em] max-w-[720px]">
-            Your next chapter starts here.
-          </h2>
-
-          <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#C9C9C3] max-w-[520px]">
-            Tell us where you want to be found. We&apos;ll show you how to get
-            there.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-7 mt-3">
-            <Link
-              href="/contact"
-              className="bg-writtenly-orange hover:bg-writtenly-orange-dark text-white text-[16px] font-semibold px-7 py-4 rounded-full transition-colors"
-            >
-              Book a strategy call →
-            </Link>
-            <Link
-              href="/our-work"
-              className="text-white text-[16px] font-medium underline underline-offset-4 decoration-white/40 hover:decoration-writtenly-orange transition-colors"
-            >
-              See our work
-            </Link>
-          </div>
-
-          <p className="text-[14px] text-[#A8A8A2]">
-            30 minutes. Real ideas. No pitch deck.
-          </p>
-        </ScrollReveal>
-      </section>
+      <CommonCtaStrip
+        heading="Your next chapter starts here."
+        subtext="Tell us where you want to be found. We'll show you how to get there."
+      />
     </div>
   );
 }

@@ -24,6 +24,7 @@ const CASE_STUDY_CLIENT_LOGOS: StaticLogoItem[] = [
     src: '/images/clients/rallyup.svg',
     alt: 'RallyUp',
     imgClass: 'h-7 w-auto',
+    caseStudyHref: '/our-work/rallyup',
   },
   {
     name: 'GrowthJockey',
@@ -50,6 +51,7 @@ const CASE_STUDY_CLIENT_LOGOS: StaticLogoItem[] = [
     src: '/images/clients/apollo.svg',
     alt: 'Apollo Hospitals',
     imgClass: 'h-8 w-auto',
+    caseStudyHref: '/our-work/apollo-24-7',
   },
   {
     name: 'upGrad',

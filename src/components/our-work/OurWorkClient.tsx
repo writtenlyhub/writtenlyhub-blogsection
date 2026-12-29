@@ -6,6 +6,8 @@ import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
+import { CaseStudyClientGrid } from '@/components/case-study/CaseStudyClientGrid';
 
 interface CaseStudyHubItem {
   id: string;
@@ -13,13 +15,13 @@ interface CaseStudyHubItem {
   clientName: string;
   industry: string;
   industryFilter: 'Healthcare' | 'SaaS & Nonprofit Tech' | 'Fintech' | 'EdTech';
-  typeTag: 'SEO' | 'AI search' | 'Content at scale' | 'Bilingual & Compliance';
+  typeTag: 'SEO' | 'AI search' | 'Content at scale' | 'Bilingual & Compliance' | 'Forum marketing';
   problemPrompt: string;
   title: string;
   metricPrefix?: string;
   metricValue: string;
   metricLabel: string;
-  imageUrl: string;
+  imageUrl?: string;
   imageAlt: string;
 }
 
@@ -84,9 +86,56 @@ const CASE_STUDIES: CaseStudyHubItem[] = [
     imageUrl: '/images/case-studies/upgrad-study-abroad/thumbnail.jpg',
     imageAlt: 'upGrad Study Abroad organic growth case study',
   },
+  {
+    id: 'apollo-24-7',
+    slug: 'apollo-24-7',
+    clientName: 'Apollo 24/7',
+    industry: 'Healthcare',
+    industryFilter: 'Healthcare',
+    typeTag: 'Content at scale',
+    problemPrompt: 'Our product catalog is growing faster than our medical writers.',
+    title: "How we grew Apollo 24/7's organic traffic 2.5x, to 1.6M visits a month",
+    metricPrefix: '648K',
+    metricValue: '1.6M',
+    metricLabel: 'monthly organic visits',
+    imageAlt: 'Apollo 24/7 organic traffic growth case study',
+  },
+  {
+    id: 'coindcx',
+    slug: 'coindcx',
+    clientName: 'CoinDCX',
+    industry: 'Fintech',
+    industryFilter: 'Fintech',
+    typeTag: 'Forum marketing',
+    problemPrompt: 'Buyers ask Reddit who to trust, and we are nowhere in the thread.',
+    title: 'CoinDCX got 20% more sign-ups from 400+ Reddit threads',
+    metricValue: '+20%',
+    metricLabel: 'sign-ups from 400+ Reddit threads',
+    imageAlt: 'CoinDCX Reddit marketing case study',
+  },
+  {
+    id: 'rallyup',
+    slug: 'rallyup',
+    clientName: 'RallyUp',
+    industry: 'SaaS & Nonprofit Tech',
+    industryFilter: 'SaaS & Nonprofit Tech',
+    typeTag: 'AI search',
+    problemPrompt: 'AI answers recommend competitors while we sit on page three.',
+    title: 'How we made RallyUp the fundraising platform AI ranks highest',
+    metricValue: '31x',
+    metricLabel: 'more visits from AI assistants',
+    imageAlt: 'RallyUp AI search and organic growth case study',
+  },
 ];
 
-const TYPE_FILTERS = ['All types', 'SEO', 'AI search', 'Content at scale', 'Bilingual & Compliance'] as const;
+const TYPE_FILTERS = [
+  'All types',
+  'SEO',
+  'AI search',
+  'Content at scale',
+  'Bilingual & Compliance',
+  'Forum marketing',
+] as const;
 
 export function OurWorkClient() {
   const [activeProblem, setActiveProblem] = useState(0);
@@ -440,13 +489,28 @@ export function OurWorkClient() {
             <div className="lg:col-span-7">
               <div className="rounded-[22px] border border-[#E6E6E0] bg-white p-6 sm:p-8 shadow-[0_12px_36px_-14px_rgba(2,33,80,0.08)]">
                 <div className="relative aspect-[16/9] rounded-[14px] overflow-hidden bg-[#F3F3F0] mb-6">
-                  <ImageWithFallback
-                    src={activeStory.imageUrl}
-                    alt={activeStory.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 600px"
-                    className="object-cover"
-                  />
+                  {activeStory.imageUrl ? (
+                    <ImageWithFallback
+                      src={activeStory.imageUrl}
+                      alt={activeStory.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-writtenly-navy text-white p-6 flex flex-col justify-between">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                        {activeStory.clientName} · {activeStory.industry}
+                      </span>
+                      <div>
+                        <p className="font-jakarta font-bold text-[36px] sm:text-[42px] text-writtenly-orange leading-none">
+                          {activeStory.metricPrefix ? `${activeStory.metricPrefix} → ` : ''}
+                          {activeStory.metricValue}
+                        </p>
+                        <p className="text-[13px] text-white/80 mt-2">{activeStory.metricLabel}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <p className="text-[12px] font-medium text-[#6B6B66]">
@@ -542,13 +606,23 @@ export function OurWorkClient() {
                   className="group flex flex-col"
                 >
                   <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-[#F3F3F0] border border-[#ECECE6] mb-4">
-                    <ImageWithFallback
-                      src={story.imageUrl}
-                      alt={story.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    {story.imageUrl ? (
+                      <ImageWithFallback
+                        src={story.imageUrl}
+                        alt={story.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-writtenly-navy text-white p-5 flex flex-col justify-end">
+                        <p className="font-jakarta font-bold text-[28px] text-writtenly-orange leading-none">
+                          {story.metricPrefix ? `${story.metricPrefix} → ` : ''}
+                          {story.metricValue}
+                        </p>
+                        <p className="text-[12px] text-white/80 mt-1.5">{story.clientName}</p>
+                      </div>
+                    )}
                     <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-xs px-3 py-1 text-[11px] font-semibold text-writtenly-navy shadow-2xs">
                       {story.typeTag}
                     </span>
@@ -594,30 +668,21 @@ export function OurWorkClient() {
         </div>
       </section>
 
-      {/* ── 05 WHAT'S NEXT (CTA Strip) ── */}
-      <section className="bg-white py-14 md:py-16">
+      {/* ── LOGO BLOCK ── */}
+      <section className="bg-white py-12 border-t border-[#ECECE6]">
         <div className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12">
-          <ScrollReveal>
-            <div className="rounded-2xl bg-writtenly-navy text-white px-6 sm:px-10 py-6 sm:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-md">
-              <div>
-                <h2 className="font-display font-bold text-lg sm:text-xl text-white">
-                  Your story could be the next case study.
-                </h2>
-                <p className="text-sm text-white/75 mt-1">
-                  Get a growth audit with real projections for your brand, before you sign anything.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-writtenly-orange hover:bg-writtenly-orange/90 text-white text-sm font-bold px-6 py-3 transition-colors"
-              >
-                <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </ScrollReveal>
+          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#55554F] text-center mb-6">
+            TRUSTED BY LEADING BRANDS
+          </p>
+          <CaseStudyClientGrid />
         </div>
       </section>
+
+      {/* ── 05 WHAT'S NEXT (CTA Strip) ── */}
+      <CommonCtaStrip
+        heading="Your story could be the next case study."
+        subtext="Get a growth audit with real projections for your brand, before you sign anything."
+      />
     </div>
   );
 }

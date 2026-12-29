@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { HomepageJsonLd } from '@/components/seo/HomepageJsonLd';
 import { SearchX } from 'lucide-react';
 import { Pagination } from '@/components/ui/Pagination';
+import { CaseStudyClientGrid } from '@/components/case-study/CaseStudyClientGrid';
 
 export const dynamic = 'force-dynamic';
 
@@ -173,6 +174,13 @@ export default async function BlogListingPage({ searchParams }: BlogListingPageP
             </Link>
           </FadeIn>
         )}
+      </section>
+
+      <section className="py-12 border-t border-slate-100">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C] text-center mb-6">
+          TRUSTED BY LEADING BRANDS
+        </p>
+        <CaseStudyClientGrid />
       </section>
 
       <FadeIn direction="up">

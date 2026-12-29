@@ -102,7 +102,9 @@ export function CaseStudyExecutionSection({
                       {step.body}
                     </p>
 
-                    {hasImage && step.image ? (
+                    {step.customVisual ? (
+                      <div className="mt-4">{step.customVisual}</div>
+                    ) : hasImage && step.image ? (
                       <div className="mt-4 rounded-2xl overflow-hidden border border-slate-200/70 bg-white shadow-[0_4px_20px_rgba(11,27,54,0.04)]">
                         <Image
                           src={step.image.src}

@@ -218,12 +218,12 @@ html.lenis, html.lenis body {
 }
 
 @keyframes fade-in-up {
-  0% { opacity: 0; transform: translateY(50px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 1.5s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: fade-in-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   opacity: 0;
 }
 
@@ -253,11 +253,13 @@ html.lenis, html.lenis body {
 @keyframes letter-fade-in {
   0% {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(24px);
+    filter: blur(6px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0px);
   }
 }
 

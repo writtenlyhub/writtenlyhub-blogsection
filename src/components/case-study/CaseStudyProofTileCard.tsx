@@ -20,7 +20,7 @@ export function CaseStudyProofTileCard({
 
   const images = tile.images || [];
   const pendingSlots = tile.pendingSlots || [];
-  const hasChart = Boolean(tile.chart);
+  const hasChart = Boolean(tile.chart || tile.customChart);
   const totalVisuals = images.length + pendingSlots.length + (hasChart ? 1 : 0);
   const hasVisualArea = totalVisuals > 0;
   const isSingleFlushImage = !hasChart && images.length === 1 && pendingSlots.length === 0;
@@ -44,7 +44,9 @@ export function CaseStudyProofTileCard({
         hasVisualArea ? 'cursor-pointer' : ''
       }`}
     >
-      {hasChart && tile.chart ? (
+      {tile.customChart ? (
+        tile.customChart
+      ) : hasChart && tile.chart ? (
         <ProofBarChart chart={tile.chart} />
       ) : hasVisualArea && isSingleFlushImage ? (
         <div className="w-full h-full flex items-center justify-center p-2.5 bg-white">

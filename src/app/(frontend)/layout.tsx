@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Inter, Reenie_Beanie } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { GlobalGlassyMorph } from "@/components/providers/GlobalGlassyMorph";
 import { GlobalJsonLd } from "@/components/seo/GlobalJsonLd";
 import "./globals.css";
 
@@ -89,6 +90,7 @@ export default async function RootLayout({
         <GlobalJsonLd />
         {isDraftMode && <PreviewBanner />}
         <SmoothScrollProvider>
+          <GlobalGlassyMorph />
           <Header />
           <main className="flex-grow pt-16">
             {children}

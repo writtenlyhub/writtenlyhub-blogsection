@@ -6,23 +6,26 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Search, ArrowRight, ArrowLeft, ChevronDown, Plus, Minus, Star } from 'lucide-react';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 
 const topComparisons = [
-  { id: 'peppercontent', name: 'Peppercontent', letter: 'P', color: 'bg-[#5a5ce6] text-white' },
-  { id: 'content-whale', name: 'Content Whale', letter: 'C', color: 'bg-[#0ea5e9] text-white' },
-  { id: 'das-content-writing', name: 'Das Content Writing', letter: 'D', color: 'bg-[#ff5a00] text-white' },
+  { id: 'pepper-content', name: 'Pepper Content', letter: 'P', color: 'bg-[#5a5ce6] text-white' },
+  { id: 'content-whale', name: 'Content Whale', letter: 'CW', color: 'bg-[#0ea5e9] text-white' },
+  { id: 'in-house', name: 'In-House Team', letter: 'IH', color: 'bg-[#022150] text-white' },
 ];
 
 const competitors = [
-  { id: 'peppercontent', name: 'Peppercontent', category: 'Content Platforms', letter: 'P', color: 'bg-slate-100 text-slate-700' },
-  { id: 'content-whale', name: 'Content Whale', category: 'Managed Services', letter: 'C', color: 'bg-slate-100 text-slate-700' },
-  { id: 'das-content-writing', name: 'Das Content Writing', category: 'Content Agencies', letter: 'D', color: 'bg-slate-100 text-slate-700' },
-  { id: 'social-panga', name: 'Social Panga', category: 'Creative & Digital Agencies', letter: 'S', color: 'bg-slate-100 text-slate-700' },
-  { id: 'fruitbowl', name: 'Fruitbowl', category: 'Creative & Digital Agencies', letter: 'F', color: 'bg-slate-100 text-slate-700' },
+  { id: 'in-house', name: 'In-House Team', category: 'In-House & Freelance', letter: 'IH', color: 'bg-slate-100 text-slate-700' },
+  { id: 'traditional-seo-agencies', name: 'Traditional SEO Agencies', category: 'SEO & Content Agencies', letter: 'SEO', color: 'bg-slate-100 text-slate-700' },
+  { id: 'upwork', name: 'Upwork', category: 'In-House & Freelance', letter: 'UP', color: 'bg-slate-100 text-slate-700' },
+  { id: 'social-panga', name: 'Social Panga', category: 'Creative & Digital Agencies', letter: 'SP', color: 'bg-slate-100 text-slate-700' },
+  { id: 'pepper-content', name: 'Pepper Content', category: 'Content Platforms', letter: 'P', color: 'bg-slate-100 text-slate-700' },
+  { id: 'content-whale', name: 'Content Whale', category: 'Content Platforms', letter: 'CW', color: 'bg-slate-100 text-slate-700' },
 ];
 
 const categories = [
-  'Content Platforms', 'Managed Services', 'Content Agencies', 'Creative & Digital Agencies'
+  'In-House & Freelance', 'SEO & Content Agencies', 'Content Platforms', 'Creative & Digital Agencies'
 ];
 
 const faqs = [
@@ -138,7 +141,7 @@ export default function CompareDirectoryPage() {
               <div className="flex flex-col items-start text-left">
                 <span className="text-slate-500 font-medium text-[13px] mb-0.5">WrittenlyHub vs.</span>
                 <h4 className="font-bold text-[15px] text-writtenly-navy mb-1.5">{comp.name}</h4>
-                <Link href={`/compare/competitor`} className="text-[#5a5ce6] font-semibold text-[14px] flex items-center gap-1.5 hover:gap-2 transition-all">
+                <Link href={`/compare/${comp.id}`} className="text-[#5a5ce6] font-semibold text-[14px] flex items-center gap-1.5 hover:gap-2 transition-all">
                   Compare <ArrowRight size={14} />
                 </Link>
               </div>
@@ -195,7 +198,7 @@ export default function CompareDirectoryPage() {
               <div className="flex-1 text-left">
                 <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-0.5">WrittenlyHub vs.</div>
                 <h4 className="font-bold text-[16px] text-slate-900 leading-snug mb-1">{comp.name}</h4>
-                <Link href={`/compare/competitor`} className="text-writtenly-orange font-semibold text-[13px] flex items-center gap-1 group-hover:gap-1.5 transition-all w-max">
+                <Link href={`/compare/${comp.id}`} className="text-writtenly-orange font-semibold text-[13px] flex items-center gap-1 group-hover:gap-1.5 transition-all w-max">
                   Compare <ArrowRight size={14} />
                 </Link>
               </div>
@@ -287,24 +290,7 @@ export default function CompareDirectoryPage() {
             Everything you need to know about how we compare to the rest.
           </p>
         </div>
-        <div className="space-y-4">
-          {faqs.map((faq, i) => (
-            <div key={i} className="bg-orange-50 rounded-xl overflow-hidden">
-              <button 
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="w-full px-6 py-5 flex items-center gap-4 text-left font-bold text-[15px] text-writtenly-orange"
-              >
-                {openFaq === i ? <Minus size={20} className="shrink-0" /> : <Plus size={20} className="shrink-0" />}
-                {faq.q}
-              </button>
-              {openFaq === i && (
-                <div className="px-6 pb-6 pl-14 text-[14px] text-slate-700 leading-relaxed">
-                  {faq.a}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+        <FaqAccordion items={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
       </section>
 
       {/* Trust Section */}
@@ -452,41 +438,11 @@ export default function CompareDirectoryPage() {
       </section>
 
       {/* CTA Section */}
-      <section id="cta" className="py-10 mt-10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-writtenly-navy rounded-[32px] border border-border-subtle ambient-shadow p-8 md:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
-            
-            {/* Subtle background glow for the banner */}
-            <div className="absolute inset-0 bg-gradient-to-b from-writtenly-orange/10 to-transparent pointer-events-none"></div>
-
-            <div className="max-w-2xl relative z-10 flex flex-col items-center">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight tracking-tight">
-                Ready to get started for free?
-              </h3>
-              <p className="font-body-md text-white/80 text-base mb-8 max-w-xl mx-auto">
-                Let&apos;s build an authoritative content ecosystem that drives qualified traffic, buyer trust, and measurable revenue.
-              </p>
-              
-              {/* Ultra Premium Button with Avatars */}
-              <Link 
-                href="/contact" 
-                className="relative flex items-center justify-between pl-6 pr-1.5 py-1.5 bg-gradient-to-br from-[#f8651c] to-[#e65005] shadow-[0_8px_20px_-6px_rgba(230,80,5,0.4)] hover:shadow-[0_15px_30px_-10px_rgba(230,80,5,0.7)] border border-white/20 rounded-full group transition-all duration-300 transform hover:-translate-y-1 w-max"
-              >
-                <span className="font-label-md text-[12px] uppercase tracking-[0.15em] font-bold text-white ml-2 mr-5 whitespace-nowrap">SIGN UP FOR FREE</span>
-                
-                <div className="flex -space-x-2.5 bg-white/15 rounded-full p-1 backdrop-blur-sm shadow-inner transition-transform group-hover:scale-105">
-                  <img src="/images/authors/alex.webp" alt="Client" className="w-7 h-7 rounded-full border border-white/60 object-cover shadow-sm relative z-30" />
-                  <img src="/images/authors/elena.webp" alt="Client" className="w-7 h-7 rounded-full border border-white/60 object-cover shadow-sm relative z-20" />
-                  <img src="/images/authors/david.webp" alt="Client" className="w-7 h-7 rounded-full border border-white/60 object-cover shadow-sm relative z-10" />
-                  <div className="w-7 h-7 rounded-full border border-white/60 bg-white/20 flex items-center justify-center backdrop-blur-md shadow-sm relative z-0 group-hover:bg-white group-hover:text-[#e65005] transition-colors">
-                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:text-[#e65005] transition-colors" />
-                  </div>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CommonCtaStrip
+        heading="Ready to see how WrittenlyHub fits your team?"
+        subtext="Let's build an authoritative content ecosystem that drives qualified traffic, buyer trust, and measurable revenue."
+        className="bg-transparent"
+      />
 
     </div>
   );

@@ -43,8 +43,9 @@ export function ScrollReveal({
 
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92) {
-      setPhase('visible');
-      return;
+      setPhase('hidden');
+      const raf = requestAnimationFrame(() => setPhase('visible'));
+      return () => cancelAnimationFrame(raf);
     }
 
     setPhase('hidden');
@@ -52,14 +53,14 @@ export function ScrollReveal({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          if (entry.isIntersecting) {
             setPhase('visible');
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -10% 0px' }
     );
 
     observer.observe(el);
@@ -72,6 +73,7 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
+      data-scroll-reveal="true"
       className={className}
       style={
         phase === 'ssr'
@@ -81,7 +83,6 @@ export function ScrollReveal({
               transform: isHidden ? `translate3d(0, ${distance}px, 0)` : 'translate3d(0, 0, 0)',
               filter: isHidden ? `blur(${blur}px)` : 'blur(0px)',
               transition: transitionValue,
-              willChange: isHidden ? 'opacity, transform, filter' : 'auto',
             }
       }
     >

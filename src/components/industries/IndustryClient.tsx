@@ -4,16 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  ArrowUp,
   ArrowLeft,
   ArrowRight,
-  Pause,
-  Play,
-  Sparkles,
   CheckCircle2,
 } from 'lucide-react';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CaseStudyClientGrid } from '@/components/case-study/CaseStudyClientGrid';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 
 interface ChatScenario {
   prompt: string;
@@ -273,10 +272,6 @@ const FAQ_ITEMS = [
 ];
 
 export function IndustryClient() {
-  const [scenarioIdx, setScenarioIdx] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [customPrompt, setCustomPrompt] = useState('');
-
   const [snapshotUrl, setSnapshotUrl] = useState('');
   const [snapshotState, setSnapshotState] = useState<
     'idle' | 'submitting' | 'success' | 'error'
@@ -284,29 +279,25 @@ export function IndustryClient() {
   const [snapshotMessage, setSnapshotMessage] = useState('');
 
   const [testimonialIdx, setTestimonialIdx] = useState(0);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
+  const [activePlaybookStep, setActivePlaybookStep] = useState(0);
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const timer = setInterval(() => {
-      setScenarioIdx((prev) => (prev + 1) % CHAT_SCENARIOS.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [isPlaying]);
+    const stepTimer = setInterval(() => {
+      setActivePlaybookStep((prev) => (prev + 1) % PLAYBOOK_STEPS.length);
+    }, 3200);
+    return () => clearInterval(stepTimer);
+  }, []);
 
-  const activeScenario = CHAT_SCENARIOS[scenarioIdx];
+  useEffect(() => {
+    if (isTestimonialPaused) return;
+    const testimonialTimer = setInterval(() => {
+      setTestimonialIdx((prev) => (prev + 1) % TESTIMONIAL_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(testimonialTimer);
+  }, [isTestimonialPaused]);
+
   const activeSlide = TESTIMONIAL_SLIDES[testimonialIdx];
-
-  const handleChatPromptSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customPrompt.trim()) {
-      setScenarioIdx((prev) => (prev + 1) % CHAT_SCENARIOS.length);
-      return;
-    }
-    setIsPlaying(false);
-    setScenarioIdx((prev) => (prev + 1) % CHAT_SCENARIOS.length);
-    setCustomPrompt('');
-  };
 
   const handleSnapshotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -347,9 +338,7 @@ export function IndustryClient() {
     <div className="w-full bg-white text-writtenly-navy selection:bg-writtenly-orange/20">
       {/* 01 HERO */}
       <section className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 pt-12 pb-16 md:pt-18 md:pb-22 flex flex-col gap-12">
-        <div className="flex flex-wrap items-center gap-10 lg:gap-14">
-          {/* Left Hero Copy */}
-          <div className="flex-1 basis-[500px] min-w-0 flex flex-col gap-6">
+        <div className="max-w-[780px] flex flex-col gap-6">
             <div
               className="animate-fade-in-up text-[13px] text-[#55554F] flex items-center gap-2"
               style={{ animationDelay: '100ms' }}
@@ -366,10 +355,11 @@ export function IndustryClient() {
 
             <AnimatedHeroTitle
               parts={[
-                { text: 'Your buyers ask AI before they ask', className: 'text-writtenly-navy' },
+                { text: 'Your buyers ask AI', className: 'text-writtenly-navy block', noSpaceAfter: true },
+                { text: 'before they ask', className: 'text-writtenly-navy' },
                 { text: 'sales.', className: 'text-writtenly-orange' },
               ]}
-              className="font-jakarta font-bold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.06] tracking-[-0.03em] text-balance"
+              className="font-jakarta font-bold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.12] tracking-[-0.03em]"
               baseDelay={0.15}
               letterDelay={0.025}
             />
@@ -408,7 +398,7 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
                   60+
                 </div>
-                <div className="text-[13px] text-[#55554F]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-1">
                   SaaS brands grown
                 </div>
               </div>
@@ -416,7 +406,7 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
                   4.2x
                 </div>
-                <div className="text-[13px] text-[#55554F]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-1">
                   avg. organic growth in year one
                 </div>
               </div>
@@ -424,164 +414,19 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
                   11 wks
                 </div>
-                <div className="text-[13px] text-[#55554F]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-1">
                   to first AI citations
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Hero Interactive AI Assistant Mock */}
-          <div className="flex-1 basis-[400px] min-w-0 flex flex-col gap-3.5">
-            <div className="rounded-[24px] border border-[#E6E6E0] bg-white shadow-[0_20px_50px_-15px_rgba(11,27,54,0.10)] overflow-hidden flex flex-col min-h-[520px] sm:min-h-[560px]">
-              {/* Top bar */}
-              <div className="px-5 py-4 border-b border-[#EFEFEA] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="w-7 h-7 rounded-full bg-writtenly-navy text-white flex items-center justify-center">
-                    <Sparkles className="w-3.5 h-3.5 text-writtenly-orange" />
-                  </span>
-                  <span className="font-jakarta font-semibold text-[14px] text-writtenly-navy">
-                    AI assistant
-                  </span>
-                  <span className="text-[11px] font-medium text-[#55554F] bg-[#F3F3F0] px-2.5 py-1 rounded-full">
-                    Web search on
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying((p) => !p)}
-                  aria-label={isPlaying ? 'Pause preview rotation' : 'Play preview rotation'}
-                  className="w-8 h-8 rounded-full border border-[#E4E4DF] bg-white hover:bg-[#F6F6F3] flex items-center justify-center text-writtenly-navy transition-colors cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-3.5 h-3.5" />
-                  ) : (
-                    <Play className="w-3.5 h-3.5 ml-0.5" />
-                  )}
-                </button>
-              </div>
-
-              {/* Conversation Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col gap-5 bg-[#FDFDFC]">
-                {/* User Prompt Bubble */}
-                <div className="self-end max-w-[88%] rounded-2xl rounded-tr-sm bg-[#F3F3F0] px-4 py-3 text-[14px] leading-relaxed text-writtenly-navy">
-                  {activeScenario.prompt}
-                </div>
-
-                {/* Sources Read */}
-                <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center gap-2 text-[12px] font-medium text-[#55554F]">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    Read {activeScenario.sources.length} sources
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeScenario.sources.map((src) => (
-                      <span
-                        key={src}
-                        className="text-[11px] font-medium text-[#44443F] bg-white border border-[#E6E6E0] px-2.5 py-1 rounded-full"
-                      >
-                        {src}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Answer Lead-in */}
-                <p className="text-[14px] leading-relaxed text-[#33332F]">
-                  {activeScenario.leadIn}
-                </p>
-
-                {/* Recommended #1 Brand Card */}
-                <div className="rounded-2xl border border-writtenly-orange/40 bg-writtenly-orange/[0.06] p-4 flex items-start gap-3.5 transition-all">
-                  <span className="font-jakarta text-[13px] font-bold text-writtenly-orange mt-0.5">
-                    1
-                  </span>
-                  <div className="flex flex-col gap-1">
-                    <div className="font-jakarta font-bold text-[15px] text-writtenly-navy">
-                      {activeScenario.brandTitle}
-                    </div>
-                    <p className="text-[13px] leading-relaxed text-[#44443F]">
-                      {activeScenario.brandSummary}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Scenario indicator dots */}
-                <div className="mt-auto flex items-center gap-1.5 pt-2">
-                  {CHAT_SCENARIOS.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => {
-                        setIsPlaying(false);
-                        setScenarioIdx(i);
-                      }}
-                      aria-label={`Show AI prompt example ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        i === scenarioIdx
-                          ? 'w-5 bg-writtenly-orange'
-                          : 'w-1.5 bg-[#DCDCD7] hover:bg-[#B5B5AE]'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Input Footer */}
-              <form
-                onSubmit={handleChatPromptSubmit}
-                className="p-4 border-t border-[#EFEFEA] bg-white"
-              >
-                <div className="flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-[#FAF9F6] pl-4 pr-1.5 py-1.5 focus-within:border-writtenly-orange transition-colors">
-                  <input
-                    type="text"
-                    value={customPrompt}
-                    onChange={(e) => setCustomPrompt(e.target.value)}
-                    placeholder="Ask anything"
-                    className="flex-1 min-w-0 bg-transparent text-[13px] text-writtenly-navy placeholder:text-[#787872] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Try another AI buyer prompt"
-                    className="w-8 h-8 rounded-full bg-[#D8D8D2] hover:bg-writtenly-orange text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ArrowUp className="w-4 h-4" />
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <div className="text-[13px] text-[#6B6B66] text-center">
-              Where SaaS buying starts now: an AI answer, not your homepage.
-            </div>
+        {/* Trusted By Strip (Same as Case Studies) */}
+        <div className="pt-2">
+          <div className="text-[12px] font-semibold tracking-[0.14em] text-[#55554F] text-center mb-6 uppercase">
+            TRUSTED BY LEADING BRANDS
           </div>
-        </div>
-
-        {/* Trusted By Strip */}
-        <div className="flex flex-wrap items-center gap-5 lg:gap-10 pt-2">
-          <div className="text-[12px] font-semibold tracking-[0.14em] text-[#55554F] shrink-0">
-            TRUSTED BY SAAS TEAMS AT
-          </div>
-          <div className="flex-1 min-w-[260px] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {TRUSTED_SAAS_LOGOS.map((logo) => (
-              <div
-                key={logo.name}
-                className={`h-12 rounded-lg flex items-center justify-center px-3 border ${
-                  logo.darkBg
-                    ? 'bg-writtenly-navy border-writtenly-navy'
-                    : 'bg-[#F3F3F0] border-[#E8E8E3]'
-                }`}
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={110}
-                  height={28}
-                  className="h-6 w-auto max-w-full object-contain"
-                />
-              </div>
-            ))}
-          </div>
+          <CaseStudyClientGrid />
         </div>
       </section>
 
@@ -593,7 +438,7 @@ export function IndustryClient() {
               <span className="w-2 h-2 bg-writtenly-orange inline-block" />
               SOUND FAMILIAR?
             </div>
-            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.06] tracking-[-0.03em] max-w-[760px] text-balance text-writtenly-navy">
+            <h2 className="font-jakarta font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.24] tracking-[-0.03em] max-w-[760px] text-balance text-writtenly-navy">
               Three things every SaaS marketing lead tells us.
             </h2>
           </div>
@@ -602,19 +447,23 @@ export function IndustryClient() {
             {PAIN_POINTS.map((item) => (
               <div
                 key={item.quote}
-                className="flex flex-col gap-5 p-8 rounded-[20px] bg-[#F6F6F3] border border-[#ECECE8]/80"
+                className="group flex flex-col p-8 rounded-[20px] bg-[#F6F6F3] hover:bg-[#FFF4EC] border border-[#ECECE8]/80 hover:border-writtenly-orange/60 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_-12px_rgba(234,88,12,0.22)]"
               >
-                <div
-                  aria-hidden="true"
-                  className="font-jakarta text-[64px] leading-[0.6] text-writtenly-orange select-none pt-2"
-                >
-                  “
+                <div className="flex flex-col gap-4 md:min-h-[175px]">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 36 28"
+                    className="w-8 h-6 text-writtenly-orange shrink-0"
+                    fill="currentColor"
+                  >
+                    <path d="M14.6 0C6.8 2.4 1.6 8.5 1.6 16.4c0 6.1 4.1 10.6 9.3 10.6 4.4 0 7.7-3.3 7.7-7.4 0-4.1-3-7.1-6.9-7.1-1.3 0-2.5.4-3.3 1 .6-4.2 3.2-7.5 7.4-9.5L14.6 0zm18.8 0C25.6 2.4 20.4 8.5 20.4 16.4c0 6.1 4.1 10.6 9.3 10.6 4.4 0 7.7-3.3 7.7-7.4 0-4.1-3-7.1-6.9-7.1-1.3 0-2.5.4-3.3 1 .6-4.2 3.2-7.5 7.4-9.5L33.4 0z" />
+                  </svg>
+                  <p className="font-jakarta text-[22px] sm:text-[24px] leading-[1.25] tracking-[-0.02em] font-semibold text-writtenly-navy">
+                    {item.quote}
+                  </p>
                 </div>
-                <p className="font-jakarta text-[24px] sm:text-[26px] leading-[1.2] tracking-[-0.02em] font-semibold text-writtenly-navy">
-                  {item.quote}
-                </p>
-                <div className="mt-auto pt-5 border-t border-[#DCDCD7] flex flex-col gap-2">
-                  <div className="text-[11px] font-semibold tracking-[0.14em] text-[#55554F]">
+                <div className="mt-auto pt-5 border-t border-[#DCDCD7] group-hover:border-[#FED7AA] transition-colors flex flex-col gap-2 md:min-h-[155px]">
+                  <div className="text-[11px] font-semibold tracking-[0.14em] text-[#55554F] uppercase">
                     WHAT WE DO
                   </div>
                   <p className="text-[15px] leading-[1.6] text-[#33332F]">
@@ -712,7 +561,7 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[48px] font-bold leading-none tracking-[-0.03em] text-writtenly-navy">
                   300+
                 </div>
-                <div className="text-[14px] text-[#44443F] mt-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                   keywords in Google&apos;s top 3
                 </div>
               </div>
@@ -727,7 +576,7 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[48px] font-bold leading-none tracking-[-0.03em] text-writtenly-navy">
                   $2.4M
                 </div>
-                <div className="text-[14px] text-[#44443F] mt-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                   pipeline influenced by organic
                 </div>
               </div>
@@ -753,7 +602,7 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[48px] font-bold leading-none tracking-[-0.03em] text-writtenly-navy">
                   5x
                 </div>
-                <div className="text-[14px] text-[#44443F] mt-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                   visibility in AI answers
                 </div>
               </div>
@@ -768,7 +617,7 @@ export function IndustryClient() {
                 <div className="font-jakarta text-[48px] font-bold leading-none tracking-[-0.03em] text-writtenly-navy">
                   −41%
                 </div>
-                <div className="text-[14px] text-[#44443F] mt-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                   CAC on organic vs paid
                 </div>
               </div>
@@ -793,51 +642,78 @@ export function IndustryClient() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="hidden md:block absolute left-0 right-0 top-[7px] h-[2px] bg-[#E4E4DF]"
-            />
+              className="hidden md:block absolute left-0 right-0 top-[7px] h-[2px] bg-[#E4E4DF] overflow-hidden"
+            >
+              <div
+                className="h-full bg-writtenly-orange transition-all duration-700 ease-out"
+                style={{
+                  width: `${((activePlaybookStep + 1) / PLAYBOOK_STEPS.length) * 100}%`,
+                }}
+              />
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-              {PLAYBOOK_STEPS.map((step) => (
-                <div key={step.num} className="flex flex-col gap-3.5">
-                  <span
-                    className={`w-4 h-4 rounded-full shadow-[0_0_0_6px_#FFFFFF] ${
-                      step.hollow
-                        ? 'bg-white border-[3px] border-writtenly-orange'
-                        : 'bg-writtenly-orange'
+              {PLAYBOOK_STEPS.map((step, idx) => {
+                const isActive = activePlaybookStep === idx;
+                return (
+                  <div
+                    key={step.num}
+                    onMouseEnter={() => setActivePlaybookStep(idx)}
+                    onClick={() => setActivePlaybookStep(idx)}
+                    className={`flex flex-col gap-3.5 cursor-pointer transition-all duration-300 ${
+                      isActive ? 'opacity-100' : 'opacity-80 hover:opacity-100'
                     }`}
-                  />
-                  <div className="flex items-center gap-2.5 mt-2">
-                    <span className="font-jakarta text-[14px] font-bold text-writtenly-orange">
-                      {step.num}
-                    </span>
-                    <span className="text-[12px] text-[#44443F] bg-[#F3F3F0] px-2.5 py-1 rounded-full">
-                      {step.timing}
-                    </span>
-                  </div>
-                  <h3 className="font-jakarta text-[26px] font-bold tracking-[-0.02em] text-writtenly-navy">
-                    {step.title}
-                  </h3>
-                  <p className="text-[15px] leading-[1.6] text-[#33332F]">
-                    {step.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 text-[12px] text-[#44443F]">
-                    {step.tags.map((tag) => (
+                  >
+                    <span
+                      className={`w-4 h-4 rounded-full shadow-[0_0_0_6px_#FFFFFF] transition-transform duration-300 ${
+                        isActive ? 'scale-125 ring-4 ring-writtenly-orange/20' : ''
+                      } ${
+                        step.hollow && !isActive
+                          ? 'bg-white border-[3px] border-writtenly-orange'
+                          : 'bg-writtenly-orange'
+                      }`}
+                    />
+                    <div className="flex items-center gap-2.5 mt-2">
                       <span
-                        key={tag}
-                        className="border border-[#DCDCD7] px-2.5 py-1 rounded-full"
+                        className={`font-jakarta text-[14px] font-bold transition-colors ${
+                          isActive ? 'text-writtenly-orange' : 'text-[#8E8E87]'
+                        }`}
                       >
-                        {tag}
+                        {step.num}
                       </span>
-                    ))}
+                      <span className="text-[12px] font-medium text-[#C2410C] bg-[#FFF6EE] border border-[#FED7AA]/60 px-2.5 py-1 rounded-full">
+                        {step.timing}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-jakarta text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] transition-colors ${
+                        isActive ? 'text-writtenly-navy' : 'text-[#4B5563]'
+                      }`}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.6] text-[#33332F]">
+                      {step.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 text-[12px] text-[#44443F]">
+                      {step.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-[#DCDCD7] px-2.5 py-1 rounded-full"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </ScrollReveal>
       </section>
 
       {/* 05 MID CTA — AI VISIBILITY SNAPSHOT */}
-      <section className="bg-writtenly-orange text-white">
+      <section className="bg-[linear-gradient(135deg,#FF9A52_0%,#FE6B00_58%,#F05A00_100%)] text-white">
         <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-14 md:py-18 flex flex-wrap items-center justify-between gap-8 lg:gap-16">
           <div className="flex-1 basis-[440px] flex flex-col gap-3.5">
             <div className="text-[12px] font-semibold tracking-[0.14em] text-white/90">
@@ -916,13 +792,13 @@ export function IndustryClient() {
                   +500% YoY
                 </span>
               </div>
-              <div className="my-auto py-6 flex flex-col gap-3">
-                <div className="text-[13px] text-white/70">
+              <div className="mt-auto pt-8 pb-4 flex flex-col gap-3">
+                <div className="text-[18px] sm:text-[21px] font-semibold text-white/90 tracking-tight">
                   Comparison &amp; Alternative Hub
                 </div>
-                <div className="font-jakarta text-[40px] sm:text-[48px] font-bold leading-none">
+                <div className="font-jakarta text-[48px] sm:text-[58px] font-bold leading-none">
                   6x{' '}
-                  <span className="text-[18px] font-normal text-white/75">
+                  <span className="text-[18px] font-normal text-white/80">
                     organic pipeline growth
                   </span>
                 </div>
@@ -952,28 +828,28 @@ export function IndustryClient() {
                 How Stackwise grew organic traffic 6x and made comparison pages
                 its top sales asset
               </h3>
-              <div className="flex flex-wrap gap-7 py-5 border-y border-[#ECECE8]">
+              <div className="flex flex-wrap gap-8 mt-auto pt-6 pb-5 border-y border-[#ECECE8]">
                 <div>
-                  <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
+                  <div className="font-jakarta text-[36px] sm:text-[42px] leading-none font-bold text-writtenly-navy">
                     6x
                   </div>
-                  <div className="text-[13px] text-[#55554F]">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                     organic traffic
                   </div>
                 </div>
                 <div>
-                  <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
+                  <div className="font-jakarta text-[36px] sm:text-[42px] leading-none font-bold text-writtenly-navy">
                     300+
                   </div>
-                  <div className="text-[13px] text-[#55554F]">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                     top-3 keywords
                   </div>
                 </div>
                 <div>
-                  <div className="font-jakarta text-[30px] font-bold text-writtenly-navy">
+                  <div className="font-jakarta text-[36px] sm:text-[42px] leading-none font-bold text-writtenly-navy">
                     38%
                   </div>
-                  <div className="text-[13px] text-[#55554F]">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
                     of demos from organic
                   </div>
                 </div>
@@ -1100,7 +976,11 @@ export function IndustryClient() {
       </section>
 
       {/* 07 IN THEIR WORDS CAROUSEL */}
-      <section className="bg-[#F3F3F0]">
+      <section
+        className="bg-[#F3F3F0]"
+        onMouseEnter={() => setIsTestimonialPaused(true)}
+        onMouseLeave={() => setIsTestimonialPaused(false)}
+      >
         <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-16 md:py-20 flex flex-col gap-10">
           <div className="flex flex-wrap justify-between items-end gap-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F]">
@@ -1206,95 +1086,39 @@ export function IndustryClient() {
             </Link>
           </div>
 
-          <div className="flex-[2] basis-[480px] min-w-0 flex flex-col border-t border-writtenly-navy">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqIdx === idx;
-              return (
-                <div
-                  key={item.question}
-                  className="py-6 border-b border-[#DCDCD7] flex flex-col gap-3"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full flex justify-between items-center gap-4 text-left font-jakarta text-[20px] sm:text-[22px] font-semibold text-writtenly-navy cursor-pointer min-h-[44px]"
-                  >
-                    <span>{item.question}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`text-[26px] leading-none shrink-0 ${
-                        isOpen ? 'text-writtenly-orange' : 'text-[#6B6B66]'
-                      }`}
-                    >
-                      {isOpen ? '−' : '+'}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <p className="text-[16px] leading-[1.6] text-[#33332F] max-w-[640px]">
-                      {item.answer}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+          <div className="flex-[2] basis-[480px] min-w-0">
+            <FaqAccordion items={FAQ_ITEMS} defaultOpenIndex={0} />
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 09 READY WHEN YOU ARE + OTHER INDUSTRIES */}
-      <section className="bg-writtenly-navy text-white">
-        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 pt-16 md:pt-22 pb-16 flex flex-col gap-7">
-          <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#B5B5AE]">
-            <span className="w-2 h-2 bg-writtenly-orange inline-block" />
-            READY WHEN YOU ARE
-          </div>
-
-          <h2 className="font-jakarta font-bold text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.06] tracking-[-0.03em] max-w-[780px] text-balance">
-            Be the answer your buyers find first.
-          </h2>
-
-          <p className="text-[18px] sm:text-[19px] leading-[1.55] text-[#C9C9C3] max-w-[560px]">
-            Get a SaaS growth audit with real projections, before you sign
-            anything.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-7 mt-2">
-            <Link
-              href="/contact"
-              className="bg-writtenly-orange hover:bg-writtenly-orange-dark text-white text-[16px] font-semibold px-7 py-4 rounded-full transition-colors"
-            >
-              Book a SaaS growth audit →
-            </Link>
-            <Link
-              href="/contact"
-              className="text-white text-[16px] font-medium underline underline-offset-4 decoration-white/40 hover:decoration-writtenly-orange transition-colors"
-            >
-              Talk to a strategist
-            </Link>
-          </div>
-
-          <div className="mt-16 pt-8 border-t border-white/15 flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="text-[12px] font-semibold tracking-[0.14em] text-[#B5B5AE] shrink-0">
-              OTHER INDUSTRIES
-            </span>
-            <Link
-              href="/our-work"
-              className="flex-1 basis-[260px] text-white border border-white/20 hover:border-writtenly-orange rounded-2xl px-6 py-5 flex justify-between items-center font-jakarta text-[20px] font-semibold transition-colors"
-            >
-              <span>Fintech &amp; BFSI</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link
-              href="/services#industries"
-              className="flex-1 basis-[260px] text-white border border-white/20 hover:border-writtenly-orange rounded-2xl px-6 py-5 flex justify-between items-center font-jakarta text-[20px] font-semibold transition-colors"
-            >
-              <span>Consumer &amp; D2C</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+      {/* 09 OTHER INDUSTRIES + COMMON CTA */}
+      <section className="bg-[#F3F3F0] border-t border-[#ECECE8]">
+        <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-12 flex flex-wrap items-center gap-4 sm:gap-6">
+          <span className="text-[12px] font-semibold tracking-[0.14em] text-[#55554F] shrink-0">
+            OTHER INDUSTRIES
+          </span>
+          <Link
+            href="/our-work"
+            className="flex-1 basis-[260px] text-writtenly-navy bg-white border border-[#E4E4DF] hover:border-writtenly-orange rounded-2xl px-6 py-5 flex justify-between items-center font-jakarta text-[20px] font-semibold transition-colors"
+          >
+            <span>Fintech &amp; BFSI</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href="/services#industries"
+            className="flex-1 basis-[260px] text-writtenly-navy bg-white border border-[#E4E4DF] hover:border-writtenly-orange rounded-2xl px-6 py-5 flex justify-between items-center font-jakarta text-[20px] font-semibold transition-colors"
+          >
+            <span>Consumer &amp; D2C</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </ScrollReveal>
       </section>
+
+      <CommonCtaStrip
+        heading="Be the answer your buyers find first."
+        subtext="Get a SaaS growth audit with real projections, before you sign anything."
+      />
     </div>
   );
 }

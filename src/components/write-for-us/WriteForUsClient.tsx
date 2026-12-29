@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 
 interface AccordionItem {
   id: string;
@@ -293,6 +294,8 @@ export function WriteForUsClient() {
           );
         })}
       </ScrollReveal>
+
+      <CommonCtaStrip className="mt-10 rounded-2xl" />
     </>
   );
 }

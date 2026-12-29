@@ -10,6 +10,7 @@ import {
 import { TeamCharacterIllustration, type TeamKey } from './CareerIllustrations';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 
 const WHO_WE_HIRE = [
   {
@@ -278,58 +279,6 @@ export function CareerClient() {
                 </a>
               </div>
             </div>
-
-            {/* Right Card: TEAM PHOTO, 2026 (with rotated backing card & skeleton bars) */}
-            <div
-              className="animate-fade-in-up flex-[1_1_380px] min-w-0 flex justify-center relative"
-              style={{ animationDelay: '700ms' }}
-            >
-              <div className="relative w-full max-w-[420px]">
-                {/* Rotated warm backing card */}
-                <div className="absolute top-4 inset-x-0 h-[94%] bg-[#F3F3F0] rounded-[20px] -rotate-4" />
-
-                {/* Main White Card */}
-                <div className="relative w-full bg-white border border-[#E4E4DF] rounded-[20px] p-8 shadow-[0_24px_60px_rgba(11,27,54,0.08)] flex flex-col gap-4">
-                  <div className="flex justify-between items-center text-xs font-semibold tracking-[0.14em] text-[#55554F]">
-                    <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-writtenly-orange inline-block" />
-                      TEAM PHOTO, 2026
-                    </span>
-                    <span className="tracking-[0.04em] font-medium">Draft 07</span>
-                  </div>
-
-                  {/* 4x2 Avatar Circles */}
-                  <div className="grid grid-cols-4 gap-2.5 mt-1.5">
-                    {Array.from({ length: 7 }).map((_, idx) => (
-                      <span
-                        key={idx}
-                        className="aspect-square rounded-full bg-[#E6E6E1]"
-                      />
-                    ))}
-                    <a
-                      href="#apply"
-                      className="aspect-square rounded-full border-2 border-dashed border-writtenly-orange flex items-center justify-center font-display text-[15px] font-semibold text-writtenly-orange hover:bg-orange-50 transition-colors"
-                    >
-                      You?
-                    </a>
-                  </div>
-
-                  {/* Skeleton bar 1 */}
-                  <div className="h-2.5 w-[90%] bg-[#E6E6E1] rounded-md mt-2.5" />
-
-                  {/* Floating Saved For You bar */}
-                  <div className="flex items-center gap-3 -mx-3 my-1.5 px-3 py-3.5 bg-white rounded-[10px] shadow-[0_12px_32px_rgba(11,27,54,0.08)] border border-slate-100">
-                    <div className="h-3 flex-1 bg-writtenly-orange rounded-md" />
-                    <span className="font-display text-base font-semibold text-writtenly-orange whitespace-nowrap">
-                      Saved for you
-                    </span>
-                  </div>
-
-                  {/* Skeleton bar 2 */}
-                  <div className="h-2.5 w-[70%] bg-[#E6E6E1] rounded-md" />
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -357,12 +306,12 @@ export function CareerClient() {
             {WHO_WE_HIRE.map((item, idx) => (
               <ScrollReveal key={item.code} delay={idx * 0.06}>
               <div
-                className="bg-[#F6F6F3] rounded-[20px] p-8 flex flex-col gap-3.5 h-full"
+                className="group bg-[#F6F6F3] hover:bg-[#FFF4EC] border border-transparent hover:border-writtenly-orange/60 rounded-[20px] p-8 flex flex-col gap-3.5 h-full transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_-12px_rgba(234,88,12,0.22)]"
               >
                 <span className="font-display text-sm font-semibold text-writtenly-orange">
                   {item.code}
                 </span>
-                <p className="font-display text-2xl sm:text-[28px] leading-[1.2] tracking-[-0.02em] font-medium text-writtenly-navy">
+                <p className="font-display text-2xl sm:text-[28px] leading-[1.2] tracking-[-0.02em] font-medium text-writtenly-navy group-hover:text-[#022150] transition-colors">
                   {item.title}
                 </p>
                 <p className="text-[15px] leading-[1.6] text-[#44443F]">{item.body}</p>
@@ -375,61 +324,53 @@ export function CareerClient() {
 
       {/* ── 03 THE TEAMS ── */}
       <section id="teams" className="bg-[#F3F3F0]">
-        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-24 flex flex-col gap-12">
-          <ScrollReveal className="flex flex-wrap justify-between items-end gap-5">
-            <div className="flex flex-col gap-5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
-                <span className="w-2 h-2 bg-writtenly-orange inline-block" />
-                <span>THE TEAMS</span>
-              </div>
-              <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
-                Which one <span className="text-writtenly-orange">are you?</span>
-              </h2>
-              <p className="text-[17px] leading-[1.6] text-[#44443F] max-w-[560px]">
-                Six teams, six very different kinds of brilliant. Find your people, then hit &ldquo;This is me&rdquo; and we&apos;ll take it from there.
-              </p>
+        <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-14 md:py-16 flex flex-col gap-8">
+          <ScrollReveal className="flex flex-col gap-3.5">
+            <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
+              <span className="w-2 h-2 bg-writtenly-orange inline-block" />
+              <span>THE TEAMS</span>
             </div>
-
-            <Link
-              href="/services#process"
-              className="bg-white text-writtenly-navy border border-writtenly-navy hover:bg-writtenly-navy hover:text-white text-[15px] font-semibold px-6 py-3.5 rounded-full transition-colors"
-            >
-              See how we work
-            </Link>
+            <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+              Which one <span className="text-writtenly-orange">are you?</span>
+            </h2>
+            <p className="text-[15px] sm:text-[16px] leading-[1.55] text-[#44443F] max-w-[520px]">
+              Six teams, six very different kinds of brilliant. Find your people and apply below.
+            </p>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {TEAMS.map((team, idx) => (
               <ScrollReveal key={team.key} delay={Math.min(idx * 0.06, 0.3)}>
               <div
-                className={`${team.cardBg} rounded-[24px] p-[18px] pb-[26px] flex flex-col gap-3.5 transition-transform duration-200 hover:-translate-y-1 h-full`}
+                className={`${team.cardBg} rounded-[20px] p-4 pb-5 flex flex-col gap-3 transition-transform duration-200 hover:-translate-y-1 h-full`}
               >
-                <div className="h-[190px] bg-white rounded-[18px] px-6 pt-2.5 flex items-end justify-center overflow-hidden">
-                  <TeamCharacterIllustration team={team.key} />
+                <div className="h-[120px] bg-white rounded-[14px] px-4 pt-2 flex items-end justify-center overflow-hidden">
+                  <div className="scale-[0.68] origin-bottom">
+                    <TeamCharacterIllustration team={team.key} />
+                  </div>
                 </div>
 
-                <div className="px-2 flex flex-col gap-2.5 flex-1">
-                  <span className="self-start text-xs font-semibold tracking-[0.08em] text-writtenly-navy bg-white px-3 py-1.5 rounded-full">
-                    {team.badge}
-                  </span>
-                  <h3 className="font-display text-[26px] font-semibold tracking-[-0.02em] text-writtenly-navy">
+                <div className="px-1.5 flex flex-col gap-2 flex-1">
+                  <h3 className="font-display text-[21px] font-semibold tracking-[-0.02em] text-writtenly-navy">
                     {team.title}
                   </h3>
-                  <p className="text-base leading-[1.5] text-[#33332F]">{team.description}</p>
-                  <p className="text-sm leading-[1.5] text-[#44443F]">
+                  <p className="text-[14px] leading-[1.5] text-[#33332F]">{team.description}</p>
+                  <p className="text-[13px] leading-[1.45] text-[#44443F] mt-auto pt-1">
                     <strong className="text-writtenly-navy">Spot them by:</strong> {team.spotThemBy}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTeam(team.title)}
-                    className="mt-auto self-start bg-writtenly-navy hover:bg-writtenly-orange text-white text-sm font-semibold px-5 py-3 rounded-full transition-colors cursor-pointer"
-                  >
-                    This is me
-                  </button>
                 </div>
               </div>
               </ScrollReveal>
             ))}
+          </div>
+
+          <div className="flex justify-center pt-2">
+            <Link
+              href="/services#process"
+              className="bg-writtenly-orange hover:bg-[#e24e06] text-white text-[15px] font-bold px-7 py-3.5 rounded-full shadow-[0_10px_24px_-6px_rgba(234,88,12,0.45)] transition-all hover:-translate-y-0.5"
+            >
+              See how we work →
+            </Link>
           </div>
         </div>
       </section>
@@ -772,6 +713,8 @@ export function CareerClient() {
           </div>
         </div>
       </section>
+
+      <CommonCtaStrip />
     </div>
   );
 }

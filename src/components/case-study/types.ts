@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface CaseStudyAssetImage {
   src: string;
   alt: string;
@@ -81,6 +83,7 @@ export interface CaseStudyProofTile {
   caption: string;
   images?: CaseStudyAssetImage[];
   chart?: CaseStudyBarChartData | null;
+  customChart?: ReactNode;
   pendingSlots?: string[];
   darkTheme?: boolean;
   fullWidth?: boolean;
@@ -97,6 +100,7 @@ export interface CaseStudyExecutionStep {
   title: string;
   body: string;
   image?: CaseStudyAssetImage | null;
+  customVisual?: ReactNode;
   pendingSlot?: string;
 }
 
@@ -136,6 +140,7 @@ export interface CaseStudyData {
       title?: string;
     } | null;
     laptopChart?: CaseStudyHeroLaptopChart | null;
+    customVisual?: ReactNode;
     phoneMockupPendingSlot?: string;
     pendingSlot?: string;
   };
@@ -177,6 +182,7 @@ export interface CaseStudyData {
     secondaryMetricLabel: string;
     monthlyData?: MonthlyMetricPoint[] | null;
     groupedBarChart?: CaseStudyGroupedIntentChart | null;
+    customChart?: ReactNode;
     hideChart?: boolean;
     summaryFallback: {
       clicksHeadline: string;
@@ -199,6 +205,7 @@ export interface CaseStudyData {
     badgeName: string;
     badgeLogo?: CaseStudyAssetImage | null;
     photo?: CaseStudyAssetImage | null;
+    factTiles?: Array<{ value: string; label: string }>;
     pendingSlot?: string;
   };
   testimonial?: CaseStudyTestimonial | null;
