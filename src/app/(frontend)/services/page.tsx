@@ -1054,9 +1054,6 @@ export default function ServicesPage() {
       {/* ── Section 7: Companies (Client Logo Block) ── */}
       <section className="py-12 border-b border-slate-200/80 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-gutter">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C] text-center mb-2">
-            Trusted by leading brands
-          </p>
           <CaseStudyClientGrid />
         </div>
       </section>

@@ -177,10 +177,9 @@ export default async function BlogListingPage({ searchParams }: BlogListingPageP
       </section>
 
       <section className="py-12 border-t border-slate-100">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C] text-center mb-6">
-          TRUSTED BY LEADING BRANDS
-        </p>
-        <CaseStudyClientGrid />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-gutter">
+          <CaseStudyClientGrid />
+        </div>
       </section>
 
       <FadeIn direction="up">

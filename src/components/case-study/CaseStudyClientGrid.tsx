@@ -14,95 +14,147 @@ interface StaticLogoItem {
 const CASE_STUDY_CLIENT_LOGOS: StaticLogoItem[] = [
   {
     name: 'Zeffy',
-    src: '/images/clients/zeffy.svg',
+    src: '/images/clients/original/Zeffy.png',
     alt: 'Zeffy',
     imgClass: 'h-7 w-auto',
     caseStudyHref: '/our-work/zeffy',
   },
   {
     name: 'RallyUp',
-    src: '/images/clients/rallyup.svg',
+    src: '/images/clients/original/RallyUp.png',
     alt: 'RallyUp',
     imgClass: 'h-7 w-auto',
     caseStudyHref: '/our-work/rallyup',
   },
   {
-    name: 'GrowthJockey',
-    src: '/images/clients/growthjockey.svg',
-    alt: 'GrowthJockey',
-    imgClass: 'h-6 w-auto',
-    cardClass: 'bg-[#051C2C] rounded-lg px-3 py-1.5',
-  },
-  {
-    name: 'Everhope',
-    src: '/images/clients/everhope.png',
+    name: 'Everhope Oncology',
+    src: '/images/clients/original/Everhope.png',
     alt: 'Everhope Oncology',
     imgClass: 'h-8 w-auto',
     caseStudyHref: '/our-work/everhope-oncology',
   },
   {
-    name: 'Appinventiv',
-    src: '/images/clients/appinventiv.svg',
-    alt: 'Appinventiv',
-    imgClass: 'h-7 w-auto',
-  },
-  {
-    name: 'Apollo',
-    src: '/images/clients/apollo.svg',
-    alt: 'Apollo Hospitals',
+    name: 'Apollo 24/7',
+    src: '/images/clients/original/Apollo.png',
+    alt: 'Apollo 24/7',
     imgClass: 'h-8 w-auto',
     caseStudyHref: '/our-work/apollo-24-7',
   },
   {
-    name: 'upGrad',
-    src: '/images/clients/upgrad.svg',
-    alt: 'upGrad Study Abroad',
-    imgClass: 'h-6 w-auto',
-    caseStudyHref: '/our-work/upgrad-study-abroad',
+    name: 'CoinDCX',
+    src: '/images/clients/original/CoinDCX.png',
+    alt: 'CoinDCX',
+    imgClass: 'h-7 w-auto',
+    caseStudyHref: '/our-work/coindcx',
   },
   {
     name: 'Fi Money',
-    src: '/images/clients/fi-money.svg',
+    src: '/images/clients/original/Fimoney.png',
     alt: 'Fi Money',
-    imgClass: 'h-7 w-7',
-    showLabel: true,
+    imgClass: 'h-7 w-auto',
     caseStudyHref: '/our-work/fi-money',
   },
   {
-    name: 'CompareTV',
-    src: '/images/logos/clients/extracted/comparetv.png',
-    alt: 'CompareTV',
+    name: 'GrowthJockey',
+    src: '/images/clients/original/GrowthJockey.png',
+    alt: 'GrowthJockey',
+    imgClass: 'h-6 w-auto',
+    cardClass: 'bg-[#051C2C] rounded-lg px-3 py-1.5',
+  },
+  {
+    name: 'Appinventiv',
+    src: '/images/clients/original/Appinventiv.png',
+    alt: 'Appinventiv',
     imgClass: 'h-7 w-auto',
   },
   {
-    name: 'Digitics Media',
-    src: '/images/logos/clients/extracted/digitics_media.png',
-    alt: 'Digitics Media',
+    name: 'Demand NXT',
+    src: '/images/clients/original/Demand NXT.png',
+    alt: 'Demand NXT',
     imgClass: 'h-7 w-auto',
   },
   {
-    name: 'Rysecamp',
-    src: '/images/logos/clients/extracted/rysecamp.png',
-    alt: 'Rysecamp',
+    name: 'Dentsu',
+    src: '/images/clients/original/Dentsu.png',
+    alt: 'Dentsu',
     imgClass: 'h-7 w-auto',
   },
   {
-    name: 'Shriram',
-    src: '/images/logos/clients/extracted/shriram.png',
-    alt: 'Shriram',
+    name: 'Drip Capital',
+    src: '/images/clients/original/Dripcapital.png',
+    alt: 'Drip Capital',
     imgClass: 'h-7 w-auto',
   },
   {
-    name: 'StandingTableDesk',
-    src: '/images/logos/clients/extracted/standingtabledesk.png',
-    alt: 'StandingTableDesk',
+    name: 'Hiver',
+    src: '/images/clients/original/Hiver.png',
+    alt: 'Hiver',
+    imgClass: 'h-7 w-auto',
+  },
+  {
+    name: 'Jar',
+    src: '/images/clients/original/Jar.png',
+    alt: 'Jar',
+    imgClass: 'h-7 w-auto',
+  },
+  {
+    name: 'JD Institute',
+    src: '/images/clients/original/JD Institute logo.jpg',
+    alt: 'JD Institute of Fashion Technology',
+    imgClass: 'h-9 w-auto mix-blend-multiply',
+  },
+  {
+    name: 'Kerala Ayurveda',
+    src: '/images/clients/original/Kerala Ayurveda.png',
+    alt: 'Kerala Ayurveda',
+    imgClass: 'h-8 w-auto',
+  },
+  {
+    name: 'MAI Labs',
+    src: '/images/clients/original/MAI Labs.png',
+    alt: 'MAI Labs',
+    imgClass: 'h-7 w-auto',
+  },
+  {
+    name: 'My Pahadi Dukan',
+    src: '/images/clients/original/My pahadi dukan.png',
+    alt: 'My Pahadi Dukan',
+    imgClass: 'h-8 w-auto',
+  },
+  {
+    name: 'PledgeIt',
+    src: '/images/clients/original/PledgeIt.png',
+    alt: 'PledgeIt',
+    imgClass: 'h-7 w-auto',
+  },
+  {
+    name: 'Rainmaker',
+    src: '/images/clients/original/Rainmaker.png',
+    alt: 'Rainmaker',
+    imgClass: 'h-7 w-auto',
+  },
+  {
+    name: 'Shriram Finance',
+    src: '/images/clients/original/shriramfinance.png',
+    alt: 'Shriram Finance',
+    imgClass: 'h-7 w-auto',
+  },
+  {
+    name: 'Testsigma',
+    src: '/images/clients/original/Testsigma.png',
+    alt: 'Testsigma',
     imgClass: 'h-7 w-auto',
   },
 ];
 
-export function CaseStudyClientGrid() {
+export function CaseStudyClientGrid({ showHeading = true }: { showHeading?: boolean } = {}) {
   return (
     <div className="mt-8 rounded-2xl sm:rounded-[24px] bg-[#FAF7F2] border border-slate-200/70 px-6 sm:px-10 py-8 sm:py-10">
+      {showHeading && (
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C] text-center mb-7">
+          TRUSTED BY LEADING BRANDS
+        </p>
+      )}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-7 items-start justify-items-center">
         {CASE_STUDY_CLIENT_LOGOS.map((brand) => {
           const logoVisual = (
@@ -126,7 +178,7 @@ export function CaseStudyClientGrid() {
               </div>
 
               {brand.caseStudyHref && (
-                <span className="inline-flex items-center rounded-md bg-[#EDE9FE] text-[#4338CA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
+                <span className="inline-flex items-center rounded-md bg-writtenly-navy text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] group-hover:bg-writtenly-orange group-hover:text-white transition-colors">
                   CASE STUDY
                 </span>
               )}

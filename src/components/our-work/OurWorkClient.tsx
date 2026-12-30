@@ -671,9 +671,6 @@ export function OurWorkClient() {
       {/* ── LOGO BLOCK ── */}
       <section className="bg-white py-12 border-t border-[#ECECE6]">
         <div className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12">
-          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#55554F] text-center mb-6">
-            TRUSTED BY LEADING BRANDS
-          </p>
           <CaseStudyClientGrid />
         </div>
       </section>

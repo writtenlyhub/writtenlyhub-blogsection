@@ -635,7 +635,7 @@ export function CaseStudyTemplate({
               ))}
             </div>
           ) : (
-            <CaseStudyClientGrid />
+            <CaseStudyClientGrid showHeading={false} />
           )}
         </ScrollReveal>
       </section>

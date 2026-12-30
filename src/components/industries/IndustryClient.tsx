@@ -423,9 +423,6 @@ export function IndustryClient() {
 
         {/* Trusted By Strip (Same as Case Studies) */}
         <div className="pt-2">
-          <div className="text-[12px] font-semibold tracking-[0.14em] text-[#55554F] text-center mb-6 uppercase">
-            TRUSTED BY LEADING BRANDS
-          </div>
           <CaseStudyClientGrid />
         </div>
       </section>

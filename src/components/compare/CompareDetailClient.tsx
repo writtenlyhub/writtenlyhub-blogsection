@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   AlertCircle,
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   BarChart3,
   CreditCard,
@@ -50,30 +51,65 @@ function CategoryIcon({ id }: { id: string }) {
   }
 }
 
-function StatusBadge({ type }: { type: 'check' | 'cross' }) {
-  const isCheck = type === 'check';
+function StatusBadge({ type }: { type: 'check' | 'cross' | 'warn' }) {
+  const styles = {
+    check:
+      'text-[#15803D] bg-gradient-to-br from-[#DCFCE7]/95 via-[#ECFDF5]/85 to-[#BBF7D0]/65 border-[#86EFAC]/80 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.95),0_2px_6px_-1px_rgba(21,128,61,0.18)]',
+    cross:
+      'text-[#B91C1C] bg-gradient-to-br from-[#FEE2E2]/95 via-[#FEF2F2]/85 to-[#FECACA]/65 border-[#FCA5A5]/80 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.95),0_2px_6px_-1px_rgba(185,28,28,0.16)]',
+    warn:
+      'text-[#B45309] bg-gradient-to-br from-[#FEF3C7]/95 via-[#FFFBEB]/85 to-[#FDE68A]/65 border-[#FCD34D]/80 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.95),0_2px_6px_-1px_rgba(180,83,9,0.16)]',
+  };
+
+  const labels = {
+    check: 'Included',
+    cross: 'Not included',
+    warn: 'Partial or limited',
+  };
+
   return (
     <span
-      className={`inline-flex shrink-0 w-5 h-5 rounded-full items-center justify-center text-white mt-0.5 ${
-        isCheck ? 'bg-[#45B982]' : 'bg-[#E86C6C]'
-      }`}
-      aria-label={isCheck ? 'Included' : 'Not included'}
+      className={`inline-flex shrink-0 w-[19px] h-[19px] rounded-full items-center justify-center backdrop-blur-md border mt-0.5 ${styles[type]}`}
+      aria-label={labels[type]}
     >
-      {isCheck ? (
-        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fillRule="evenodd"
-            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-            clipRule="evenodd"
-          />
+      {type === 'check' && (
+        <svg
+          className="w-[11px] h-[11px]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M20 6L9 17l-5-5" />
         </svg>
-      ) : (
-        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fillRule="evenodd"
-            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-            clipRule="evenodd"
-          />
+      )}
+      {type === 'cross' && (
+        <svg
+          className="w-[11px] h-[11px]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      )}
+      {type === 'warn' && (
+        <svg
+          className="w-[11px] h-[11px]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 7v6" />
+          <path d="M12 17h.01" />
         </svg>
       )}
     </span>
@@ -82,6 +118,18 @@ function StatusBadge({ type }: { type: 'check' | 'cross' }) {
 
 function HighlightedCopy({ text, enabled }: { text: string; enabled: boolean }) {
   if (!enabled) return <>{text}</>;
+
+  // Bold the lead-in sentence/clause (up to first ". " or ": ") like the reference template
+  const leadMatch = text.match(/^([^.:]{4,95}[.:])\s+(.+)$/);
+  if (leadMatch) {
+    return (
+      <>
+        <strong className="font-semibold text-writtenly-navy">{leadMatch[1]}</strong>{' '}
+        <span className="font-normal text-slate-600">{leadMatch[2]}</span>
+      </>
+    );
+  }
+
   const parts = text.split(HIGHLIGHT_REGEX);
   return (
     <>
@@ -89,7 +137,7 @@ function HighlightedCopy({ text, enabled }: { text: string; enabled: boolean }) 
         HIGHLIGHT_REGEX.test(part) ? (
           <mark
             key={i}
-            className="rounded px-1.5 py-0.5 font-bold not-italic bg-[#FFE1CC] text-[#9A3412]"
+            className="rounded px-1.5 py-0.5 font-semibold not-italic bg-[#FFE1CC] text-[#9A3412]"
           >
             {part}
           </mark>
@@ -162,6 +210,48 @@ function ComparisonValue({
 
   const lines = value.split('\n');
   if (lines.length > 1) {
+    const isStatsRow =
+      lowerLabel.includes('proven') ||
+      lowerLabel.includes('result') ||
+      lowerLabel.includes('metric');
+
+    if (isStatsRow) {
+      return (
+        <div className="space-y-2.5 text-left w-full">
+          {lines.map((rawLine, i) => {
+            const cleanLine = rawLine.replace(/^[•➢]\s*/, '').trim();
+            const statMatch = cleanLine.match(/^([+#]?\d+(?:\.\d+)?[KkMmXx%+]*)\s+(.+)$/);
+            if (statMatch) {
+              return (
+                <div key={i} className="flex items-baseline gap-2 leading-snug">
+                  <span
+                    className={`text-[18px] md:text-[20px] font-extrabold tracking-tight tabular-nums shrink-0 ${
+                      isPrimary ? 'text-[#EA580C]' : 'text-writtenly-navy'
+                    }`}
+                  >
+                    {statMatch[1]}
+                  </span>
+                  <span className="text-[13px] md:text-[13.5px] text-slate-600 font-normal">
+                    {statMatch[2]}
+                  </span>
+                </div>
+              );
+            }
+            return (
+              <div
+                key={i}
+                className={`text-[13px] md:text-[13.5px] leading-snug ${
+                  isPrimary ? 'font-normal text-writtenly-navy' : 'font-normal text-slate-600'
+                }`}
+              >
+                <HighlightedCopy text={cleanLine} enabled={isPrimary} />
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+
     return (
       <ul className="space-y-1.5 text-left text-[13px] md:text-[14px] leading-snug w-full">
         {lines.map((line, i) => (
@@ -169,7 +259,7 @@ function ComparisonValue({
             <span className={isPrimary ? 'text-[#F4772B] font-bold' : 'text-slate-400'}>•</span>
             <span
               className={
-                isPrimary ? 'font-semibold text-writtenly-navy' : 'font-medium text-slate-600'
+                isPrimary ? 'font-normal text-writtenly-navy' : 'font-normal text-slate-600'
               }
             >
               <HighlightedCopy text={line.replace(/^[•➢]\s*/, '')} enabled={isPrimary} />
@@ -200,10 +290,10 @@ function ComparisonValue({
     <div className="inline-flex items-start justify-start gap-2 text-left w-full">
       {isCheck && <StatusBadge type="check" />}
       {isCross && <StatusBadge type="cross" />}
-      {isWarn && <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />}
+      {isWarn && <StatusBadge type="warn" />}
       <span
         className={`text-[13px] md:text-[14px] leading-snug ${
-          isPrimary ? 'font-semibold text-writtenly-navy' : 'font-medium text-slate-600'
+          isPrimary ? 'font-normal text-writtenly-navy' : 'font-normal text-slate-600'
         }`}
       >
         <HighlightedCopy text={textBody} enabled={isPrimary} />
@@ -212,38 +302,125 @@ function ComparisonValue({
   );
 }
 
-const testimonials = [
+const BENTO_TESTIMONIAL_SLIDES = [
   {
-    id: 1,
-    quote:
-      "Switching to WrittenlyHub completely transformed our content pipeline. We retired three fragmented tools and doubled our publishing velocity without adding headcount.",
-    author: 'Sarah Jenkins',
-    role: 'VP of Marketing, CloudOps Tech',
-    image: '/images/bento/bento2.png',
+    featured: {
+      quote:
+        "“WrittenlyHub didn't just write content. They worked out what our buyers were asking, and made sure we were the answer, on Google and in ChatGPT.”",
+      name: 'Ira Menon',
+      role: 'VP Marketing, Stackwise',
+      initials: 'IM',
+      result: 'Result: 6x organic traffic',
+    },
+    secondary: [
+      {
+        quote: '“The first agency that reported on pipeline, not pageviews.”',
+        author: 'Rohan Das',
+        role: 'Head of Growth, Ledgerline',
+      },
+      {
+        quote:
+          '“Their writers actually understood our product. Our engineers stopped rewriting drafts.”',
+        author: 'Sara Joseph',
+        role: 'Director of Content, Orbitly',
+      },
+    ],
   },
   {
-    id: 2,
-    quote:
-      "The live SERP optimization alone is worth the investment. We've seen a 291% increase in organic traffic since migrating our entire editorial team to this unified workspace.",
-    author: 'David Chen',
-    role: 'Head of Content, upGrad Abroad',
-    image: '/images/bento/bento1.png',
+    featured: {
+      quote:
+        '“Our comparison and integration pages now close deals before our AEs even get on the first discovery call.”',
+      name: 'Rohan Das',
+      role: 'Head of Growth, Ledgerline',
+      initials: 'RD',
+      result: 'Result: +212% non-brand clicks',
+    },
+    secondary: [
+      {
+        quote:
+          '“We went from zero AI citations to being the top recommended tool in our category in 90 days.”',
+        author: 'Meera Nair',
+        role: 'Co-founder, MetricFlow',
+      },
+      {
+        quote:
+          '“WrittenlyHub feels like an embedded SaaS growth squad, not an outsourced content vendor.”',
+        author: 'Ira Menon',
+        role: 'VP Marketing, Stackwise',
+      },
+    ],
   },
   {
-    id: 3,
-    quote:
-      'Finally, a platform that understands enterprise compliance. Our financial literacy funnels are now scaling faster and safer than ever before thanks to the built-in guardrails.',
-    author: 'Michael Ross',
-    role: 'CMO, FinServ Capital',
-    image: '/images/bento/bento3.png',
+    featured: {
+      quote:
+        '“They restructured our entire blog around high-intent buyer questions and turned organic into our #1 demo channel.”',
+      name: 'Sara Joseph',
+      role: 'Director of Content, Orbitly',
+      initials: 'SJ',
+      result: 'Result: 38% of demos from organic',
+    },
+    secondary: [
+      {
+        quote:
+          '“Every piece ships with real product context—zero fluff, zero generic AI phrasing.”',
+        author: 'Kabir Verma',
+        role: 'Head of Product Marketing, RelayOps',
+      },
+      {
+        quote:
+          '“Monthly reporting ties every article directly to SQLs and influenced pipeline.”',
+        author: 'Rohan Das',
+        role: 'Head of Growth, Ledgerline',
+      },
+    ],
   },
   {
-    id: 4,
-    quote:
-      "WrittenlyHub bridges the gap between our strategists, writers, and compliance officers seamlessly. It's not just a tool, it's a completely optimized methodology.",
-    author: 'Elena Rodriguez',
-    role: 'Director of SEO, SaaS Growth',
-    image: '/images/bento/bento4.png',
+    featured: {
+      quote:
+        '“Switching to WrittenlyHub completely transformed our content pipeline. We doubled our publishing velocity without adding headcount.”',
+      name: 'Sarah Jenkins',
+      role: 'VP of Marketing, CloudOps Tech',
+      initials: 'SJ',
+      result: 'Result: 2x publishing velocity',
+    },
+    secondary: [
+      {
+        quote:
+          '“The live SERP optimization alone is worth it—we saw a 291% increase in organic traffic.”',
+        author: 'David Chen',
+        role: 'Head of Content, upGrad Abroad',
+      },
+      {
+        quote:
+          '“WrittenlyHub bridges our strategists, writers, and compliance reviewers seamlessly.”',
+        author: 'Elena Rodriguez',
+        role: 'Director of SEO, SaaS Growth',
+      },
+    ],
+  },
+  {
+    featured: {
+      quote:
+        '“When buyers ask ChatGPT who to shortlist, our brand now shows up first—backed by clean, verifiable proof.”',
+      name: 'Nadia Kulkarni',
+      role: 'CMO, Pathlight',
+      initials: 'NK',
+      result: 'Result: 5x AI answer visibility',
+    },
+    secondary: [
+      {
+        quote:
+          '“Clear editorial standards, fast turnaround, and zero hand-holding required from engineering.”',
+        author: 'Sara Joseph',
+        role: 'Director of Content, Orbitly',
+      },
+      {
+        quote:
+          '“Comparison pages became our #1 asset shared by sales reps in late-stage evaluations.”',
+        author: 'Ira Menon',
+        role: 'VP Marketing, Stackwise',
+      },
+    ],
   },
 ];
 
@@ -252,6 +429,37 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
   const [annualSpend, setAnnualSpend] = useState('10000');
   const [avgProject, setAvgProject] = useState('100');
   const [estimatedSavings, setEstimatedSavings] = useState<number | null>(null);
+  const [isTableStuck, setIsTableStuck] = useState(false);
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
+  const tableWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isTestimonialPaused) return;
+    const timer = setInterval(() => {
+      setTestimonialIdx((prev) => (prev + 1) % BENTO_TESTIMONIAL_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isTestimonialPaused]);
+
+  const activeTestimonialSlide = BENTO_TESTIMONIAL_SLIDES[testimonialIdx];
+
+  useEffect(() => {
+    const updateStuck = () => {
+      const el = tableWrapperRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const stickyTop = window.innerWidth >= 1024 ? 98 : 88;
+      setIsTableStuck(rect.top <= stickyTop + 2 && rect.bottom > stickyTop + 120);
+    };
+    updateStuck();
+    window.addEventListener('scroll', updateStuck, { passive: true });
+    window.addEventListener('resize', updateStuck, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateStuck);
+      window.removeEventListener('resize', updateStuck);
+    };
+  }, []);
 
   const otherPages = COMPARE_PAGES.filter((p) => p.slug !== data.slug);
 
@@ -517,8 +725,8 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
         </div>
       </section>
 
-      {/* ── 02 MASTER COMPARISON TABLE (Original Visual Header + Highlights + Jump Pills) ── */}
-      <section id="table" className="py-20 bg-surface-container-lowest relative scroll-mt-28">
+      {/* ── 02 MASTER COMPARISON TABLE (Grey Page, Highlighted White Table, Mirror-Morph Frozen Header) ── */}
+      <section id="table" className="py-20 bg-[#F3F3F0] relative scroll-mt-28">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center mb-10">
             <span className="font-label-md text-label-md text-[#F4772B] uppercase tracking-widest font-bold mb-3 block text-xs md:text-sm">
@@ -532,96 +740,117 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
             </p>
           </div>
 
-          <div className="relative pb-12">
-            {/* Frozen Original Protruding Brand Header Cards */}
-            <div className="sticky top-[74px] sm:top-[82px] z-20 grid grid-cols-1 md:grid-cols-3 items-end bg-surface-container-lowest/95 backdrop-blur-xs pt-2">
-              <div className="hidden md:flex items-center justify-start pb-4 px-5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                  Comparison Criteria
-                </span>
-              </div>
+          {isTableStuck && (
+            <div
+              aria-hidden="true"
+              className="fixed top-0 inset-x-0 h-[92px] lg:h-[102px] bg-[#F3F3F0] z-[15] pointer-events-none"
+            />
+          )}
 
-              {/* Col 2: WrittenlyHub Elevated Card (Soft Light Orange #FFF0E5) */}
-              <div className="bg-[#FFF0E5] rounded-t-2xl md:rounded-t-3xl pt-5 pb-4 px-5 flex flex-col items-center justify-center border-t border-x border-[#E1E6EF] border-l-4 border-l-[#FE6B00] shadow-[0_-4px_16px_-6px_rgba(2,33,80,0.08)]">
-                <div className="flex items-center justify-center gap-2.5">
-                  <img
-                    src="/images/logos/bird-accent.svg"
-                    alt="WrittenlyHub Icon"
-                    className="h-6 sm:h-7 w-auto"
-                  />
-                  <span className="text-lg sm:text-[21px] font-black tracking-tight text-writtenly-navy">
-                    WrittenlyHub
-                  </span>
-                </div>
-              </div>
+          <div ref={tableWrapperRef} className="relative pb-6">
+            {/* White Canvas Container */}
+            <div className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_44px_-12px_rgba(2,33,80,0.12)]">
+              {/* Frozen Mirror-Morph Header (stays inside the white canvas, collapses rows behind it) */}
+              <div className="sticky top-[88px] lg:top-[98px] z-20 pt-3 px-3 sm:px-4 bg-white/85 backdrop-blur-xl rounded-t-3xl border-b border-slate-200/80 shadow-[0_6px_20px_-10px_rgba(2,33,80,0.08)]">
+                <div className="grid grid-cols-1 md:grid-cols-3 items-stretch">
+                  {/* Col 1: What to compare */}
+                  <div className="hidden md:flex items-end justify-start pt-4 pb-3.5 px-4">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      What to compare
+                    </span>
+                  </div>
 
-              {/* Col 3: Competitor Elevated Card */}
-              <div className="bg-white rounded-t-2xl md:rounded-t-3xl pt-5 pb-4 px-5 flex items-center justify-center border-t border-x border-[#E1E6EF] shadow-[0_-4px_16px_-6px_rgba(2,33,80,0.05)]">
-                <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-lg border border-[#E1E6EF] bg-[#F8FAFC] shadow-xs">
-                  <span className="w-5 h-5 rounded border border-[#E1E6EF] bg-white flex items-center justify-center text-slate-500 font-bold text-[10px]">
-                    {data.badgeLetter}
-                  </span>
-                  <span className="text-sm sm:text-[16px] font-bold text-writtenly-navy tracking-tight">
-                    {data.shortName}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Table Container with Navy Category Bars */}
-            <div className="border border-[#E1E6EF] rounded-b-2xl md:rounded-b-3xl md:rounded-tl-2xl overflow-hidden shadow-sm bg-white">
-              {data.sideBySide.categories.map((category, index) => {
-                const cleanTitle = category.title.replace(/^[A-F]\.\s*/, '');
-                return (
-                  <div
-                    key={category.id}
-                    id={`cat-${category.id}`}
-                    className="flex flex-col scroll-mt-36"
-                  >
-                    {/* Navy Category Header Bar with Contextual Icon */}
-                    <div
-                      className={`px-4 py-3.5 md:px-5 md:py-4 bg-writtenly-navy text-white flex items-center ${
-                        index === 0 ? 'md:rounded-tl-2xl' : ''
-                      }`}
-                    >
-                      <h3 className="text-sm md:text-[16px] font-bold flex items-center gap-2.5 text-white">
-                        <CategoryIcon id={category.id} />
-                        {cleanTitle}
-                      </h3>
-                    </div>
-
-                    {/* Top-Aligned Comparison Rows */}
-                    <div className="flex flex-col">
-                      {category.rows.map((row, fIdx) => (
-                        <div
-                          key={fIdx}
-                          className="grid grid-cols-1 md:grid-cols-3 border-t border-[#E1E6EF]"
-                        >
-                          <div className="p-4 md:p-5 bg-white flex flex-col items-start justify-start border-b md:border-b-0 md:border-r border-[#E1E6EF]">
-                            <div className="text-[13px] md:text-[14px] text-writtenly-navy font-semibold">
-                              {row.label}
-                            </div>
-                          </div>
-
-                          <div className="p-4 md:p-5 bg-[#FFF0E5] border-b md:border-b-0 md:border-r border-[#E1E6EF] border-l-4 border-l-[#FE6B00] flex flex-col items-start justify-start gap-1.5">
-                            <span className="md:hidden text-[11px] font-bold uppercase tracking-wider text-[#F4772B]">
-                              WrittenlyHub
-                            </span>
-                            <ComparisonValue label={row.label} value={row.wh} isPrimary />
-                          </div>
-
-                          <div className="p-4 md:p-5 bg-white flex flex-col items-start justify-start gap-1.5">
-                            <span className="md:hidden text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                              {data.shortName}
-                            </span>
-                            <ComparisonValue label={row.label} value={row.comp} />
-                          </div>
-                        </div>
-                      ))}
+                  {/* Col 2: WrittenlyHub Tinted Card Inside White Canvas */}
+                  <div className="bg-[#FFF4EC]/90 backdrop-blur-xl rounded-t-2xl pt-4 pb-3.5 px-4 flex flex-col items-center justify-center border-t border-x border-[#FDE2CE]/80 shadow-[0_-2px_12px_-6px_rgba(234,88,12,0.14)]">
+                    <div className="flex items-center justify-center gap-2.5">
+                      <img
+                        src="/images/logos/bird-accent.svg"
+                        alt="WrittenlyHub Icon"
+                        className="h-6 sm:h-7 w-auto"
+                      />
+                      <span className="text-lg sm:text-[19px] font-bold tracking-[-0.02em] text-writtenly-navy">
+                        WrittenlyHub
+                      </span>
                     </div>
                   </div>
-                );
-              })}
+
+                  {/* Col 3: Competitor Header */}
+                  <div className="pt-4 pb-3.5 px-4 flex items-center justify-center">
+                    <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-lg border border-slate-200/90 bg-slate-50/90">
+                      <span className="w-5 h-5 rounded border border-slate-200 bg-white flex items-center justify-center text-slate-500 font-bold text-[10px]">
+                        {data.badgeLetter}
+                      </span>
+                      <span className="text-sm sm:text-[16px] font-bold text-writtenly-navy tracking-tight">
+                        {data.shortName}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean White Table Body Inside White Canvas */}
+              <div className="px-3 sm:px-4 pb-4 rounded-b-3xl overflow-hidden">
+                {data.sideBySide.categories.map((category, index) => {
+                  const cleanTitle = category.title.replace(/^[A-F]\.\s*/, '');
+                  return (
+                    <div
+                      key={category.id}
+                      id={`cat-${category.id}`}
+                      className="flex flex-col scroll-mt-36"
+                    >
+                      {/* Clean Category Heading Row (No Dark Blue Bars) */}
+                      <div
+                        className={`grid grid-cols-1 md:grid-cols-3 ${
+                          index > 0 ? 'border-t border-slate-200/80' : ''
+                        }`}
+                      >
+                        <div className="px-3 md:px-4 pt-7 pb-3 bg-white border-b border-slate-900/75 flex items-center gap-2.5">
+                          <span className="text-writtenly-orange shrink-0">
+                            <CategoryIcon id={category.id} />
+                          </span>
+                          <h3 className="text-[17px] md:text-[19px] font-bold text-writtenly-navy tracking-[-0.02em]">
+                            {cleanTitle}
+                          </h3>
+                        </div>
+                        <div className="hidden md:block bg-[#FFF7F1] border-x border-[#FDE2CE]/70 border-b border-b-[#F5D0B5]" />
+                        <div className="hidden md:block bg-white border-b border-slate-200/80" />
+                      </div>
+
+                      {/* Top-Aligned Comparison Rows */}
+                      <div className="flex flex-col">
+                        {category.rows.map((row, fIdx) => (
+                          <div
+                            key={fIdx}
+                            className={`grid grid-cols-1 md:grid-cols-3 ${
+                              fIdx > 0 ? 'border-t border-slate-200/70' : ''
+                            }`}
+                          >
+                            <div className="p-4 md:px-4 md:py-5 bg-white flex flex-col items-start justify-start border-b md:border-b-0 border-slate-200/70">
+                              <div className="text-[13px] md:text-[14px] text-writtenly-navy font-semibold">
+                                {row.label}
+                              </div>
+                            </div>
+
+                            <div className="p-4 md:px-5 md:py-5 bg-[#FFF7F1] border-b md:border-b-0 border-x border-[#FDE2CE]/70 flex flex-col items-start justify-start gap-1.5">
+                              <span className="md:hidden text-[11px] font-bold uppercase tracking-wider text-[#F4772B]">
+                                WrittenlyHub
+                              </span>
+                              <ComparisonValue label={row.label} value={row.wh} isPrimary />
+                            </div>
+
+                            <div className="p-4 md:px-5 md:py-5 bg-white flex flex-col items-start justify-start gap-1.5">
+                              <span className="md:hidden text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                {data.shortName}
+                              </span>
+                              <ComparisonValue label={row.label} value={row.comp} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -778,89 +1007,97 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
         </div>
       </section>
 
-      {/* ── 05 EXISTING TESTIMONIAL MARQUEE ── */}
-      <section className="py-20 md:py-28 bg-slate-50 border-y border-slate-200/60 relative overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-writtenly-orange/[0.03] rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-writtenly-navy/[0.04] rounded-full blur-3xl pointer-events-none" />
+      {/* ── 05 TESTIMONIAL BENTO GRID ── */}
+      <section
+        className="py-16 md:py-20 bg-slate-50 border-y border-slate-200/60"
+        onMouseEnter={() => setIsTestimonialPaused(true)}
+        onMouseLeave={() => setIsTestimonialPaused(false)}
+      >
+        <div className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 flex flex-col gap-10">
+          <div className="flex flex-wrap justify-between items-end gap-5">
+            <div>
+              <div className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#55554F] mb-3 uppercase">
+                <span className="w-2 h-2 bg-writtenly-orange inline-block" />
+                {data.customerStory.eyebrow}
+              </div>
+              <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight text-writtenly-navy font-extrabold">
+                {data.customerStory.heading}
+              </h2>
+            </div>
 
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-      @keyframes marquee {
-        0% { transform: translateX(0%); }
-        100% { transform: translateX(-50%); }
-      }
-      .animate-marquee {
-        animation: marquee 50s linear infinite;
-      }
-      .animate-marquee:hover {
-        animation-play-state: paused;
-      }
-    `,
-          }}
-        />
+            <div className="flex items-center gap-3 text-[14px] text-[#44443F]">
+              <span className="tabular-nums font-medium">
+                {testimonialIdx + 1} / {BENTO_TESTIMONIAL_SLIDES.length}
+              </span>
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() =>
+                  setTestimonialIdx(
+                    (prev) =>
+                      (prev - 1 + BENTO_TESTIMONIAL_SLIDES.length) %
+                      BENTO_TESTIMONIAL_SLIDES.length
+                  )
+                }
+                className="w-11 h-11 rounded-full border border-[#CFCFC9] bg-white hover:border-writtenly-navy text-writtenly-navy flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-[18px] h-[18px]" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() =>
+                  setTestimonialIdx((prev) => (prev + 1) % BENTO_TESTIMONIAL_SLIDES.length)
+                }
+                className="w-11 h-11 rounded-full bg-writtenly-navy hover:bg-writtenly-orange text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowRight className="w-[18px] h-[18px]" />
+              </button>
+            </div>
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-14 relative z-10">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-writtenly-navy/[0.03] border border-writtenly-navy/[0.06] text-[11px] font-bold text-writtenly-navy uppercase tracking-widest mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-writtenly-orange" />
-            {data.customerStory.eyebrow}
-          </span>
-          <h2 className="font-display-lg text-[28px] sm:text-[34px] lg:text-[38px] leading-tight mb-6 text-center w-full text-writtenly-navy font-extrabold">
-            {data.customerStory.heading}
-          </h2>
-        </div>
-
-        <div className="flex overflow-hidden relative z-10 w-full group [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] pb-8 pt-4">
-          <div className="flex w-max animate-marquee">
-            {[...Array(2)].map((_, setIndex) => (
-              <div key={setIndex} className="flex gap-4 md:gap-6 pr-4 md:pr-6">
-                {testimonials.map((testimonial) => (
-                  <div
-                    key={testimonial.id}
-                    className="w-[360px] md:w-[420px] shrink-0 bg-white rounded-3xl p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
-                  >
-                    <div className="flex flex-col h-full">
-                      <div className="flex gap-1 text-[#fdb022] mb-5">
-                        {[...Array(5)].map((_, i) => (
-                          <svg
-                            key={i}
-                            className="w-[18px] h-[18px]"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                          </svg>
-                        ))}
-                      </div>
-
-                      <p className="text-[15px] md:text-[16px] leading-[1.65] text-slate-700 font-normal mb-8">
-                        {testimonial.quote}
-                      </p>
+          <div className="flex flex-wrap gap-6">
+            {/* Featured Left Quote */}
+            <div className="flex-[2] basis-[500px] bg-white rounded-[24px] p-8 sm:p-11 border border-slate-200/70 shadow-xs flex flex-col gap-8">
+              <p className="text-[24px] sm:text-[30px] leading-[1.25] tracking-[-0.02em] font-medium text-writtenly-navy">
+                {activeTestimonialSlide.featured.quote}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-4 mt-auto">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-14 h-14 rounded-full bg-writtenly-navy text-white font-bold text-[15px] flex items-center justify-center shrink-0">
+                    {activeTestimonialSlide.featured.initials}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-writtenly-navy">
+                      {activeTestimonialSlide.featured.name}
                     </div>
-
-                    <div className="flex items-center gap-3 mt-auto">
-                      <div className="w-11 h-11 rounded-full overflow-hidden relative shrink-0 border-[2px] border-[#fdb022]">
-                        <Image
-                          src={testimonial.image}
-                          alt={testimonial.author}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-col text-left">
-                        <div className="font-medium text-slate-900 text-[14px] leading-tight">
-                          {testimonial.author}
-                        </div>
-                        <div className="text-[13px] font-normal text-slate-500 mt-0.5 line-clamp-1">
-                          {testimonial.role}
-                        </div>
-                      </div>
+                    <div className="text-[14px] text-[#55554F]">
+                      {activeTestimonialSlide.featured.role}
                     </div>
                   </div>
-                ))}
+                </div>
+                <span className="text-[13px] font-semibold text-writtenly-orange bg-writtenly-orange/10 px-3.5 py-2 rounded-full">
+                  {activeTestimonialSlide.featured.result}
+                </span>
               </div>
-            ))}
+            </div>
+
+            {/* Secondary Stacked Cards */}
+            <div className="flex-1 basis-[300px] flex flex-col gap-6">
+              {activeTestimonialSlide.secondary.map((sec) => (
+                <div
+                  key={sec.author}
+                  className="bg-white rounded-[24px] p-7 border border-slate-200/70 shadow-xs flex flex-col gap-4 flex-1"
+                >
+                  <p className="text-[17px] leading-[1.5] font-medium text-writtenly-navy">
+                    {sec.quote}
+                  </p>
+                  <div className="text-[14px] text-[#55554F] mt-auto">
+                    <b className="text-writtenly-navy">{sec.author}</b> · {sec.role}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -906,9 +1143,6 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
       {/* ── 07 LOGO BLOCK ── */}
       <section className="py-12 bg-white border-t border-slate-100">
         <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C] text-center mb-6">
-            TRUSTED BY LEADING BRANDS
-          </p>
           <CaseStudyClientGrid />
         </div>
       </section>
