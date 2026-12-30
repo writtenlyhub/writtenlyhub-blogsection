@@ -84,7 +84,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
       categories: [
         {
           id: 'fit',
-          title: 'A. Fit',
+          title: 'Fit',
           rows: [
             {
               label: 'Suited when',
@@ -100,7 +100,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'channels',
-          title: 'B. Channels under one roof',
+          title: 'Channels under one roof',
           rows: [
             {
               label: 'SEO',
@@ -136,7 +136,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'team',
-          title: 'C. Who does the work',
+          title: 'Who does the work',
           rows: [
             {
               label: 'Day-to-day team',
@@ -152,7 +152,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'results',
-          title: 'D. Results',
+          title: 'Results',
           rows: [
             {
               label: 'Channels working together',
@@ -166,14 +166,14 @@ export const COMPARE_PAGES: ComparePageData[] = [
             },
             {
               label: 'Proven AI search results',
-              wh: "• 1.3M views in Google's AI answers\n• 100K+ daily AI mentions\n• 55K+ sign-ups from AI assistants\n• #1 average AI rank for 7 out of 10 brands\n• Organic brings 60%+ revenue for 2 out of 3 clients",
+              wh: "1.3M views in Google's AI answers\n100K+ daily AI mentions\n55K+ sign-ups from AI assistants\n#1 average AI rank for 7 out of 10 brands\nOrganic brings 60%+ revenue for 2 out of 3 clients",
               comp: 'Depends entirely on the experience and skills of the people you hire',
             },
           ],
         },
         {
           id: 'reporting',
-          title: 'E. Reporting',
+          title: 'Reporting',
           rows: [
             {
               label: 'What you see',
@@ -194,7 +194,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'pricing',
-          title: 'F. Pricing and contract',
+          title: 'Pricing and contract',
           rows: [
             {
               label: 'Starting price',
@@ -229,7 +229,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     results: {
       eyebrow: 'CLIENT RESULTS',
       heading: 'What our clients have to show for it',
-      context: 'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
+      context:
+        'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
       ctaLabel: 'See all case studies',
     },
     customerStory: {
@@ -253,9 +254,9 @@ export const COMPARE_PAGES: ComparePageData[] = [
     slug: 'traditional-seo-agencies',
     name: 'Traditional SEO Agencies',
     shortName: 'Traditional SEO agencies',
-    badgeLetter: 'SEO',
-    badgeColor: 'bg-[#0ea5e9] text-white',
-    hubCategory: 'SEO & Content Agencies',
+    badgeLetter: 'SE',
+    badgeColor: 'bg-slate-800 text-white',
+    hubCategory: 'SEO & Creative Agencies',
     metaTitle: 'WrittenlyHub vs Traditional SEO Agencies: Which Grows Sales?',
     metaDescription:
       'WrittenlyHub works where your buyers now compare brands: Google, ChatGPT and Reddit. A traditional SEO plan is built for Google. How the two compare.',
@@ -265,7 +266,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
       'Hire an SEO agency to move up Google. Hire WrittenlyHub to turn Google, AI answers, and communities into a channel that sells.',
     heroButtonLabel: 'Talk to an expert',
     handwrittenNote: 'We get booked fast🔥',
-    comparingLabel: 'Traditional SEO agency',
+    comparingLabel: 'Traditional SEO agencies',
     sideBySide: {
       eyebrow: 'SIDE BY SIDE',
       title: 'WrittenlyHub vs. Traditional SEO agencies',
@@ -356,17 +357,17 @@ export const COMPARE_PAGES: ComparePageData[] = [
           rows: [
             {
               label: 'Proven organic growth',
-              wh: '• 3M+ organic visits a month at peak, across three brands\n• 100M+ Google impressions, across three brands\n• 2.5x to 25x organic traffic, across three brands',
-              comp: '• Higher keyword rankings\n• Traffic growth, mostly from Google',
+              wh: '3M+ organic visits a month at peak, across three brands\n100M+ Google impressions, across three brands\n2.5x to 25x organic traffic, across three brands',
+              comp: 'Higher keyword rankings\nTraffic growth, mostly from Google',
             },
             {
               label: 'Proven AI search results',
-              wh: "• 1.3M views in Google's AI answers\n• 100K+ daily AI mentions\n• 55K+ sign-ups from AI assistants\n• #1 average AI rank for 7 out of 10 brands",
+              wh: "1.3M views in Google's AI answers\n100K+ daily AI mentions\n55K+ sign-ups from AI assistants\n#1 average AI rank for 7 out of 10 brands",
               comp: 'AI Overview and ChatGPT gains, shown by some larger agencies',
             },
             {
               label: 'Proven business results',
-              wh: '• Organic brings 60%+ revenue for 2 out of 3 clients\n• +70% bookings (healthcare)\n• +35% sign-ups (nonprofit tech)\n• 490 leads (venture builder)',
+              wh: 'Organic brings 60%+ revenue for 2 out of 3 clients\n+70% bookings (healthcare)\n+35% sign-ups (nonprofit tech)\n490 leads (venture builder)',
               comp: 'Leads or sales in some case studies, usually reported after rankings and traffic',
             },
           ],
@@ -454,8 +455,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     slug: 'upwork',
     name: 'Upwork',
     shortName: 'Upwork',
-    badgeLetter: 'UP',
-    badgeColor: 'bg-[#14a800] text-white',
+    badgeLetter: 'UW',
+    badgeColor: 'bg-[#14A800] text-white',
     hubCategory: 'In-House & Freelance',
     metaTitle: 'WrittenlyHub vs Upwork: One Team or Many Freelancers?',
     metaDescription:
@@ -577,7 +578,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
             },
             {
               label: 'Proven AI search results',
-              wh: "• 1.3M views in Google's AI answers\n• 100K+ daily AI mentions\n• 55K+ sign-ups from AI assistants\n• #1 average AI rank for 7 out of 10 brands\n• Organic brings 60%+ revenue for 2 out of 3 clients",
+              wh: "1.3M views in Google's AI answers\n100K+ daily AI mentions\n55K+ sign-ups from AI assistants\n#1 average AI rank for 7 out of 10 brands\nOrganic brings 60%+ revenue for 2 out of 3 clients",
               comp: 'Not published at platform level; depends on the freelancer',
             },
           ],
@@ -640,7 +641,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     results: {
       eyebrow: 'CLIENT RESULTS',
       heading: 'What our clients have to show for it',
-      context: 'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
+      context:
+        'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
       ctaLabel: 'See all case studies',
     },
     customerStory: {
@@ -665,8 +667,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     name: 'Social Panga',
     shortName: 'Social Panga',
     badgeLetter: 'SP',
-    badgeColor: 'bg-[#f59e0b] text-white',
-    hubCategory: 'Creative & Digital Agencies',
+    badgeColor: 'bg-[#FF4F00] text-white',
+    hubCategory: 'SEO & Creative Agencies',
     metaTitle: 'WrittenlyHub vs Social Panga: Which Agency Should You Pick?',
     metaDescription:
       'Social Panga reports impressions and engagement. WrittenlyHub runs full-funnel organic marketing measured in sign-ups and revenue. See the comparison.',
@@ -685,7 +687,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
       categories: [
         {
           id: 'fit',
-          title: 'A. Fit',
+          title: 'Fit',
           rows: [
             {
               label: 'Built for',
@@ -706,7 +708,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'channels',
-          title: 'B. Channels under one roof',
+          title: 'Channels under one roof',
           rows: [
             {
               label: 'SEO',
@@ -742,7 +744,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'team',
-          title: 'C. Who does the work',
+          title: 'Who does the work',
           rows: [
             {
               label: 'Day-to-day team',
@@ -757,8 +759,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
           ],
         },
         {
-          id: 'proof',
-          title: 'D. Proof',
+          id: 'results',
+          title: 'Proof',
           rows: [
             {
               label: 'Brands',
@@ -772,14 +774,14 @@ export const COMPARE_PAGES: ComparePageData[] = [
             },
             {
               label: 'Proven AI search results',
-              wh: "• 1.3M views in Google's AI answers\n• 100K+ daily AI mentions\n• 55K+ sign-ups from AI assistants\n• #1 average AI rank for 7 out of 10 brands\n• Organic brings 60%+ revenue for 2 out of 3 clients",
+              wh: "1.3M views in Google's AI answers\n100K+ daily AI mentions\n55K+ sign-ups from AI assistants\n#1 average AI rank for 7 out of 10 brands\nOrganic brings 60%+ revenue for 2 out of 3 clients",
               comp: '❌ None published',
             },
           ],
         },
         {
           id: 'reporting',
-          title: 'E. Reporting',
+          title: 'Reporting',
           rows: [
             {
               label: 'What you see',
@@ -800,7 +802,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'pricing',
-          title: 'F. Pricing and contract',
+          title: 'Pricing and contract',
           rows: [
             {
               label: 'Starting price',
@@ -835,7 +837,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     results: {
       eyebrow: 'CLIENT RESULTS',
       heading: 'What our clients have to show for it',
-      context: 'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
+      context:
+        'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
       ctaLabel: 'See all case studies',
     },
     customerStory: {
@@ -860,8 +863,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     name: 'Pepper Content',
     shortName: 'Pepper',
     badgeLetter: 'P',
-    badgeColor: 'bg-[#5a5ce6] text-white',
-    hubCategory: 'Content Platforms',
+    badgeColor: 'bg-[#2B3FF2] text-white',
+    hubCategory: 'Content Platforms & Agencies',
     metaTitle: 'WrittenlyHub vs Pepper Content: Which Agency Should You Pick?',
     metaDescription:
       'WrittenlyHub is a full-funnel organic marketing agency with 7+ years of experience. Pepper sells 12-month AI growth contracts. See the full comparison.',
@@ -871,7 +874,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
       'Pepper signs enterprises up for 12 months. WrittenlyHub runs full-funnel organic marketing and lets you judge the results in 3.',
     heroButtonLabel: 'Talk to an expert',
     handwrittenNote: 'We get booked fast🔥',
-    comparingLabel: 'Pepper Content',
+    comparingLabel: 'Pepper',
     sideBySide: {
       eyebrow: 'SIDE BY SIDE',
       title: 'WrittenlyHub vs. Pepper',
@@ -880,7 +883,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
       categories: [
         {
           id: 'fit',
-          title: 'A. Fit',
+          title: 'Fit',
           rows: [
             {
               label: 'Built for',
@@ -901,7 +904,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'channels',
-          title: 'B. Channels under one roof',
+          title: 'Channels under one roof',
           rows: [
             {
               label: 'SEO',
@@ -937,7 +940,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'team',
-          title: 'C. Who does the work',
+          title: 'Who does the work',
           rows: [
             {
               label: 'Day-to-day team',
@@ -953,7 +956,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'results',
-          title: 'D. Results',
+          title: 'Results',
           rows: [
             {
               label: 'Brands',
@@ -967,14 +970,14 @@ export const COMPARE_PAGES: ComparePageData[] = [
             },
             {
               label: 'Proven AI search results',
-              wh: "• 1.3M views in Google's AI answers\n• 100K+ daily AI mentions\n• 55K+ sign-ups from AI assistants\n• #1 average AI rank for 7 out of 10 brands\n• Organic brings 60%+ revenue for 2 out of 3 clients",
-              comp: '• #1 most-cited furniture site in AI answers\n• 123% more AI citations in one week for a brand\n• 5X visibility in AI answers',
+              wh: "1.3M views in Google's AI answers\n100K+ daily AI mentions\n55K+ sign-ups from AI assistants\n#1 average AI rank for 7 out of 10 brands\nOrganic brings 60%+ revenue for 2 out of 3 clients",
+              comp: '#1 most-cited furniture site in AI answers\n123% more AI citations in one week for a brand\n5X visibility in AI answers',
             },
           ],
         },
         {
           id: 'reporting',
-          title: 'E. Reporting',
+          title: 'Reporting',
           rows: [
             {
               label: 'What you see',
@@ -995,7 +998,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
         },
         {
           id: 'pricing',
-          title: 'F. Pricing and contract',
+          title: 'Pricing and contract',
           rows: [
             {
               label: 'Starting price',
@@ -1030,7 +1033,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     results: {
       eyebrow: 'CLIENT RESULTS',
       heading: 'What our clients have to show for it',
-      context: 'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
+      context:
+        'B2B to D2C brands building organic authority, AI citations, and omnichannel presence.',
       ctaLabel: 'See all case studies',
     },
     customerStory: {
@@ -1040,7 +1044,7 @@ export const COMPARE_PAGES: ComparePageData[] = [
     otherComparisons: {
       eyebrow: 'STILL COMPARING?',
       heading: "Compare us with any agency you're considering",
-      context: 'Pick an agency/option to see it side by side with WrittenlyHub.',
+      context: 'Pick an agency to see it side by side with WrittenlyHub.',
     },
     finalCta: {
       heading: 'See it working in 3 months, not 12',
@@ -1055,8 +1059,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
     name: 'Content Whale',
     shortName: 'Content Whale',
     badgeLetter: 'CW',
-    badgeColor: 'bg-[#0ea5e9] text-white',
-    hubCategory: 'Content Platforms',
+    badgeColor: 'bg-[#0EA5E9] text-white',
+    hubCategory: 'Content Platforms & Agencies',
     metaTitle: 'WrittenlyHub vs Content Whale: Which Agency Should You Pick?',
     metaDescription:
       'WrittenlyHub is a full-funnel organic marketing agency with 7+ years of experience. Content Whale prices content by the word. See the full comparison.',
@@ -1167,8 +1171,8 @@ export const COMPARE_PAGES: ComparePageData[] = [
             },
             {
               label: 'Proven AI search results',
-              wh: "• 1.3M views in Google's AI answers\n• 100K+ daily AI mentions\n• 55K+ sign-ups from AI assistants\n• #1 average AI rank for 7 out of 10 brands\n• Organic brings 60%+ revenue for 2 out of 3 clients",
-              comp: '• 105 AI answer appearances\n• 261 cited pages\n• 141.6K Copilot citations in three months',
+              wh: "1.3M views in Google's AI answers\n100K+ daily AI mentions\n55K+ sign-ups from AI assistants\n#1 average AI rank for 7 out of 10 brands\nOrganic brings 60%+ revenue for 2 out of 3 clients",
+              comp: '105 AI answer appearances\n261 cited pages\n141.6K Copilot citations in three months',
             },
           ],
         },
