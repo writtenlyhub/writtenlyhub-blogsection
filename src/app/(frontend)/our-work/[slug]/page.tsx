@@ -13,6 +13,7 @@ import { isMedia, getMediaUrl } from '@/lib/utils/blogMapper';
 import { SuccessStory } from '@/payload-types';
 import { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
+import { DoodleNote } from '@/components/ui/DoodleNote';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://writtenlyhub.com';
 
@@ -526,8 +527,8 @@ export default async function SuccessStoryDetail({ params }: PageProps) {
               </div>
             </Link>
 
-            <span className="hidden sm:inline-block font-['Caveat',_cursive] font-semibold text-xl sm:text-2xl text-[#0B1B36] whitespace-nowrap ml-2">
-              ← We get booked fast
+            <span className="hidden sm:inline-flex items-center text-[15px] sm:text-[17px] text-[#0B1B36] whitespace-nowrap ml-2">
+              <DoodleNote text="We get booked fast" arrow="left" />
             </span>
           </div>
         </div>

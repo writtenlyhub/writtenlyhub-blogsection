@@ -19,6 +19,7 @@ import {
 import { COMPARE_PAGES, type ComparePageData } from '@/data/comparePages';
 import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 import { CaseStudyClientGrid } from '@/components/case-study/CaseStudyClientGrid';
+import { DoodleNote } from '@/components/ui/DoodleNote';
 
 const KNOWN_BRAND_SLUGS = new Set([
   'upwork',
@@ -217,22 +218,42 @@ function ComparisonValue({
 
     if (isStatsRow) {
       return (
-        <div className="space-y-2.5 text-left w-full">
+        <div className="space-y-3 text-left w-full">
           {lines.map((rawLine, i) => {
             const cleanLine = rawLine.replace(/^[•➢]\s*/, '').trim();
-            const statMatch = cleanLine.match(/^([+#]?\d+(?:\.\d+)?[KkMmXx%+]*)\s+(.+)$/);
-            if (statMatch) {
+            const leadingMatch = cleanLine.match(/^([+#]?\d+(?:\.\d+)?[KkMmXx%+]*)\s+(.+)$/);
+            const inlineMatch = !leadingMatch
+              ? cleanLine.match(/^(.*?)\s+([+#]?\d+(?:\.\d+)?[KkMmXx%+]+)\s+(.+)$/)
+              : null;
+
+            const metric = leadingMatch
+              ? leadingMatch[1]
+              : inlineMatch
+                ? inlineMatch[2]
+                : null;
+            const desc = leadingMatch
+              ? leadingMatch[2]
+              : inlineMatch
+                ? inlineMatch[1].toLowerCase().includes('organic')
+                  ? `of ${inlineMatch[3].replace(/^revenue/i, 'revenue from organic')}`
+                  : `${inlineMatch[1]} ${inlineMatch[3]}`
+                : null;
+
+            if (metric && desc) {
               return (
-                <div key={i} className="flex items-baseline gap-2 leading-snug">
+                <div
+                  key={i}
+                  className="grid grid-cols-[68px_1fr] items-baseline gap-x-3 leading-snug"
+                >
                   <span
-                    className={`text-[18px] md:text-[20px] font-extrabold tracking-tight tabular-nums shrink-0 ${
+                    className={`text-[18px] md:text-[19px] font-extrabold tracking-tight tabular-nums ${
                       isPrimary ? 'text-[#EA580C]' : 'text-writtenly-navy'
                     }`}
                   >
-                    {statMatch[1]}
+                    {metric}
                   </span>
                   <span className="text-[13px] md:text-[13.5px] text-slate-600 font-normal">
-                    {statMatch[2]}
+                    {desc}
                   </span>
                 </div>
               );
@@ -529,8 +550,8 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
                     <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                   </Link>
 
-                  <span className="hidden sm:inline-block font-['Caveat',_cursive] font-semibold text-xl sm:text-2xl text-[#0B1B36] whitespace-nowrap ml-2 shrink-0">
-                    ← {data.handwrittenNote}
+                  <span className="hidden sm:inline-flex items-center text-[15px] sm:text-[17px] text-[#0B1B36] whitespace-nowrap ml-2 shrink-0">
+                    <DoodleNote text={data.handwrittenNote} arrow="left" />
                   </span>
                 </div>
 

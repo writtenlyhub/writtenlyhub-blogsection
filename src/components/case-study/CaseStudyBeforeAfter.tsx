@@ -3,6 +3,7 @@
 import React, { useState, useRef, PointerEvent, KeyboardEvent } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { DoodleNote } from '@/components/ui/DoodleNote';
 import type { CaseStudyAssetImage, CaseStudyTableRow } from './types';
 
 interface CaseStudyBeforeAfterProps {
@@ -204,9 +205,11 @@ export function CaseStudyBeforeAfter({
               aria-hidden="true"
               className="absolute top-1/2 left-1/2 -translate-x-[126%] -translate-y-[118%] sm:-translate-x-[132%] sm:-translate-y-[122%] flex flex-col items-end pointer-events-none select-none"
             >
-              <span className="font-[family-name:var(--font-freestyle)] text-[24px] sm:text-[28px] leading-none text-[#fe6b00] -rotate-6 tracking-wide whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
-                DRAG ME!
-              </span>
+              <DoodleNote
+                text="DRAG ME!"
+                className="text-[19px] sm:text-[22px] leading-none text-[#fe6b00] -rotate-6 tracking-wide whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]"
+                highlightClassName="bg-[#FFE4CC]/90"
+              />
               <svg
                 className="w-11 h-9 sm:w-13 sm:h-11 text-[#fe6b00] -mt-0.5 -mr-2 animate-doodle-nudge"
                 viewBox="0 0 64 52"

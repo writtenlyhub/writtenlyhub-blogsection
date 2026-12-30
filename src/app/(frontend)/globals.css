@@ -66,7 +66,7 @@
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-accent: 'Caveat', cursive;
+  --font-accent: var(--font-freestyle), cursive;
 
   /* Backward Compatible Semantic Typography Tokens */
   --font-display-lg: var(--font-jakarta), sans-serif;
@@ -187,8 +187,14 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
+.font-doodle {
+  font-family: var(--font-freestyle), cursive !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .compare-font-scope,
-.compare-font-scope *:not(.font-accent) {
+.compare-font-scope *:not(.font-accent):not(.font-doodle):not(.font-doodle *) {
   font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 

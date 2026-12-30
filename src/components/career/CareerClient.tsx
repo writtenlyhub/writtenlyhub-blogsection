@@ -461,7 +461,7 @@ export function CareerClient() {
                   >
                     {card.prompt}
                   </div>
-                  <div className="font-['Caveat',_cursive] text-[22px] leading-[1.1] text-center pt-2.5 text-[#222220]">
+                  <div className="font-doodle text-[19px] leading-[1.15] text-center pt-2.5 text-[#222220]">
                     {card.caption}
                   </div>
                 </div>

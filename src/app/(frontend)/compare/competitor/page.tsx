@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import { DoodleNote } from '@/components/ui/DoodleNote';
 
 export const metadata: Metadata = {
   title: 'WrittenlyHub vs Competitors | Compare',
@@ -292,8 +293,8 @@ export default function ComparePage() {
                     <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </a>
                   
-                  <span className="hidden sm:inline-block font-['Caveat',_cursive] font-semibold text-xl sm:text-2xl text-[#0B1B36] whitespace-nowrap ml-2 shrink-0">
-                    ← We get booked fast
+                  <span className="hidden sm:inline-flex items-center text-[15px] sm:text-[17px] text-[#0B1B36] whitespace-nowrap ml-2 shrink-0">
+                    <DoodleNote text="We get booked fast" arrow="left" />
                   </span>
                 </div>
 
