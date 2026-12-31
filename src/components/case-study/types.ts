@@ -206,8 +206,10 @@ export interface CaseStudyData {
     badgeLogo?: CaseStudyAssetImage | null;
     photo?: CaseStudyAssetImage | null;
     factTiles?: Array<{ value: string; label: string }>;
+    customVisual?: ReactNode;
     pendingSlot?: string;
   };
+  customMiddleSection?: ReactNode;
   testimonial?: CaseStudyTestimonial | null;
   clients: {
     eyebrow: string;

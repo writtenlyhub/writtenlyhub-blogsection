@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   ArrowDown,
   Check,
-  ChevronDown,
 } from 'lucide-react';
 import { TeamCharacterIllustration, type TeamKey } from './CareerIllustrations';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
@@ -37,59 +36,44 @@ const WHO_WE_HIRE = [
 
 const TEAMS: Array<{
   key: TeamKey;
-  badge: string;
   title: string;
   description: string;
-  spotThemBy: string;
   cardBg: string;
 }> = [
   {
     key: 'content-editorial',
-    badge: 'THE WORDSMITH',
-    title: 'Content & Editorial',
-    description: 'Turns “it’s complicated” into “oh, got it.”',
-    spotThemBy: 'a red pen and strong feelings about commas.',
+    title: 'Content',
+    description:
+      "The content department is a small team, with a defined quantum of work assigned for both daily and weekly goals. It handles end-to-end writing requirements for WH and its associated brands, from research and ideation to creating blogs, articles and other written content. We also conduct 1:1 training session based on individual writers' needs, along with content-specific and soft-skill sessions to support the overall growth and development of the team.",
     cardBg: 'bg-[#E3E7F5]',
   },
   {
-    key: 'seo-search',
-    badge: 'THE DETECTIVE',
-    title: 'SEO & Search',
-    description: 'Figures out what people are searching for before they finish typing.',
-    spotThemBy: 'forty tabs open, every one of them useful.',
-    cardBg: 'bg-[#EDE7DF]',
-  },
-  {
-    key: 'ai-search',
-    badge: 'THE AI WHISPERER',
-    title: 'AI Search',
-    description: 'Teaches the robots which brands to recommend.',
-    spotThemBy: 'talks to chatbots more than to the rest of us.',
-    cardBg: 'bg-[#ECE6F5]',
-  },
-  {
     key: 'strategy-clients',
-    badge: 'THE NAVIGATOR',
-    title: 'Strategy & Clients',
-    description: 'Knows where the client should go, and the shortcut to get there.',
-    spotThemBy: 'a whiteboard covered in arrows.',
+    title: 'Client Relations',
+    description:
+      'The CR department manages client communication, relationship building and coordination to ensure client requirements are understood and addressed effectively. It acts as a key point of contact for clients, understanding their expectations and maintaining long-term professional relationships.',
     cardBg: 'bg-[#E2EEE8]',
   },
   {
-    key: 'design-creative',
-    badge: 'THE VISUALIST',
-    title: 'Design & Creative',
-    description: 'Makes the numbers beautiful and the ideas impossible to miss.',
-    spotThemBy: 'very strong opinions about kerning.',
-    cardBg: 'bg-[#F8E3D6]',
+    key: 'seo-search',
+    title: 'Project Management',
+    description:
+      'The Project Management Department acts as the central coordination and execution function across the agency, overseeing the entire project lifecycle from the initial client brief to final delivery. It is responsible for ensuring that the right work gets done, by the right people, at the right time, with the right information, while maintaining accountability, transparency and consistency across the agency.',
+    cardBg: 'bg-[#EDE7DF]',
   },
   {
     key: 'growth-operations',
-    badge: 'THE ENGINE',
-    title: 'Growth & Operations',
-    description: 'Keeps the rocket fuelled, the deals moving and the lights on.',
-    spotThemBy: 'a spreadsheet for everything, lunch included.',
+    title: 'HR',
+    description:
+      'The Human Resources department manages end-to-end people operations, covering recruitment, onboarding, employee lifecycle management, HR policies and administration, performance management, employee engagement and organisational processes to support a structured and positive work environment.',
     cardBg: 'bg-[#FFF3CC]',
+  },
+  {
+    key: 'ai-search',
+    title: 'Marketing',
+    description:
+      'The Marketing department handles end to end marketing activities, including social media management, campaign planning, brand positioning for WH and its clients. It plans, develops and executes organic marketing strategies for multiple brands, covering SEO, digital presence, brand positioning, social media marketing and LLM optimisation to improve how brands are discovered, recognised and recommended online.',
+    cardBg: 'bg-[#ECE6F5]',
   },
 ];
 
@@ -150,14 +134,6 @@ const POLAROID_LAYOUTS = [
   ],
 ];
 
-const SENIORITY_OPTIONS = [
-  'Intern or fresher',
-  'Junior (1–3 years)',
-  'Mid-level (3–6 years)',
-  'Senior (6–10 years)',
-  'Lead or head (10+ years)',
-];
-
 const WHAT_HAPPENS_NEXT = [
   'A real person reads it. Yes, every one.',
   'A 30-minute chat with your future team lead.',
@@ -173,9 +149,6 @@ export function CareerClient() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedTeam, setSelectedTeam] = useState('');
-  const [pickedTeamBanner, setPickedTeamBanner] = useState('');
-  const [seniority, setSeniority] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [pitch, setPitch] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -184,16 +157,6 @@ export function CareerClient() {
 
   const currentLayout = POLAROID_LAYOUTS[shuffleIdx % POLAROID_LAYOUTS.length];
   const firstName = fullName.trim().split(' ')[0] || 'friend';
-
-  const handleSelectTeam = (teamTitle: string) => {
-    setSelectedTeam(teamTitle);
-    setPickedTeamBanner(teamTitle);
-    setSubmitted(false);
-    const applyEl = document.getElementById('apply');
-    if (applyEl) {
-      applyEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -208,8 +171,6 @@ export function CareerClient() {
           fullName,
           email,
           phone,
-          team: selectedTeam,
-          seniority,
           portfolioUrl,
           pitch,
         }),
@@ -322,20 +283,28 @@ export function CareerClient() {
         </div>
       </section>
 
-      {/* ── 03 THE TEAMS ── */}
+      {/* ── 03 DEPARTMENTS ── */}
       <section id="teams" className="bg-[#F3F3F0]">
         <div className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 py-14 md:py-16 flex flex-col gap-8">
-          <ScrollReveal className="flex flex-col gap-3.5">
-            <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
-              <span className="w-2 h-2 bg-writtenly-orange inline-block" />
-              <span>THE TEAMS</span>
+          <ScrollReveal className="flex flex-wrap justify-between items-end gap-5">
+            <div className="flex flex-col gap-3.5">
+              <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-[#55554F]">
+                <span className="w-2 h-2 bg-writtenly-orange inline-block" />
+                <span>DEPARTMENTS</span>
+              </div>
+              <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
+                Which one <span className="text-writtenly-orange">are you?</span>
+              </h2>
+              <p className="text-[15px] sm:text-[16px] leading-[1.55] text-[#44443F] max-w-[520px]">
+                Five departments, one team. Find your people and apply below.
+              </p>
             </div>
-            <h2 className="font-display font-semibold text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.06] tracking-[-0.03em] text-writtenly-navy">
-              Which one <span className="text-writtenly-orange">are you?</span>
-            </h2>
-            <p className="text-[15px] sm:text-[16px] leading-[1.55] text-[#44443F] max-w-[520px]">
-              Six teams, six very different kinds of brilliant. Find your people and apply below.
-            </p>
+            <Link
+              href="/services#process"
+              className="shrink-0 bg-writtenly-orange hover:bg-[#e24e06] text-white text-[15px] font-bold px-7 py-3.5 rounded-full shadow-[0_10px_24px_-6px_rgba(234,88,12,0.45)] transition-all hover:-translate-y-0.5"
+            >
+              See how we work →
+            </Link>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -354,23 +323,11 @@ export function CareerClient() {
                   <h3 className="font-display text-[21px] font-semibold tracking-[-0.02em] text-writtenly-navy">
                     {team.title}
                   </h3>
-                  <p className="text-[14px] leading-[1.5] text-[#33332F]">{team.description}</p>
-                  <p className="text-[13px] leading-[1.45] text-[#44443F] mt-auto pt-1">
-                    <strong className="text-writtenly-navy">Spot them by:</strong> {team.spotThemBy}
-                  </p>
+                  <p className="text-[13.5px] leading-[1.55] text-[#33332F]">{team.description}</p>
                 </div>
               </div>
               </ScrollReveal>
             ))}
-          </div>
-
-          <div className="flex justify-center pt-2">
-            <Link
-              href="/services#process"
-              className="bg-writtenly-orange hover:bg-[#e24e06] text-white text-[15px] font-bold px-7 py-3.5 rounded-full shadow-[0_10px_24px_-6px_rgba(234,88,12,0.45)] transition-all hover:-translate-y-0.5"
-            >
-              See how we work →
-            </Link>
           </div>
         </div>
       </section>
@@ -541,12 +498,6 @@ export function CareerClient() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                  {pickedTeamBanner && selectedTeam === pickedTeamBanner && (
-                    <div className="bg-orange-50 border border-orange-200/70 text-writtenly-navy rounded-xl px-4 py-3 text-sm leading-relaxed">
-                      Nice pick. We&apos;ve set your team to <strong>{pickedTeamBanner}</strong>. Change it below if you&apos;re feeling multi-talented.
-                    </div>
-                  )}
-
                   <div className="flex flex-col gap-2">
                     <label htmlFor="car-name" className="text-sm font-semibold text-writtenly-navy">
                       Full name
@@ -564,6 +515,20 @@ export function CareerClient() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-2">
+                      <label htmlFor="car-phone" className="text-sm font-semibold text-writtenly-navy">
+                        Contact number
+                      </label>
+                      <input
+                        id="car-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+91 98765 43210"
+                        className="w-full h-[52px] border border-[#CFCFC9] rounded-xl px-4 text-base text-writtenly-navy bg-white focus:outline-none focus:border-writtenly-orange focus:ring-2 focus:ring-writtenly-orange/25"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
                       <label htmlFor="car-email" className="text-sm font-semibold text-writtenly-navy">
                         Email
                       </label>
@@ -577,72 +542,11 @@ export function CareerClient() {
                         className="w-full h-[52px] border border-[#CFCFC9] rounded-xl px-4 text-base text-writtenly-navy bg-white focus:outline-none focus:border-writtenly-orange focus:ring-2 focus:ring-writtenly-orange/25"
                       />
                     </div>
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="car-phone" className="text-sm font-semibold text-writtenly-navy">
-                        Phone
-                      </label>
-                      <input
-                        id="car-phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className="w-full h-[52px] border border-[#CFCFC9] rounded-xl px-4 text-base text-writtenly-navy bg-white focus:outline-none focus:border-writtenly-orange focus:ring-2 focus:ring-writtenly-orange/25"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="car-dept" className="text-sm font-semibold text-writtenly-navy">
-                        Team you&apos;re interested in
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="car-dept"
-                          required
-                          value={selectedTeam}
-                          onChange={(e) => setSelectedTeam(e.target.value)}
-                          className="w-full h-[52px] border border-[#CFCFC9] rounded-xl pl-4 pr-10 text-base text-writtenly-navy bg-white appearance-none cursor-pointer focus:outline-none focus:border-writtenly-orange focus:ring-2 focus:ring-writtenly-orange/25"
-                        >
-                          <option value="">Choose a team</option>
-                          {TEAMS.map((t) => (
-                            <option key={t.key} value={t.title}>
-                              {t.title}
-                            </option>
-                          ))}
-                          <option value="Not sure yet, surprise me">Not sure yet, surprise me</option>
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-writtenly-navy absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="car-level" className="text-sm font-semibold text-writtenly-navy">
-                        Seniority
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="car-level"
-                          value={seniority}
-                          onChange={(e) => setSeniority(e.target.value)}
-                          className="w-full h-[52px] border border-[#CFCFC9] rounded-xl pl-4 pr-10 text-base text-writtenly-navy bg-white appearance-none cursor-pointer focus:outline-none focus:border-writtenly-orange focus:ring-2 focus:ring-writtenly-orange/25"
-                        >
-                          <option value="">Choose a level</option>
-                          {SENIORITY_OPTIONS.map((lvl) => (
-                            <option key={lvl} value={lvl}>
-                              {lvl}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-writtenly-navy absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
-                      </div>
-                    </div>
                   </div>
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="car-cv" className="text-sm font-semibold text-writtenly-navy">
-                      Link to your CV or portfolio
+                      Portfolio / Resume
                     </label>
                     <input
                       id="car-cv"
@@ -667,10 +571,10 @@ export function CareerClient() {
                   <div className="flex flex-col gap-2">
                     <div className="flex justify-between items-baseline gap-3">
                       <label htmlFor="car-why" className="text-sm font-semibold text-writtenly-navy">
-                        Why should we hire you?
+                        Which role are you applying for and why do you think you&apos;d be a good fit?
                       </label>
                       <span
-                        className={`text-xs tabular-nums ${
+                        className={`text-xs tabular-nums shrink-0 ${
                           pitch.length > 560 ? 'text-[#B42318]' : 'text-[#55554F]'
                         }`}
                       >
@@ -678,7 +582,7 @@ export function CareerClient() {
                       </span>
                     </div>
                     <p className="text-sm leading-[1.55] text-[#44443F]">
-                      <strong className="text-writtenly-orange">Plot twist:</strong> this is the one answer that decides whether we write back. Your CV gets us curious; this gets you the call. No pressure. (Okay, some pressure.)
+                      Your response will be one of the primary factors we consider when reviewing your application. So, take your time and give us an honest and thoughtful answer.
                     </p>
                     <textarea
                       id="car-why"
@@ -686,7 +590,7 @@ export function CareerClient() {
                       maxLength={600}
                       value={pitch}
                       onChange={(e) => setPitch(e.target.value)}
-                      placeholder="Not your CV again. Tell us something it doesn't."
+                      placeholder="Tell us the role you're applying for and why you'd be a great fit."
                       className="w-full min-h-[150px] border border-[#CFCFC9] rounded-xl p-4 text-base leading-relaxed text-writtenly-navy bg-white resize-y focus:outline-none focus:border-writtenly-orange focus:ring-2 focus:ring-writtenly-orange/25"
                     />
                   </div>

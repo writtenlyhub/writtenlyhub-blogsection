@@ -327,7 +327,7 @@ const VIDEO_TESTIMONIALS = [
     quote:
       '"For nearly two years, WrittenlyHub has supported us with well-written study abroad content and student essays. Their strategic support, consistent quality, and deep understanding of academic tone helped us scale high-conversion pages and improve student outcomes across regions."',
     videoSrc: '',
-    poster: '/images/case-studies/upgrad-study-abroad/thumbnail.jpg',
+    poster: '/images/case-studies/upgrad-study-abroad/thumbnail.png',
   },
   {
     client: 'Everhope Oncology',
@@ -341,7 +341,7 @@ const VIDEO_TESTIMONIALS = [
     tag: 'Nonprofit SaaS · 25x Organic Traffic Growth',
     quote: null,
     videoSrc: '',
-    poster: '/images/case-studies/zeffy/thumbnail.jpg',
+    poster: '/images/case-studies/zeffy/thumbnail.png',
   },
   {
     client: 'Fi Money',

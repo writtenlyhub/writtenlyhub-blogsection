@@ -7,6 +7,7 @@ import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
+import { AnimatedThumbnailFrame } from '@/components/case-study/AnimatedThumbnailFrame';
 import { CaseStudyClientGrid } from '@/components/case-study/CaseStudyClientGrid';
 
 interface CaseStudyHubItem {
@@ -22,6 +23,7 @@ interface CaseStudyHubItem {
   metricValue: string;
   metricLabel: string;
   imageUrl?: string;
+  animatedSrc?: string;
   imageAlt: string;
 }
 
@@ -53,7 +55,8 @@ const CASE_STUDIES: CaseStudyHubItem[] = [
     metricPrefix: '9K',
     metricValue: '64K',
     metricLabel: 'ranking keywords & 25x traffic',
-    imageUrl: '/images/case-studies/zeffy/thumbnail.jpg',
+    imageUrl: '/images/case-studies/zeffy/thumbnail.png',
+    animatedSrc: '/thumbnails/zeffy/O-zeffy.dc.html',
     imageAlt: 'Zeffy organic growth and AI search case study',
   },
   {
@@ -83,7 +86,8 @@ const CASE_STUDIES: CaseStudyHubItem[] = [
     metricPrefix: '843K',
     metricValue: '1.2M+',
     metricLabel: 'monthly organic visits',
-    imageUrl: '/images/case-studies/upgrad-study-abroad/thumbnail.jpg',
+    imageUrl: '/images/case-studies/upgrad-study-abroad/thumbnail.png',
+    animatedSrc: '/thumbnails/upgrad/O-upgrad-growth.dc.html',
     imageAlt: 'upGrad Study Abroad organic growth case study',
   },
   {
@@ -125,6 +129,33 @@ const CASE_STUDIES: CaseStudyHubItem[] = [
     metricValue: '31x',
     metricLabel: 'more visits from AI assistants',
     imageAlt: 'RallyUp AI search and organic growth case study',
+  },
+  {
+    id: 'growthjockey',
+    slug: 'growthjockey',
+    clientName: 'GrowthJockey',
+    industry: 'B2B & D2C',
+    industryFilter: 'SaaS & Nonprofit Tech',
+    typeTag: 'Content at scale',
+    problemPrompt: 'Our own blog keeps losing to client deadlines.',
+    title: "How we grew GrowthJockey's organic traffic from 254 to 30K+ visitors a month",
+    metricPrefix: '254',
+    metricValue: '30.5K',
+    metricLabel: 'monthly organic visitors',
+    imageAlt: 'GrowthJockey organic traffic growth case study',
+  },
+  {
+    id: 'kreatr',
+    slug: 'kreatr',
+    clientName: 'Kreatr',
+    industry: 'B2B Branding',
+    industryFilter: 'SaaS & Nonprofit Tech',
+    typeTag: 'SEO',
+    problemPrompt: 'We sell premium work, but have no marketing team or pipeline.',
+    title: 'Kreatr got 50+ sales-qualified leads a quarter from organic marketing',
+    metricValue: '50+',
+    metricLabel: 'SQLs every quarter',
+    imageAlt: 'Kreatr full-funnel organic marketing case study',
   },
 ];
 
@@ -196,7 +227,8 @@ export function OurWorkClient() {
                 href="#find-story"
                 className="inline-flex items-center justify-center rounded-full bg-writtenly-orange hover:bg-[#e24e06] text-white text-[14px] sm:text-[15px] font-semibold px-6 py-3.5 shadow-[0_10px_24px_-6px_rgba(254,107,0,0.45)] transition-all hover:-translate-y-0.5"
               >
-                Find a story like yours
+                <span>Find a story like yours</span>
+                <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
               </a>
               <a
                 href="#all-stories"
@@ -278,12 +310,9 @@ export function OurWorkClient() {
               <ScrollReveal delay={0.1} className="flex-1 flex flex-col">
                 <div className="rounded-[20px] bg-white border border-[#ECECE6] overflow-hidden flex-1 flex flex-col justify-between">
                 <div className="relative aspect-[16/10] bg-[#E8E8E2] overflow-hidden">
-                  <ImageWithFallback
-                    src="/images/case-studies/upgrad-study-abroad/thumbnail.jpg"
-                    alt="upGrad Study Abroad case study"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 460px"
-                    className="object-cover"
+                  <AnimatedThumbnailFrame
+                    src="/thumbnails/upgrad/O-upgrad-growth.dc.html"
+                    title="upGrad Study Abroad case study"
                   />
                 </div>
                 <div className="p-6 sm:p-7">
@@ -606,7 +635,12 @@ export function OurWorkClient() {
                   className="group flex flex-col"
                 >
                   <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-[#F3F3F0] border border-[#ECECE6] mb-4">
-                    {story.imageUrl ? (
+                    {story.animatedSrc ? (
+                      <AnimatedThumbnailFrame
+                        src={story.animatedSrc}
+                        title={story.imageAlt}
+                      />
+                    ) : story.imageUrl ? (
                       <ImageWithFallback
                         src={story.imageUrl}
                         alt={story.imageAlt}
@@ -632,13 +666,6 @@ export function OurWorkClient() {
                     <span className="font-semibold text-writtenly-navy">{story.clientName}</span> ·{' '}
                     {story.industry}
                   </p>
-
-                  <div className="flex items-baseline gap-2 mt-1.5">
-                    <span className="font-jakarta font-bold text-[22px] text-writtenly-orange leading-none">
-                      {story.metricValue}
-                    </span>
-                    <span className="text-[12px] text-[#55554F]">{story.metricLabel}</span>
-                  </div>
 
                   <h3 className="font-jakarta font-bold text-[17px] leading-[1.35] text-writtenly-navy mt-2 group-hover:text-writtenly-orange transition-colors">
                     {story.title}

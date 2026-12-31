@@ -60,6 +60,7 @@ const CASE_STUDY_CLIENT_LOGOS: StaticLogoItem[] = [
     alt: 'GrowthJockey',
     imgClass: 'h-6 w-auto',
     cardClass: 'bg-[#051C2C] rounded-lg px-3 py-1.5',
+    caseStudyHref: '/our-work/growthjockey',
   },
   {
     name: 'Appinventiv',

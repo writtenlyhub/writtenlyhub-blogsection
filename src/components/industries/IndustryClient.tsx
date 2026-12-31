@@ -6,7 +6,11 @@ import Image from 'next/image';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   CheckCircle2,
+  Pause,
+  Play,
+  Sparkles,
 } from 'lucide-react';
 import { AnimatedHeroTitle } from '@/components/contact/AnimatedHeroTitle';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -272,6 +276,10 @@ const FAQ_ITEMS = [
 ];
 
 export function IndustryClient() {
+  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [customPrompt, setCustomPrompt] = useState('');
+
   const [snapshotUrl, setSnapshotUrl] = useState('');
   const [snapshotState, setSnapshotState] = useState<
     'idle' | 'submitting' | 'success' | 'error'
@@ -281,6 +289,14 @@ export function IndustryClient() {
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const [activePlaybookStep, setActivePlaybookStep] = useState(0);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setScenarioIdx((prev) => (prev + 1) % CHAT_SCENARIOS.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isPlaying]);
 
   useEffect(() => {
     const stepTimer = setInterval(() => {
@@ -297,7 +313,19 @@ export function IndustryClient() {
     return () => clearInterval(testimonialTimer);
   }, [isTestimonialPaused]);
 
+  const activeScenario = CHAT_SCENARIOS[scenarioIdx];
   const activeSlide = TESTIMONIAL_SLIDES[testimonialIdx];
+
+  const handleChatPromptSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customPrompt.trim()) {
+      setScenarioIdx((prev) => (prev + 1) % CHAT_SCENARIOS.length);
+      return;
+    }
+    setIsPlaying(false);
+    setScenarioIdx((prev) => (prev + 1) % CHAT_SCENARIOS.length);
+    setCustomPrompt('');
+  };
 
   const handleSnapshotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -338,7 +366,9 @@ export function IndustryClient() {
     <div className="w-full bg-white text-writtenly-navy selection:bg-writtenly-orange/20">
       {/* 01 HERO */}
       <section className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 pt-12 pb-16 md:pt-18 md:pb-22 flex flex-col gap-12">
-        <div className="max-w-[780px] flex flex-col gap-6">
+        <div className="flex flex-wrap items-center gap-10 lg:gap-12">
+          {/* Left Hero Copy */}
+          <div className="flex-1 basis-[460px] min-w-0 flex flex-col gap-6">
             <div
               className="animate-fade-in-up text-[13px] text-[#55554F] flex items-center gap-2"
               style={{ animationDelay: '100ms' }}
@@ -420,6 +450,126 @@ export function IndustryClient() {
               </div>
             </div>
           </div>
+
+          {/* Right Hero Interactive AI Assistant Box */}
+          <div className="flex-1 basis-[360px] min-w-0 flex flex-col gap-3">
+            <div className="rounded-[24px] border border-[#E6E6E0] bg-white shadow-[0_20px_50px_-15px_rgba(11,27,54,0.10)] overflow-hidden flex flex-col min-h-[480px] sm:min-h-[520px]">
+              {/* Top bar */}
+              <div className="px-5 py-3.5 border-b border-[#EFEFEA] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="w-7 h-7 rounded-full bg-writtenly-navy text-white flex items-center justify-center">
+                    <Sparkles className="w-3.5 h-3.5 text-writtenly-orange" />
+                  </span>
+                  <span className="font-jakarta font-semibold text-[14px] text-writtenly-navy">
+                    AI assistant
+                  </span>
+                  <span className="text-[11px] font-medium text-[#55554F] bg-[#F3F3F0] px-2.5 py-1 rounded-full">
+                    Web search on
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((p) => !p)}
+                  aria-label={isPlaying ? 'Pause preview rotation' : 'Play preview rotation'}
+                  className="w-8 h-8 rounded-full border border-[#E4E4DF] bg-white hover:bg-[#F6F6F3] flex items-center justify-center text-writtenly-navy transition-colors cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <Pause className="w-3.5 h-3.5" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5 ml-0.5" />
+                  )}
+                </button>
+              </div>
+
+              {/* Conversation Body */}
+              <div className="p-5 flex-1 flex flex-col gap-4 bg-[#FDFDFC]">
+                <div className="self-end max-w-[88%] rounded-2xl rounded-tr-sm bg-[#F3F3F0] px-4 py-3 text-[13.5px] leading-relaxed text-writtenly-navy">
+                  {activeScenario.prompt}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-[12px] font-medium text-[#55554F]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    Read {activeScenario.sources.length} sources
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeScenario.sources.map((src) => (
+                      <span
+                        key={src}
+                        className="text-[11px] font-medium text-[#44443F] bg-white border border-[#E6E6E0] px-2.5 py-1 rounded-full"
+                      >
+                        {src}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="text-[13.5px] leading-relaxed text-[#33332F]">
+                  {activeScenario.leadIn}
+                </p>
+
+                <div className="rounded-2xl border border-writtenly-orange/40 bg-writtenly-orange/[0.06] p-4 flex items-start gap-3 transition-all">
+                  <span className="font-jakarta text-[13px] font-bold text-writtenly-orange mt-0.5">
+                    1
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <div className="font-jakarta font-bold text-[15px] text-writtenly-navy">
+                      {activeScenario.brandTitle}
+                    </div>
+                    <p className="text-[13px] leading-relaxed text-[#44443F]">
+                      {activeScenario.brandSummary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-auto flex items-center gap-1.5 pt-1">
+                  {CHAT_SCENARIOS.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        setIsPlaying(false);
+                        setScenarioIdx(i);
+                      }}
+                      aria-label={`Show AI prompt example ${i + 1}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        i === scenarioIdx
+                          ? 'w-5 bg-writtenly-orange'
+                          : 'w-1.5 bg-[#DCDCD7] hover:bg-[#B5B5AE]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <form
+                onSubmit={handleChatPromptSubmit}
+                className="p-3.5 border-t border-[#EFEFEA] bg-white"
+              >
+                <div className="flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-[#FAF9F6] pl-4 pr-1.5 py-1.5 focus-within:border-writtenly-orange transition-colors">
+                  <input
+                    type="text"
+                    value={customPrompt}
+                    onChange={(e) => setCustomPrompt(e.target.value)}
+                    placeholder="Ask anything"
+                    className="flex-1 min-w-0 bg-transparent text-[13px] text-writtenly-navy placeholder:text-[#787872] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Try another AI buyer prompt"
+                    className="w-8 h-8 rounded-full bg-[#D8D8D2] hover:bg-writtenly-orange text-white flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ArrowUp className="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div className="text-[12.5px] text-[#6B6B66] text-center">
+              Where SaaS buying starts now: an AI answer, not your homepage.
+            </div>
+          </div>
+        </div>
 
         {/* Trusted By Strip (Same as Case Studies) */}
         <div className="pt-2">
@@ -656,13 +806,11 @@ export function IndustryClient() {
                     key={step.num}
                     onMouseEnter={() => setActivePlaybookStep(idx)}
                     onClick={() => setActivePlaybookStep(idx)}
-                    className={`flex flex-col gap-3.5 cursor-pointer transition-all duration-300 ${
-                      isActive ? 'opacity-100' : 'opacity-80 hover:opacity-100'
-                    }`}
+                    className="flex flex-col gap-3.5 cursor-pointer transition-all duration-300 opacity-100"
                   >
                     <span
                       className={`w-4 h-4 rounded-full shadow-[0_0_0_6px_#FFFFFF] transition-transform duration-300 ${
-                        isActive ? 'scale-125 ring-4 ring-writtenly-orange/20' : ''
+                        isActive ? 'scale-125 ring-4 ring-writtenly-orange/25' : ''
                       } ${
                         step.hollow && !isActive
                           ? 'bg-white border-[3px] border-writtenly-orange'
@@ -670,22 +818,14 @@ export function IndustryClient() {
                       }`}
                     />
                     <div className="flex items-center gap-2.5 mt-2">
-                      <span
-                        className={`font-jakarta text-[14px] font-bold transition-colors ${
-                          isActive ? 'text-writtenly-orange' : 'text-[#8E8E87]'
-                        }`}
-                      >
+                      <span className="font-jakarta text-[14px] font-bold text-writtenly-orange">
                         {step.num}
                       </span>
                       <span className="text-[12px] font-medium text-[#C2410C] bg-[#FFF6EE] border border-[#FED7AA]/60 px-2.5 py-1 rounded-full">
                         {step.timing}
                       </span>
                     </div>
-                    <h3
-                      className={`font-jakarta text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] transition-colors ${
-                        isActive ? 'text-writtenly-navy' : 'text-[#4B5563]'
-                      }`}
-                    >
+                    <h3 className="font-jakarta text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-writtenly-navy">
                       {step.title}
                     </h3>
                     <p className="text-[15px] leading-[1.6] text-[#33332F]">
@@ -710,7 +850,7 @@ export function IndustryClient() {
       </section>
 
       {/* 05 MID CTA — AI VISIBILITY SNAPSHOT */}
-      <section className="bg-[linear-gradient(135deg,#FF9A52_0%,#FE6B00_58%,#F05A00_100%)] text-white">
+      <section className="bg-[linear-gradient(135deg,#FFB278_0%,#FF8736_52%,#FA6E14_100%)] text-white">
         <ScrollReveal className="mx-auto max-w-[1040px] px-6 sm:px-10 lg:px-12 py-14 md:py-18 flex flex-wrap items-center justify-between gap-8 lg:gap-16">
           <div className="flex-1 basis-[440px] flex flex-col gap-3.5">
             <div className="text-[12px] font-semibold tracking-[0.14em] text-white/90">
@@ -782,25 +922,21 @@ export function IndustryClient() {
 
           {/* Featured Story Split Card */}
           <div className="flex flex-wrap border border-[#E4E4DF] rounded-[24px] overflow-hidden bg-white">
-            <div className="flex-1 basis-[400px] min-h-[320px] sm:min-h-[380px] bg-writtenly-navy text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
-              <div className="flex items-center justify-between text-[12px] uppercase tracking-[0.14em] text-white/60">
-                <span>Stackwise · Growth Snapshot</span>
-                <span className="text-writtenly-orange font-semibold">
-                  +500% YoY
-                </span>
-              </div>
-              <div className="mt-auto pt-8 pb-4 flex flex-col gap-3">
-                <div className="text-[18px] sm:text-[21px] font-semibold text-white/90 tracking-tight">
+            <div className="flex-1 basis-[380px] bg-writtenly-navy text-white p-7 sm:p-9 flex flex-col justify-between gap-6 relative overflow-hidden">
+              <div className="flex flex-col gap-3">
+                <div className="font-jakarta text-[24px] sm:text-[28px] leading-[1.15] font-bold text-white tracking-tight">
                   Comparison &amp; Alternative Hub
                 </div>
-                <div className="font-jakarta text-[48px] sm:text-[58px] font-bold leading-none">
-                  6x{' '}
-                  <span className="text-[18px] font-normal text-white/80">
-                    organic pipeline growth
-                  </span>
+              </div>
+              <div className="mt-auto pt-4 flex flex-col gap-1.5">
+                <div className="font-jakarta text-[54px] sm:text-[64px] font-extrabold leading-none text-white">
+                  6x
+                </div>
+                <div className="text-[18px] sm:text-[20px] font-medium text-white/85">
+                  organic pipeline growth
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-[12px] text-white/75">
+              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/15 text-[12px] text-white/75">
                 <div>
                   <span className="block font-semibold text-white">G2</span>
                   Top Cited
@@ -816,44 +952,47 @@ export function IndustryClient() {
               </div>
             </div>
 
-            <div className="flex-1 basis-[400px] p-8 sm:p-11 flex flex-col gap-5">
+            <div className="flex-1 basis-[380px] p-7 sm:p-9 flex flex-col gap-5">
               <div className="text-[13px] text-[#55554F]">
                 <b className="text-writtenly-navy">Stackwise</b> · Dev tools ·
                 Featured story
               </div>
-              <h3 className="font-jakarta text-[26px] sm:text-[32px] leading-[1.15] font-bold tracking-[-0.02em] text-writtenly-navy">
-                How Stackwise grew organic traffic 6x and made comparison pages
-                its top sales asset
+              <h3 className="font-jakarta text-[24px] sm:text-[30px] leading-[1.2] font-bold tracking-[-0.02em] text-writtenly-navy">
+                How Stackwise grew{' '}
+                <mark className="rounded-md px-1.5 py-0.5 bg-[#FFE4CC] text-writtenly-orange font-bold not-italic">
+                  organic traffic 6x
+                </mark>{' '}
+                and made comparison pages its top sales asset
               </h3>
-              <div className="flex flex-wrap gap-8 mt-auto pt-6 pb-5 border-y border-[#ECECE8]">
+              <div className="grid grid-cols-3 gap-4 mt-auto pt-5 pb-4 border-y border-[#ECECE8]">
                 <div>
-                  <div className="font-jakarta text-[36px] sm:text-[42px] leading-none font-bold text-writtenly-navy">
-                    6x
-                  </div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
-                    organic traffic
-                  </div>
-                </div>
-                <div>
-                  <div className="font-jakarta text-[36px] sm:text-[42px] leading-none font-bold text-writtenly-navy">
+                  <div className="font-jakarta text-[30px] sm:text-[36px] leading-none font-bold text-writtenly-navy">
                     300+
                   </div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-1.5">
                     top-3 keywords
                   </div>
                 </div>
                 <div>
-                  <div className="font-jakarta text-[36px] sm:text-[42px] leading-none font-bold text-writtenly-navy">
+                  <div className="font-jakarta text-[30px] sm:text-[36px] leading-none font-bold text-writtenly-navy">
                     38%
                   </div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-2">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-1.5">
                     of demos from organic
+                  </div>
+                </div>
+                <div>
+                  <div className="font-jakarta text-[30px] sm:text-[36px] leading-none font-bold text-writtenly-navy">
+                    48
+                  </div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#55554F] mt-1.5">
+                    BOFU pages shipped
                   </div>
                 </div>
               </div>
               <Link
                 href="/our-work"
-                className="text-[16px] font-semibold text-writtenly-navy underline underline-offset-4 decoration-writtenly-navy/30 hover:decoration-writtenly-orange mt-auto transition-colors"
+                className="text-[16px] font-semibold text-writtenly-navy underline underline-offset-4 decoration-writtenly-navy/30 hover:decoration-writtenly-orange transition-colors"
               >
                 Read the story →
               </Link>

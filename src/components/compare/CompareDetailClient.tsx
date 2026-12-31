@@ -19,6 +19,7 @@ import {
 import { COMPARE_PAGES, type ComparePageData } from '@/data/comparePages';
 import { CommonCtaStrip } from '@/components/ui/CommonCtaStrip';
 import { CaseStudyClientGrid } from '@/components/case-study/CaseStudyClientGrid';
+import { AnimatedThumbnailFrame } from '@/components/case-study/AnimatedThumbnailFrame';
 import { DoodleNote } from '@/components/ui/DoodleNote';
 
 const KNOWN_BRAND_SLUGS = new Set([
@@ -825,11 +826,11 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
                           index > 0 ? 'border-t border-slate-200/80' : ''
                         }`}
                       >
-                        <div className="px-3 md:px-4 pt-7 pb-3 bg-white border-b border-slate-900/75 flex items-center gap-2.5">
+                        <div className="px-3 md:px-4 pt-7 pb-3 bg-white border-b border-slate-900/75 flex items-center gap-2">
                           <span className="text-writtenly-orange shrink-0">
                             <CategoryIcon id={category.id} />
                           </span>
-                          <h3 className="text-[17px] md:text-[19px] font-bold text-writtenly-navy tracking-[-0.02em]">
+                          <h3 className="text-[15px] md:text-[16px] font-bold text-writtenly-navy tracking-[-0.02em] whitespace-nowrap">
                             {cleanTitle}
                           </h3>
                         </div>
@@ -958,11 +959,9 @@ export function CompareDetailClient({ data }: { data: ComparePageData }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
             <Link href="/our-work/upgrad-study-abroad" className="group flex flex-col h-full">
               <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-surface-variant relative mb-3.5 border border-slate-200/70">
-                <Image
-                  src="/images/case-studies/upgrad-study-abroad/thumbnail.jpg"
-                  alt="upGrad Study Abroad Case Study"
-                  fill
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                <AnimatedThumbnailFrame
+                  src="/thumbnails/upgrad/O-upgrad-growth.dc.html"
+                  title="upGrad Study Abroad Case Study"
                 />
               </div>
               <div className="flex flex-col flex-1 px-0.5">

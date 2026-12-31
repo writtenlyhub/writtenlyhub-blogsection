@@ -518,6 +518,8 @@ export function CaseStudyTemplate({
         </section>
       )}
 
+      {data.customMiddleSection}
+
       {/* ── Section 10: The Execution (2-Column Stacked Layout) ── */}
       <CaseStudyExecutionSection
         eyebrow={data.execution.eyebrow}
@@ -562,6 +564,8 @@ export function CaseStudyTemplate({
               ))}
             </div>
           )}
+
+          {data.meetClient.customVisual}
 
           {(data.meetClient.photo?.src || showDevPreviewLayout) && (
             <div className="relative mt-10">
